@@ -193,7 +193,7 @@ built-in Jordan Reyes example, clearly labelled as a sample.
 | `public/sample.js` | The example job, resume and result |
 | `src/worker.js` | Worker entry: sends `/api/tailor` to the API, everything else to `public/` |
 | `functions/api/tailor.js` | `POST /api/tailor`: checks, daily limits, then streams the result |
-| `lib/claude.js` | The Claude call (Opus 5.5, adaptive thinking, effort `medium`, structured JSON output, refusal fallback) |
+| `lib/claude.js` | The Claude call (Opus 5.5, adaptive thinking, effort `high`, structured JSON output, refusal fallback) |
 | `lib/prompt.js` | What Claude is told, including the "never invent" rules |
 | `lib/schema.js` | The answer's exact shape, checked again on our side; the match score formula |
 | `lib/validate.js`, `limits.js`, `http.js`, `config.js` | Input checks, daily counters, request helpers, every limit in one place |

@@ -43,7 +43,7 @@ test('full rewrite: the SDK request is well-formed and the visitor gets the chec
     assert.equal(sent.body.fallbacks, 'default');
     assert.equal(sent.body.stream, true);
     assert.deepEqual(sent.body.thinking, { type: 'adaptive' });
-    assert.equal(sent.body.output_config.effort, 'medium');
+    assert.equal(sent.body.output_config.effort, 'high');
     assert.equal(sent.body.output_config.format.type, 'json_schema');
     assert.equal(sent.body.system[0].text, SYSTEM_PROMPT);
     const userText = sent.body.messages[0].content.map((c) => c.text || '').join('\n');
