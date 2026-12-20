@@ -56,11 +56,11 @@
         this.add(el, [{ opacity: 0, transform: 'translateY(' + y * D + 'px)' }, { opacity: 1, transform: 'none' }],
           { delay: t * 1000, duration: (dur || 0.5) * 1000, easing: LIFT });
       },
-      lines: function (els, base) {
+      lines: function (els, base, dur, step) {
         var self = this;
         els.forEach(function (l, i) {
           self.add(l, [{ opacity: 0, transform: 'translateY(108%)', offset: 0 }, { opacity: 1, transform: 'translateY(108%)', offset: 0.14 }, { opacity: 1, transform: 'translateY(0)', offset: 1 }],
-            { delay: base + i * 90, duration: 950, easing: REVEAL });
+            { delay: base + i * (step || 90), duration: dur || 950, easing: REVEAL });
         });
       },
       finish: function (after, cls) {
@@ -92,21 +92,22 @@
   Promise.race([fr, new Promise(function (r) { setTimeout(r, 400); })]).then(runHero);
 
   var s2 = document.querySelector('.section-two');
+  // A quick reveal (about 0.8s): this section is read while scrolling, so it must not feel like loading.
   function runS2() {
     var tl = timeline();
-    tl.lines($('h2 .hl-line', s2), 0);
-    tl.lift(s2.querySelector('.subcopy'), 0.30, 14, 0.65);
-    tl.add(s2.querySelector('.panel'), [{ opacity: 0, transform: 'translateY(' + 26 * D + 'px) scale(.985)' }, { opacity: 1, transform: 'none' }], { delay: 400, duration: 1000, easing: REVEAL });
-    tl.lift(s2.querySelector('.live'), 0.68, 10);
-    tl.add(s2.querySelector('.chat'), [{ transform: 'translateY(' + 18 * D + 'px)' }, { transform: 'none' }], { delay: 720, duration: 850, easing: LIFT });
-    $('.msg', s2).forEach(function (el, i) { tl.lift(el, 0.88 + i * 0.065, 10); });
-    tl.lift(s2.querySelector('.inputbar'), 1.24, 10);
-    tl.finish(2500, 'entrance-s2');
+    tl.lines($('h2 .hl-line', s2), 0, 520, 60);
+    tl.lift(s2.querySelector('.subcopy'), 0.10, 10, 0.4);
+    tl.add(s2.querySelector('.panel'), [{ opacity: 0, transform: 'translateY(' + 16 * D + 'px) scale(.99)' }, { opacity: 1, transform: 'none' }], { delay: 140, duration: 520, easing: REVEAL });
+    tl.lift(s2.querySelector('.live'), 0.22, 8, 0.35);
+    tl.add(s2.querySelector('.chat'), [{ transform: 'translateY(' + 10 * D + 'px)' }, { transform: 'none' }], { delay: 200, duration: 450, easing: LIFT });
+    $('.msg', s2).forEach(function (el, i) { tl.lift(el, 0.26 + i * 0.04, 8, 0.35); });
+    tl.lift(s2.querySelector('.inputbar'), 0.45, 8, 0.35);
+    tl.finish(900, 'entrance-s2');
   }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); runS2(); }
-    }, { rootMargin: '0px 0px -20% 0px', threshold: 0 });
+    }, { rootMargin: '0px 0px 15% 0px', threshold: 0 }); // start just before it scrolls into view
     io.observe(s2);
   } else { runS2(); }
 })();
