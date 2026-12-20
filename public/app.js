@@ -344,25 +344,6 @@
     window.print();
     setTimeout(function () { document.title = old; }, 500);
   });
-  $('copyTxt').addEventListener('click', async function () {
-    if (!state.result) return;
-    var text = R.toText(state.result.resume, state.tpl);
-    try {
-      await navigator.clipboard.writeText(text);
-      $('copyStatus').textContent = 'Copied. Paste it into the application form.';
-    } catch (e) {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      var ok = false;
-      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
-      ta.remove();
-      $('copyStatus').textContent = ok ? 'Copied. Paste it into the application form.' : 'Your browser blocked copying. Use Download Word instead.';
-    }
-  });
   $('again').addEventListener('click', function () {
     job.value = '';
     title.value = '';

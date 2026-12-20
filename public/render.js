@@ -1,5 +1,5 @@
-/* Turns Claude's structured answer into the on-screen resume, the plain-text copy and the match report.
-   One block list (resumeBlocks) feeds the preview, the text copy and the Word file, so all three match.
+/* Turns Claude's structured answer into the on-screen resume and the match report.
+   One block list (resumeBlocks) feeds the preview and the Word file, so both match.
    Everything is set with textContent: nothing from the model or the visitor is ever parsed as HTML. */
 (function () {
   'use strict';
@@ -115,25 +115,6 @@
     });
   }
 
-  /** Plain text in the same order, for pasting into an application form's text box. */
-  function toText(r, tplId) {
-    var tpl = template(tplId);
-    var out = [r.name || 'Your Name'];
-    if (r.headline) out.push(r.headline);
-    var contact = parts.contactLine(r);
-    if (contact) out.push(contact);
-    var afterHeading = false;
-    resumeBlocks(r, tpl).forEach(function (b) {
-      if (b.type === 'heading') { out.push('', b.text.toUpperCase()); afterHeading = true; return; }
-      if (b.type === 'role') { if (!afterHeading) out.push(''); out.push(b.text); }
-      else if (b.type === 'bullet') out.push('- ' + b.text);
-      else if (b.type === 'skill') out.push(b.label + b.text);
-      else out.push(b.text);
-      afterHeading = false;
-    });
-    return out.join('\n');
-  }
-
   var STATUS_LABEL = { matched: 'already on your resume', added: 'now worded in', missing: 'not on your resume' };
   var STATUS_CLASS = { matched: 'k-matched', added: 'k-added', missing: 'k-missing' };
   var ORDER = { matched: 0, added: 1, missing: 2 };
@@ -208,6 +189,6 @@
 
   window.ShortlistRender = {
     parts: parts, template: template, resumeBlocks: resumeBlocks,
-    renderResume: renderResume, renderReport: renderReport, toText: toText, matchScores: matchScores
+    renderResume: renderResume, renderReport: renderReport, matchScores: matchScores
   };
 })();

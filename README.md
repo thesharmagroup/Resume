@@ -3,8 +3,8 @@
 A visitor pastes a **job title**, the **job description** and their **current resume** (or uploads a PDF or Word
 file). Claude (Anthropic's best model, Claude Opus 5.5) rewrites the resume for that job and the visitor gets:
 
-- the tailored resume, shown on the page, with **Download Word**, **Save as PDF** and **Copy text** buttons;
-- a choice of **4 ATS-friendly templates** (Classic, Modern, Executive, Compact); the preview, Word file, PDF and text copy all follow the one picked;
+- the tailored resume, shown on the page, with **Download Word** and **Save as PDF** buttons;
+- a choice of **4 ATS-friendly templates** (Classic, Modern, Executive, Compact); the preview, Word file and PDF all follow the one picked;
 - **How your resume answers the job**: each of the job's main duties, marked Covered / Partly / Not yet, with where the new resume proves it;
 - a **keyword match score** (before → after) and every key term from the job, marked *already there*, *now worded in* or *not on your resume*;
 - a **Check before you send** list (reworded claims to confirm, places where a number would help);
@@ -188,7 +188,7 @@ built-in Jordan Reyes example, clearly labelled as a sample.
 | `public/app.js` | Form, tabs, file upload, calling the API, result buttons |
 | `public/docx.js` | Reads uploaded `.docx` files and writes the Word download (no library) |
 | `public/templates.js` | The 4 templates: font, heading style, header layout, spacing, section order |
-| `public/render.js` | Draws the resume, the plain-text copy and the match report (text only, never HTML) |
+| `public/render.js` | Draws the resume and the match report (text only, never HTML) |
 | `public/motion.js`, `boot.js` | Entrance animation, logo, mobile menu |
 | `public/sample.js` | The example job, resume and result |
 | `src/worker.js` | Worker entry: sends `/api/tailor` to the API, everything else to `public/` |

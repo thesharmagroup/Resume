@@ -29,8 +29,3 @@ test('each template keeps all the content, only in its own section order', () =>
 test('an unknown template id falls back to Classic', () => {
   assert.equal(R.template('fancy-two-column').id, 'classic');
 });
-
-test('the plain-text copy follows the chosen template', () => {
-  const heads = R.toText(resume, 'executive').split('\n').filter((l) => /^[A-Z]{4,}$/.test(l));
-  assert.deepEqual(heads, ['SUMMARY', 'EXPERIENCE', 'EDUCATION', 'SKILLS']);
-});
