@@ -3,6 +3,6 @@
   var html = document.documentElement;
   html.classList.add('js');
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  html.classList.add('entrance', 'entrance-s2');
+  html.classList.add('entrance');
   setTimeout(function () { html.classList.remove('entrance'); }, 3500);
 })();

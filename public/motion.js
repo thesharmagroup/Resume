@@ -92,22 +92,25 @@
   Promise.race([fr, new Promise(function (r) { setTimeout(r, 400); })]).then(runHero);
 
   var s2 = document.querySelector('.section-two');
-  // A quick reveal (about 0.8s): this section is read while scrolling, so it must not feel like loading.
+  // Everything in this section is visible from the first frame: the motion only slides pieces the last
+  // few pixels into place (no fading in), so nothing ever looks like it is still loading.
   function runS2() {
-    var tl = timeline();
-    tl.lines($('h2 .hl-line', s2), 0, 520, 60);
-    tl.lift(s2.querySelector('.subcopy'), 0.10, 10, 0.4);
-    tl.add(s2.querySelector('.panel'), [{ opacity: 0, transform: 'translateY(' + 16 * D + 'px) scale(.99)' }, { opacity: 1, transform: 'none' }], { delay: 140, duration: 520, easing: REVEAL });
-    tl.lift(s2.querySelector('.live'), 0.22, 8, 0.35);
-    tl.add(s2.querySelector('.chat'), [{ transform: 'translateY(' + 10 * D + 'px)' }, { transform: 'none' }], { delay: 200, duration: 450, easing: LIFT });
-    $('.msg', s2).forEach(function (el, i) { tl.lift(el, 0.26 + i * 0.04, 8, 0.35); });
-    tl.lift(s2.querySelector('.inputbar'), 0.45, 8, 0.35);
-    tl.finish(900, 'entrance-s2');
+    var slide = function (el, delayMs, y) {
+      if (!el) return;
+      el.animate([{ transform: 'translateY(' + y * D + 'px)' }, { transform: 'none' }], { delay: delayMs, duration: 600, easing: REVEAL, fill: 'backwards' });
+    };
+    slide(s2.querySelector('h2'), 0, 14);
+    slide(s2.querySelector('.panel'), 60, 18);
+    $('.msg', s2).forEach(function (el, i) {
+      el.animate([{ transform: 'translateX(' + (el.classList.contains('user') ? 14 : -14) + 'px)' }, { transform: 'none' }],
+        { delay: 120 + i * 50, duration: 500, easing: REVEAL, fill: 'backwards' });
+    });
+    slide(s2.querySelector('.inputbar'), 320, 10);
   }
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); runS2(); }
-    }, { rootMargin: '0px 0px 15% 0px', threshold: 0 }); // start just before it scrolls into view
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0 }); // play as it comes into view
     io.observe(s2);
   } else { runS2(); }
 })();

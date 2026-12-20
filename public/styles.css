@@ -31,8 +31,6 @@ p,li{text-wrap:pretty}
 /* entrance states (armed by boot.js, cleared by motion.js) */
 html.entrance .section-one [data-enter],html.entrance .section-one .hl-line{opacity:0}
 html.entrance .section-one .hl-mask{overflow:hidden}
-html.entrance-s2 .section-two [data-enter],html.entrance-s2 .section-two .hl-line{opacity:0}
-html.entrance-s2 .section-two .hl-mask{overflow:hidden}
 .hl-mask{display:block;padding-bottom:.16em;margin-bottom:-.16em}
 .hl-line{display:block}
 
@@ -358,7 +356,8 @@ html.hero-ready .send::before{animation:send-ring-sweep 10s linear infinite}
 .panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(135% 120% at 50% 50%,transparent 58%,rgba(0,0,0,.30) 100%)}
 .panel>*{position:relative;z-index:1}
 .live{display:flex;align-items:center;gap:.6em;color:#0b0c07;font-size:clamp(.8rem,.95vw,.92rem);font-weight:500;margin:0 0 clamp(8px,1vw,14px) clamp(8px,2.8vw,40px)}
-.live i{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#5cf064 0%,#23d92c 60%,#17a81e 100%);box-shadow:0 0 6px rgba(45,220,55,.65)}
+.live i{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#5cf064 0%,#23d92c 60%,#17a81e 100%);box-shadow:0 0 6px rgba(45,220,55,.65);animation:live-pulse 1.8s ease-in-out infinite}
+@keyframes live-pulse{50%{box-shadow:0 0 0 5px rgba(45,220,55,0),0 0 10px rgba(45,220,55,.9);transform:scale(1.15)}}
 .chat{max-width:814px;margin:0 auto;background:#0d0d0d;border-radius:clamp(12px,1.4vw,18px);padding:clamp(12px,1.6vw,20px);display:flex;flex-direction:column;gap:clamp(10px,1.4vw,18px)}
 .msg{display:flex;align-items:flex-start;gap:clamp(8px,1.1vw,14px)}
 .msg.user{justify-content:flex-end}
@@ -370,7 +369,9 @@ html.hero-ready .send::before{animation:send-ring-sweep 10s linear infinite}
 .av.ai{border-radius:50%;background:linear-gradient(105deg,#f5c40a 0%,#dcae3f 40%,#6ac6a0 62%,#22c0cf 100%)}
 .inputbar{display:flex;align-items:center;gap:10px;min-height:44px;background:#fdfdfd;border-radius:999px;padding:0 5px 0 clamp(14px,1.6vw,20px)}
 .inputbar .ph{flex:1;color:#55555a;font-size:clamp(.82rem,.95vw,.92rem)}
-.inputbar .s{width:36px;height:36px;border-radius:50%;background:#0c0c0c;display:flex;align-items:center;justify-content:center;flex:none}
+.inputbar .s{position:relative;width:36px;height:36px;border-radius:50%;background:#0c0c0c;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;isolation:isolate}
+.inputbar .s::before{content:"";position:absolute;inset:-20%;z-index:-2;background:conic-gradient(from 0deg,#ffe776,#ffd400,#c9c93c,#86ca8a,#78d0cd,#86ca8a,#c9c93c,#ffd400,#ffe776);animation:send-ring-sweep 10s linear infinite}
+.inputbar .s::after{content:"";position:absolute;inset:1.5px;z-index:-1;border-radius:50%;background:#0c0c0c}
 
 /* ============ PLAIN SECTIONS ============ */
 .plain{padding:clamp(56px,8vw,120px) clamp(16px,6vw,91px);background:var(--bg);border-top:1px solid rgba(255,255,255,.05)}
