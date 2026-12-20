@@ -121,6 +121,15 @@ window.SHORTLIST_SAMPLE = {
         { term: 'Python', importance: 'preferred', status: 'missing' },
         { term: 'Snowflake / cloud data warehouse', importance: 'preferred', status: 'missing' }
       ],
+      coverage: [
+        { requirement: 'Write SQL queries to pull and clean operational data', strength: 'strong', where: 'Northwind: the first bullet, SQL queries for weekly sales and inventory reporting.' },
+        { requirement: 'Build and maintain Power BI dashboards for leaders', strength: 'strong', where: 'Northwind: Power BI dashboards bullet, plus Skills.' },
+        { requirement: 'Track KPIs (delivery, cost, utilization)', strength: 'partial', where: 'Northwind: weekly sales and inventory KPI reports. Logistics KPIs are not shown yet.' },
+        { requirement: 'Present findings to non-technical stakeholders', strength: 'partial', where: 'Northwind: gathering report needs from managers. Presenting findings is not shown; add it if you have done it.' },
+        { requirement: 'Automate recurring reports and improve data quality', strength: 'strong', where: 'Northwind: Excel macro bullet that saves about 4 hours a week.' },
+        { requirement: '2+ years in a data or reporting role', strength: 'strong', where: 'Reporting Coordinator since Mar 2022, plus the Summary.' },
+        { requirement: 'Advanced Excel (pivot tables, Power Query)', strength: 'partial', where: 'Skills: pivot tables, VLOOKUP and macros. Power Query is not shown.' }
+      ],
       changes: [
         'Replaced the generic objective with a summary aimed at a Data Analyst role.',
         'Rewrote Northwind bullets with strong verbs and the posting\'s terms (SQL queries, Power BI dashboards, KPI reports).',

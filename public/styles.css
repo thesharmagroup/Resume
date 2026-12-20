@@ -210,6 +210,16 @@ html.hero-ready .send::before{animation:send-ring-sweep 10s linear infinite}
 .v-strong{background:rgba(60,207,112,.14);color:#8ef0b0}
 .v-good{background:rgba(255,212,0,.13);color:#ffe27a}
 .v-stretch{background:rgba(255,138,122,.13);color:#ffc4bb}
+.rep-sub{margin:-.35em 0 .8em;color:#9a9a9a;font-size:.86rem;line-height:1.4}
+.cover{display:grid;gap:10px}
+.cover li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7em;align-items:start}
+.c-badge{display:inline-block;min-width:5.2em;text-align:center;padding:.22em .5em;border-radius:6px;font-size:.78rem;font-weight:600;margin-top:.1em}
+.c-strong .c-badge{background:rgba(60,207,112,.15);color:#8ef0b0}
+.c-partial .c-badge{background:rgba(255,212,0,.14);color:#ffe27a}
+.c-none .c-badge{background:rgba(255,138,122,.14);color:#ffc4bb}
+.c-body{display:grid;gap:.15em;font-size:.92rem;line-height:1.4}
+.c-body b{font-weight:600;color:#ececec}
+.c-where{color:#a9a9a9;font-size:.86rem}
 .score-scale{display:grid;gap:4px;padding:10px 12px;border-radius:14px;background:#121212;box-shadow:inset 0 0 0 1px var(--hairline)}
 .score-scale li{display:flex;gap:.7em;align-items:baseline;padding:.35em .5em;border-radius:8px;color:#9a9a9a;font-size:.88rem;line-height:1.35}
 .score-scale b{flex:none;width:5.6em;font-variant-numeric:tabular-nums;color:#cfcfcf}

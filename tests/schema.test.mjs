@@ -44,3 +44,19 @@ test('the prompt tells Claude to merge "X or Y" requirements and to credit evide
   assert.match(SYSTEM_PROMPT, /Soft skills and general terms/);
   assert.match(SYSTEM_PROMPT, /Never invent employers/);
 });
+
+test('the prompt asks for a real rewrite mapped to the job, not keyword stuffing', async () => {
+  const { SYSTEM_PROMPT } = await import('../lib/prompt.js');
+  for (const rule of [/core responsibilities/, /Rewrite every bullet from scratch/, /do not just append keywords/, /transferable/, /Never stuff them/, /coverage:/]) {
+    assert.match(SYSTEM_PROMPT, rule);
+  }
+});
+
+test('a reply without the coverage report, or with a made-up strength, is rejected', () => {
+  const noCover = structuredClone(sampleResult().result);
+  delete noCover.report.coverage;
+  assert.throws(() => OutputSchema.parse(noCover));
+  const bad = structuredClone(sampleResult().result);
+  bad.report.coverage[0].strength = 'perfect';
+  assert.throws(() => OutputSchema.parse(bad));
+});

@@ -176,6 +176,19 @@
       kw.appendChild(li);
     });
 
+    var cover = $('coverList'), items = data.report.coverage || [];
+    cover.textContent = '';
+    items.forEach(function (c) {
+      var li = el('li', 'c-' + c.strength);
+      li.appendChild(el('span', 'c-badge', { strong: 'Covered', partial: 'Partly', none: 'Not yet' }[c.strength]));
+      var body = el('span', 'c-body');
+      body.appendChild(el('b', null, c.requirement));
+      if (c.where) body.appendChild(el('span', 'c-where', c.where));
+      li.appendChild(body);
+      cover.appendChild(li);
+    });
+    $('coverBlock').hidden = !items.length;
+
     fillTicks($('verifyBlock'), $('verifyList'), data.report.verify);
     fillTicks($('gapsBlock'), $('gapsList'), data.report.gaps);
     fillTicks($('changesBlock'), $('changesList'), data.report.changes);

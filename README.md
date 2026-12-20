@@ -5,12 +5,13 @@ file). Claude (Anthropic's best model, Claude Opus 5.5) rewrites the resume for 
 
 - the tailored resume, shown on the page, with **Download Word**, **Save as PDF** and **Copy text** buttons;
 - a choice of **4 ATS-friendly templates** (Classic, Modern, Executive, Compact); the preview, Word file, PDF and text copy all follow the one picked;
+- **How your resume answers the job**: each of the job's main duties, marked Covered / Partly / Not yet, with where the new resume proves it;
 - a **keyword match score** (before → after) and every key term from the job, marked *already there*, *now worded in* or *not on your resume*;
 - a **Check before you send** list (reworded claims to confirm, places where a number would help);
 - **Gaps**: requirements they don't meet, with honest suggestions;
 - a short **What changed** list.
 
-Claude is told never to invent jobs, dates, degrees, tools or numbers. It only rewords and reorders what is on the
+Claude doesn't just add keywords: it works out the job's core responsibilities, finds the candidate's real evidence for each, and rewrites every bullet around them. Claude is told never to invent jobs, dates, degrees, tools or numbers. It only rewords and reorders what is on the
 resume, and lists what is missing instead of adding it.
 
 Design: adapted from the MotionSites **DeepThink** design (dark, Inter, yellow-to-teal glow).
