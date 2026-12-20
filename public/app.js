@@ -102,6 +102,17 @@
     resume.focus();
   });
 
+  /** Plain text of a PDF, using a PDF reader that is only downloaded when someone uploads a PDF. */
+  var pdfReader = null;
+  async function pdfText(file) {
+    if (!pdfReader) pdfReader = import('./vendor/pdftext.mjs');
+    var lib = await pdfReader;
+    var doc = await lib.getDocumentProxy(new Uint8Array(await file.arrayBuffer()));
+    var out = await lib.extractText(doc, { mergePages: true });
+    var text = Array.isArray(out.text) ? out.text.join('\n') : String(out.text || '');
+    return text.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
   function readAsBase64(file) {
     return new Promise(function (resolve, reject) {
       var fr = new FileReader();
@@ -120,7 +131,21 @@
     try {
       if (file.size > MAX_PDF) throw new Error('That file is over 5 MB. Save a smaller copy, or paste the text.');
       if (name.endsWith('.pdf') || file.type === 'application/pdf') {
-        setPdf(await readAsBase64(file), file.name);
+        // Read the PDF's text right here in the browser (most resumes are real text). It's sent like a
+        // pasted resume: more reliable and cheaper than sending the file. Scanned PDFs (pictures of
+        // paper, no text inside) still go to Claude as the file itself.
+        $('filePill').hidden = false;
+        $('fileName').textContent = 'Reading ' + file.name + '…';
+        var text = '';
+        try { text = await pdfText(file); } catch (e) { text = ''; }
+        if (text.length >= MIN.resume) {
+          resume.value = text;
+          setPdf('', file.name);
+          $('fileName').textContent = file.name + ' (text taken from your PDF, check it below)';
+        } else {
+          setPdf(await readAsBase64(file), file.name);
+          $('fileName').textContent = file.name + ' (scanned PDF: Claude will read the page images)';
+        }
       } else if (name.endsWith('.docx')) {
         var text = await X.readDocx(file);
         if (text.length < 50) throw new Error('We couldn’t find text in that Word file. Paste your resume instead.');
