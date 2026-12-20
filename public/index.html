@@ -160,6 +160,7 @@
         <button type="button" class="btn-white sm" id="dlDocx">Download resume (Word)</button>
         <button type="button" class="btn-ghost sm" id="dlPdf">Save as PDF</button>
         <button type="button" class="btn-ghost sm" id="editBtn" aria-pressed="false">Edit resume</button>
+        <button type="button" class="btn-ghost sm cover-btn" id="coverBtn">Write cover letter</button>
         <button type="button" class="btn-ghost sm" id="again">Tailor another</button>
       </div>
     </div>
@@ -227,6 +228,25 @@
         </div>
       </div>
     </div>
+    <section class="letter-sec" id="coverSec" hidden aria-labelledby="coverTitle">
+      <div class="letter-head">
+        <div>
+          <h2 id="coverTitle" tabindex="-1">Cover letter</h2>
+          <p class="rep-sub">Written from your tailored resume, for this job. Nothing invented. Click any paragraph to edit it.</p>
+        </div>
+        <div class="actions" id="coverTools">
+          <button type="button" class="btn-white sm" id="dlCover">Download letter (Word)</button>
+          <button type="button" class="btn-ghost sm" id="pdfCover">Save letter as PDF</button>
+          <button type="button" class="btn-ghost sm" id="coverAgain">Write a new version</button>
+        </div>
+      </div>
+      <p class="copy-status" id="coverStatus" role="status"></p>
+      <p class="form-err" id="coverErr" role="alert" hidden></p>
+      <div class="cover-working" id="coverWorking" hidden><span class="pulse" aria-hidden="true"></span><span role="status">Writing your cover letter… about 20 to 40 seconds.</span></div>
+      <article class="paper letter" id="letter" aria-label="Cover letter"></article>
+      <p class="fine cover-note">Each new letter uses one of today’s free rewrites.</p>
+    </section>
+
     <section class="ba" id="baBlock" aria-labelledby="baTitle">
       <h2 id="baTitle">Before and after</h2>
       <p class="rep-sub">Lines from your original resume, and how they were rewritten for this job.</p>
@@ -309,6 +329,7 @@
       <details><summary>Does it make things up?</summary><p>No. It rewords and reorganises what’s on your resume. If a number would help, it asks you to add one under “Check before you send” instead of guessing. Skills you don’t show are listed as gaps.</p></details>
       <details><summary>Which files can I upload?</summary><p>PDF, Word (.docx) or plain text, up to 5 MB. Scanned PDFs (photos of paper) may not read well. If yours doesn’t, paste the text instead.</p></details>
       <details><summary>Why isn’t my score 100%?</summary><p>Because it only counts skills your resume truthfully shows, and job ads are wish lists that almost nobody matches completely. 75% or more is a strong match, and 50–74% is good. Shortlist never adds skills you don’t have to push the number up: that would get you caught in an interview, and stuffed keywords can look like a red flag to recruiters. If you do have a skill marked “Not on your resume”, add it to your resume and run it again.</p></details>
+      <details><summary>Can it write a cover letter too?</summary><p>Yes. After your resume is ready, press “Write cover letter”. It’s written from your tailored resume and the job posting, with the same rule: nothing invented, and nothing made up about the employer. You can edit it on the page and download it as Word or PDF. Each letter uses one of the day’s free rewrites.</p></details>
       <details><summary>Which template should I choose?</summary><p>Any of them. All four are one column with standard headings, so every ATS reads them the same way. Classic suits almost any job. Modern puts your experience first. Executive has a centred header, for senior roles. Compact fits more on one page.</p></details>
       <details><summary>Should I send the Word file or the PDF?</summary><p>Use Word (.docx) when the application asks for it or doesn’t say. It’s the safest format for older systems. Use the PDF when you email a person or the posting asks for PDF.</p></details>
       <details><summary>Is it free?</summary><p>Yes, while we’re in early access. The site makes a limited number of free rewrites each day, so if today’s are used up, please come back tomorrow.</p></details>

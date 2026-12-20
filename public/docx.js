@@ -200,5 +200,37 @@
     ]);
   }
 
-  window.ShortlistDocx = { readDocx: readDocx, buildDocx: buildDocx, _zip: zip, _crc32: crc32 };
+  /** The cover letter as a Word file, in the same font and margins as the chosen resume template. */
+  function letterXml(r, c, meta, R, tpl) {
+    var body = [];
+    var center = tpl.center;
+    body.push(para(run(r.name || 'Your Name', { bold: true, size: tpl.nameSize, color: tpl.id === 'modern' ? tpl.accent : null }), { after: 20, center: center }));
+    var contact = R.parts.contactLine(r);
+    if (contact) body.push(para(run(contact, { size: tpl.size - 2, color: '333333' }), { after: 360, center: center, rule: tpl.headingRule, ruleColor: tpl.accent }));
+    if (meta.date) body.push(para(run(meta.date), { after: 240 }));
+    if (meta.to) body.push(para(run(meta.to), { after: 240 }));
+    if (c.greeting) body.push(para(run(c.greeting), { after: 200 }));
+    c.paragraphs.forEach(function (t) { if (t.trim()) body.push(para(run(t), { after: 200 })); });
+    if (c.closing) body.push(para(run(c.closing), { before: 80, after: 480 }));
+    if (c.signature) body.push(para(run(c.signature, { bold: true }), { after: 0 }));
+    var m = Math.max(tpl.margin, 1080);
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="' + W + '"><w:body>' + body.join('') +
+      '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="' + m + '" w:right="' + m + '" w:bottom="' + m + '" w:left="' + m + '" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>' +
+      '</w:body></w:document>';
+  }
+  function buildLetterDocx(resume, cover, meta, R, tplId) {
+    var tpl = R.template(tplId);
+    return zip([
+      { name: '[Content_Types].xml', text: CONTENT_TYPES },
+      { name: '_rels/.rels', text: RELS },
+      { name: 'docProps/core.xml', text: core(resume).replace(' - Resume', ' - Cover letter') },
+      { name: 'word/_rels/document.xml.rels', text: DOC_RELS },
+      { name: 'word/document.xml', text: letterXml(resume, cover, meta || {}, R, tpl) },
+      { name: 'word/styles.xml', text: styles(tpl) },
+      { name: 'word/numbering.xml', text: NUMBERING }
+    ]);
+  }
+
+  window.ShortlistDocx = { readDocx: readDocx, buildDocx: buildDocx, buildLetterDocx: buildLetterDocx, _zip: zip, _crc32: crc32 };
 })();

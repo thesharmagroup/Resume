@@ -6,6 +6,7 @@ file). Claude (Anthropic's best model, Claude Opus 5.5) rewrites the resume for 
 - the tailored resume, shown on the page, with **Download Word** and **Save as PDF** buttons;
 - **Edit resume**: click any text on the preview to change it, press Enter in a bullet to add one, empty a bullet to delete it, or **Undo my edits**; downloads include the edits;
 - **Before and after**: 4-8 of the most improved lines, original next to the rewrite;
+- a **cover letter** for the same job, written from the tailored resume (nothing invented, nothing made up about the employer), editable on the page, as Word or PDF; each letter counts as one of the day's rewrites and runs at medium effort;
 - an **ATS health check** (12 instant checks run in the browser, no AI cost: contact details, weak openers, "I/my", long bullets, date formats, emoji, length...), updated live while editing;
 - **My applications**: the last 10 tailored resumes, saved only in the visitor's browser, to reopen, edit and download again for free;
 - a choice of **4 ATS-friendly templates** (Classic, Modern, Executive, Compact); the preview, Word file and PDF all follow the one picked;
@@ -198,6 +199,8 @@ built-in Jordan Reyes example, clearly labelled as a sample.
 | `public/motion.js`, `boot.js` | Entrance animation, logo, mobile menu |
 | `public/sample.js` | The example job, resume and result |
 | `src/worker.js` | Worker entry: sends `/api/tailor` to the API, everything else to `public/` |
+| `functions/api/cover.js`, `lib/cover.js` | `POST /api/cover`: the cover letter (prompt, format, checks) |
+| `lib/stream.js` | Streams any long Claude job to the browser as JSON lines |
 | `functions/api/tailor.js` | `POST /api/tailor`: checks, daily limits, then streams the result |
 | `lib/claude.js` | The Claude call (Opus 5.5, adaptive thinking, effort `high`, structured JSON output, refusal fallback) |
 | `lib/prompt.js` | What Claude is told, including the "never invent" rules |

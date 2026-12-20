@@ -1,5 +1,17 @@
 /* A fictional example: used by "Try an example" and as the result shown in demo mode (no backend). */
 window.SHORTLIST_SAMPLE = {
+  cover: {
+    input_problem: '',
+    greeting: 'Dear Hiring Manager,',
+    paragraphs: [
+      'I am applying for the Data Analyst role at Harbourline Logistics. Harbourline needs someone who can turn operational data into clear decisions, and for the past two years at Northwind Supply Co. that has been my job: pulling sales and inventory data with SQL and turning it into reports managers use every week.',
+      'At Northwind I build and maintain Power BI dashboards that the sales team uses to track performance, and I produce weekly sales and inventory KPI reports for department managers. When the weekly inventory report still had to be copied by hand, I automated it with an Excel macro, saving about four hours a week. Much of my work starts with sitting down with managers across departments to understand what they need, then building reports that answer it.',
+      'Before moving into reporting, I spent four years as an Assistant Store Manager at Coastal Outfitters, where I compiled weekly sales figures for the district manager and managed ordering and stock counts. That retail background means I understand the operations behind the numbers, which matters in logistics.',
+      'I would welcome the chance to talk about how I can help Harbourline track and improve its operations. Thank you for your time and consideration.'
+    ],
+    closing: 'Sincerely,',
+    signature: 'Jordan Reyes'
+  },
   title: 'Data Analyst',
   job: [
     'Data Analyst - Harbourline Logistics (St. John\'s, NL, hybrid)',

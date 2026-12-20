@@ -246,8 +246,8 @@
     return pump();
   }
 
-  async function callApi(body) {
-    var res = await fetch('/api/tailor', {
+  async function callApi(body, path) {
+    var res = await fetch(path || '/api/tailor', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body)
@@ -323,16 +323,19 @@
     }
     setBusy(false);
     resetTurnstile();
-    showResult(data, demo, true, body.title);
+    showResult(data, demo, true, body.title, null, null, null, { jobText: body.job });
     // Keep a copy in this browser's "My applications" list.
-    state.appId = Apps.add({ jobTitle: body.title, employer: data.report.employer || '', tpl: state.viewTpl, demo: demo, data: state.result, original: state.original });
+    state.appId = Apps.add({ jobTitle: body.title, employer: data.report.employer || '', tpl: state.viewTpl, demo: demo, data: state.result, original: state.original, jobText: body.job, cover: null });
     saveSession();
     renderApps();
   });
 
   /* ---------- result ---------- */
-  function showResult(data, demo, scroll, jobTitle, original, appId, tplId) {
+  function showResult(data, demo, scroll, jobTitle, original, appId, tplId, extra) {
+    extra = extra || {};
     state.result = data;
+    state.jobText = extra.jobText || '';
+    state.cover = extra.cover || null;
     state.appId = appId || null;
     setViewTemplate(R.template(tplId || state.tpl).id, true);
     state.original = original || JSON.parse(JSON.stringify(data.resume)); // Claude's version, for "Undo my edits"
@@ -343,6 +346,7 @@
     drawResume();
     R.renderReport(data, $);
     renderBeforeAfter(data.report.rewrites || []);
+    showCover();
     $('result').hidden = false;
     $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx”. Use Save as PDF for a PDF copy.';
     $('copyStatus').textContent = '';
@@ -355,9 +359,9 @@
 
   function saveSession() {
     try {
-      sessionStorage.setItem(STORE_KEY, JSON.stringify({ data: state.result, demo: state.demo, jobTitle: state.jobTitle, original: state.original, appId: state.appId, viewTpl: state.viewTpl }));
+      sessionStorage.setItem(STORE_KEY, JSON.stringify({ data: state.result, demo: state.demo, jobTitle: state.jobTitle, original: state.original, appId: state.appId, viewTpl: state.viewTpl, jobText: state.jobText, cover: state.cover }));
     } catch (e) { /* storage blocked or full */ }
-    if (state.appId) Apps.update(state.appId, { data: state.result, tpl: state.viewTpl });
+    if (state.appId) Apps.update(state.appId, { data: state.result, tpl: state.viewTpl, cover: state.cover });
   }
 
   /* ---------- before / after ---------- */
@@ -549,7 +553,7 @@
       open.addEventListener('click', function () {
         var entry = Apps.get(a.id);
         if (!entry) return renderApps();
-        showResult(entry.data, !!entry.demo, true, entry.jobTitle, entry.original, entry.id, entry.tpl);
+        showResult(entry.data, !!entry.demo, true, entry.jobTitle, entry.original, entry.id, entry.tpl, { jobText: entry.jobText, cover: entry.cover });
         renderApps();
       });
       var del = document.createElement('button');
@@ -578,6 +582,142 @@
     if (!$('result').hidden) $('resultTitle').focus(); else title.focus();
   });
 
+  /* ---------- cover letter ---------- */
+  var letter = $('letter');
+  function showCover() {
+    var has = !!state.cover;
+    $('coverSec').hidden = !has;
+    $('coverBtn').textContent = has ? 'View cover letter' : 'Write cover letter';
+    if (has) drawLetter();
+  }
+  function todayText() {
+    try { return new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return ''; }
+  }
+  function drawLetter() {
+    var r = state.result.resume, c = state.cover;
+    letter.textContent = '';
+    letter.dataset.template = state.viewTpl;
+    var add = function (tag, cls, text, key) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      n.textContent = text;
+      if (key != null) {
+        n.dataset.cover = key;
+        n.setAttribute('contenteditable', 'plaintext-only');
+        if (n.contentEditable !== 'plaintext-only') n.setAttribute('contenteditable', 'true');
+        n.setAttribute('spellcheck', 'true');
+      }
+      letter.appendChild(n);
+      return n;
+    };
+    add('h3', 'r-name', r.name || 'Your Name');
+    var contact = R.parts.contactLine(r);
+    if (contact) add('p', 'r-contact', contact);
+    add('p', 'l-date', todayText());
+    if (state.result.report.employer) add('p', 'l-to', 'Hiring Manager, ' + state.result.report.employer);
+    add('p', 'l-greet', c.greeting, 'greeting');
+    c.paragraphs.forEach(function (t, i) { add('p', 'l-para', t, 'p' + i); });
+    add('p', 'l-close', c.closing, 'closing');
+    add('p', 'l-sign', c.signature, 'signature');
+  }
+  letter.addEventListener('input', function (e) {
+    var n = e.target.closest && e.target.closest('[data-cover]');
+    if (!n || !state.cover) return;
+    var key = n.dataset.cover, text = n.textContent.replace(/\s*\n\s*/g, ' ');
+    if (key.charAt(0) === 'p' && /^p\d+$/.test(key)) state.cover.paragraphs[Number(key.slice(1))] = text;
+    else state.cover[key] = text;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveSession, 300);
+  });
+  letter.addEventListener('paste', function (e) {
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData('text').replace(/\s*\n\s*/g, ' ');
+    if (!document.execCommand('insertText', false, text)) {
+      var sel = window.getSelection();
+      if (sel.rangeCount) { sel.deleteFromDocument(); sel.getRangeAt(0).insertNode(document.createTextNode(text)); }
+    }
+  });
+  function setCoverBusy(on) {
+    $('coverWorking').hidden = !on;
+    $('coverBtn').disabled = on;
+    $('coverAgain').disabled = on;
+    if (on) $('coverSec').hidden = false;
+    letter.hidden = on;
+    $('coverTools').hidden = on || !state.cover;
+  }
+  function coverError(msg) {
+    var p = $('coverErr');
+    p.textContent = msg || '';
+    p.hidden = !msg;
+  }
+  async function writeCover() {
+    if (!state.result) return;
+    coverError('');
+    if (!state.jobText) {
+      $('coverSec').hidden = false;
+      $('coverTools').hidden = true;
+      coverError('The job description for this resume wasn’t saved (it was made before cover letters were added). Tailor the resume again, then write the letter.');
+      return;
+    }
+    if (siteKey && !previewHost && !state.demo && !turnstileToken()) {
+      $('coverSec').hidden = false;
+      coverError('Please wait for the “I am human” check under the form to show a green tick, then try again.');
+      return;
+    }
+    setCoverBusy(true);
+    $('coverSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var cover = null;
+    try {
+      if (previewHost || state.demo) {
+        await new Promise(function (r) { setTimeout(r, 1500); });
+        cover = JSON.parse(JSON.stringify(SAMPLE.cover));
+      } else {
+        cover = await callApi({
+          title: state.jobTitle, job: state.jobText, employer: state.result.report.employer || '',
+          resume: state.result.resume, website: $('fWebsite').value, turnstile: turnstileToken()
+        }, '/api/cover');
+      }
+    } catch (err) {
+      setCoverBusy(false);
+      resetTurnstile();
+      coverError((err && err.message) || 'We couldn’t write the cover letter. Please try again.');
+      return;
+    }
+    resetTurnstile();
+    state.cover = cover;
+    setCoverBusy(false);
+    showCover();
+    saveSession();
+    setTimeout(function () { $('coverTitle').focus({ preventScroll: true }); }, 300);
+  }
+  $('coverBtn').addEventListener('click', function () {
+    if (state.cover) { $('coverSec').hidden = false; $('coverSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    writeCover();
+  });
+  $('coverAgain').addEventListener('click', writeCover);
+  function coverFileBase() { return fileBase().replace(/ Resume$/, '') + ' Cover Letter'; }
+  $('dlCover').addEventListener('click', function () {
+    if (!state.cover) return;
+    var blob = X.buildLetterDocx(state.result.resume, state.cover, {
+      date: todayText(), to: state.result.report.employer ? 'Hiring Manager, ' + state.result.report.employer : ''
+    }, R, state.viewTpl);
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = coverFileBase() + '.docx';
+    a.textContent = 'Download'; a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    $('coverStatus').textContent = 'Downloaded “' + coverFileBase() + '.docx”.';
+  });
+  $('pdfCover').addEventListener('click', function () {
+    var old = document.title;
+    document.title = coverFileBase();
+    document.body.classList.add('print-letter');
+    window.print();
+    setTimeout(function () { document.title = old; document.body.classList.remove('print-letter'); }, 800);
+  });
+
   /** "Jordan Reyes - Data Analyst Resume": the person's name and the job title they applied with. */
   function fileBase() {
     var name = (state.result.resume.name || '').trim();
@@ -599,6 +739,7 @@
     $('copyStatus').textContent = 'Downloaded “' + fileBase() + '.docx”. Check your Downloads folder.';
   });
   $('dlPdf').addEventListener('click', function () {
+    document.body.classList.remove('print-letter');
     if (state.editing) setEditing(false);
     var old = document.title;
     document.title = fileBase();
@@ -663,7 +804,7 @@
     state.viewTpl = id;
     var a = $('tpl-' + id);
     if (a) a.checked = true;
-    if (state.result) drawResume();
+    if (state.result) { drawResume(); if (state.cover) drawLetter(); }
     if (state.appId) Apps.update(state.appId, { tpl: id });
     if (!quiet) {
       setNextTemplate(id);
@@ -675,7 +816,7 @@
   // Bring back the last result after a refresh in the same tab.
   try {
     var saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null');
-    if (saved && saved.data && saved.data.resume) showResult(saved.data, !!saved.demo, false, saved.jobTitle, saved.original, saved.appId, saved.viewTpl);
+    if (saved && saved.data && saved.data.resume) showResult(saved.data, !!saved.demo, false, saved.jobTitle, saved.original, saved.appId, saved.viewTpl, { jobText: saved.jobText, cover: saved.cover });
   } catch (e) { /* nothing saved */ }
 
   renderApps();
