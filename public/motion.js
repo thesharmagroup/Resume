@@ -39,6 +39,10 @@
   });
   window.addEventListener('resize', function () { if (innerWidth > 1024 && ov.classList.contains('open')) setMenu(false); });
 
+  var vid = document.getElementById('heroVideo');
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (vid && (RM || saveData)) { vid.removeAttribute('autoplay'); vid.pause(); }
+
   if (RM || !Element.prototype.animate) {
     root.classList.remove('entrance', 'entrance-s2');
     root.classList.add('hero-ready');

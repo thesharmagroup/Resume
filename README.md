@@ -18,7 +18,7 @@ file). Claude (Anthropic's best model, Claude Opus 5.5) rewrites the resume for 
 Claude doesn't just add keywords: it works out the job's core responsibilities, finds the candidate's real evidence for each, and rewrites every bullet around them. Claude is told never to invent jobs, dates, degrees, tools or numbers. It only rewords and reorders what is on the
 resume, and lists what is missing instead of adding it.
 
-Design: adapted from the MotionSites **DeepThink** design (dark, Inter, yellow-to-teal glow).
+Design: adapted from the MotionSites **JungleMind** design (light, Poppins, a sunlit glasshouse video behind the header, frosted-glass cards, leaf-green and lily-pink accents).
 
 Want to do the same thing by hand in Gemini or ChatGPT? Use [`resume-prompt.md`](resume-prompt.md).
 

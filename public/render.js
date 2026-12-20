@@ -186,7 +186,7 @@
     var fg = $('ringFg');
     fg.style.strokeDasharray = String(circ);
     fg.style.strokeDashoffset = String(circ);
-    fg.style.stroke = after >= 75 ? '#3ccf70' : after >= 50 ? '#ffd400' : '#ff8a7a';
+    fg.style.stroke = after >= 75 ? '#2e9e5b' : after >= 50 ? '#e0a800' : '#e0533d';
     requestAnimationFrame(function () { requestAnimationFrame(function () { fg.style.strokeDashoffset = String(circ * (1 - after / 100)); }); });
     $('ringNum').textContent = String(after);
     $('ring').setAttribute('aria-label', 'Keyword match ' + after + ' percent, up from ' + before + ' percent');

@@ -166,7 +166,7 @@
       var box = $('tsBox');
       box.hidden = false;
       // 'compact' fits phones narrower than the standard 300px widget.
-      state.tsWidget = window.turnstile.render(box, { sitekey: siteKey, theme: 'dark', size: innerWidth < 380 ? 'compact' : 'flexible' });
+      state.tsWidget = window.turnstile.render(box, { sitekey: siteKey, theme: 'light', size: innerWidth < 380 ? 'compact' : 'flexible' });
     };
     var s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onShortlistTurnstile';
