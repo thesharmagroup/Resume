@@ -301,22 +301,164 @@
   });
 
   /* ---------- result ---------- */
-  function showResult(data, demo, scroll, jobTitle) {
+  function showResult(data, demo, scroll, jobTitle, original) {
     state.result = data;
+    state.original = original || JSON.parse(JSON.stringify(data.resume)); // Claude's version, for "Undo my edits"
     state.jobTitle = jobTitle || data.resume.headline || '';
     state.demo = demo;
     $('demoNote').hidden = !demo;
-    R.renderResume($('paper'), data.resume, state.tpl);
+    setEditing(false);
+    drawResume();
     R.renderReport(data, $);
+    renderBeforeAfter(data.report.rewrites || []);
     $('result').hidden = false;
     $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx”. Use Save as PDF for a PDF copy.';
     $('copyStatus').textContent = '';
-    try { sessionStorage.setItem(STORE_KEY, JSON.stringify({ data: data, demo: demo, jobTitle: state.jobTitle })); } catch (e) { /* storage blocked */ }
+    saveSession();
     if (scroll) {
       $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(function () { $('resultTitle').focus({ preventScroll: true }); }, 400);
     }
   }
+
+  function saveSession() {
+    try {
+      sessionStorage.setItem(STORE_KEY, JSON.stringify({ data: state.result, demo: state.demo, jobTitle: state.jobTitle, original: state.original }));
+    } catch (e) { /* storage blocked or full */ }
+  }
+
+  /* ---------- before / after ---------- */
+  function renderBeforeAfter(pairs) {
+    var list = $('baList');
+    list.textContent = '';
+    pairs.forEach(function (p) {
+      if (!p.before || !p.after) return;
+      var li = document.createElement('li');
+      [['ba-before', 'Before', p.before.replace(/^\s*[-•*]\s*/, '')], ['ba-after', 'After', p.after]].forEach(function (x) {
+        var box = document.createElement('div');
+        box.className = x[0];
+        var tag = document.createElement('span');
+        tag.className = 'ba-tag';
+        tag.textContent = x[1];
+        var text = document.createElement('p');
+        text.textContent = x[2];
+        box.appendChild(tag); box.appendChild(text);
+        li.appendChild(box);
+      });
+      list.appendChild(li);
+    });
+    $('baBlock').hidden = !list.children.length;
+  }
+
+  /* ---------- edit before download ---------- */
+  var paper = $('paper');
+  var LIST_PATH = /^(.*\.(?:bullets|details|items)|certifications)\.(\d+)$/;
+  function drawResume(focusPath, atEnd) {
+    R.renderResume(paper, state.result.resume, state.tpl);
+    if (state.editing) {
+      paper.querySelectorAll('[data-path]').forEach(function (n) {
+        n.setAttribute('contenteditable', 'plaintext-only');
+        if (n.contentEditable !== 'plaintext-only') n.setAttribute('contenteditable', 'true');
+        n.setAttribute('spellcheck', 'true');
+      });
+    }
+    if (focusPath) {
+      var target = paper.querySelector('[data-path="' + focusPath + '"]');
+      if (target) {
+        target.focus();
+        var sel = window.getSelection(), range = document.createRange();
+        range.selectNodeContents(target);
+        range.collapse(!atEnd ? true : false);
+        sel.removeAllRanges(); sel.addRange(range);
+      }
+    }
+  }
+  function setEditing(on) {
+    state.editing = on;
+    paper.classList.toggle('editing', on);
+    $('editBar').hidden = !on;
+    $('editBtn').setAttribute('aria-pressed', String(on));
+    $('editBtn').textContent = on ? 'Editing…' : 'Edit resume';
+    if (state.result) drawResume();
+    updateUndo();
+  }
+  function edited() { return state.result && JSON.stringify(state.result.resume) !== JSON.stringify(state.original); }
+  function updateUndo() { $('undoEdits').hidden = !edited(); }
+  function listOf(path) {
+    var m = LIST_PATH.exec(path);
+    if (!m) return null;
+    var keys = m[1].split('.'), obj = state.result.resume;
+    keys.forEach(function (k) { obj = obj[/^\d+$/.test(k) ? Number(k) : k]; });
+    return { arr: obj, index: Number(m[2]), base: m[1] };
+  }
+  var saveTimer = null;
+  paper.addEventListener('input', function (e) {
+    var n = e.target.closest && e.target.closest('[data-path]');
+    if (!n || !state.editing) return;
+    R.setField(state.result.resume, n.dataset.path, n.textContent.replace(/\s*\n\s*/g, ' '));
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { saveSession(); updateUndo(); $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx”, with your edits.'; }, 300);
+  });
+  paper.addEventListener('keydown', function (e) {
+    var n = e.target.closest && e.target.closest('[data-path]');
+    if (!n || !state.editing || e.key !== 'Enter') return;
+    e.preventDefault();
+    var l = listOf(n.dataset.path);
+    if (!l) { n.blur(); return; }
+    // Enter in a bullet: split it at the cursor into two bullets.
+    var sel = window.getSelection(), text = n.textContent, cut = text.length;
+    if (sel.rangeCount && n.contains(sel.anchorNode)) {
+      var r = document.createRange(); r.selectNodeContents(n); r.setEnd(sel.anchorNode, sel.anchorOffset);
+      cut = r.toString().length;
+    }
+    l.arr.splice(l.index, 1, text.slice(0, cut).trim(), text.slice(cut).trim());
+    drawResume(l.base + '.' + (l.index + 1));
+    saveSession(); updateUndo();
+  });
+  paper.addEventListener('focusout', function (e) {
+    var n = e.target.closest && e.target.closest('[data-path]');
+    if (!n || !state.editing || n.textContent.trim()) return;
+    var l = listOf(n.dataset.path);
+    if (!l) return;
+    // An emptied bullet is deleted once the visitor leaves it.
+    setTimeout(function () {
+      if (l.arr[l.index] !== undefined && !String(l.arr[l.index]).trim()) {
+        l.arr.splice(l.index, 1);
+        drawResume();
+        saveSession(); updateUndo();
+      }
+    }, 0);
+  });
+  paper.addEventListener('paste', function (e) {
+    if (!state.editing) return;
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData('text').replace(/\s*\n\s*/g, ' ');
+    if (!document.execCommand('insertText', false, text)) {
+      var sel = window.getSelection();
+      if (sel.rangeCount) { sel.deleteFromDocument(); sel.getRangeAt(0).insertNode(document.createTextNode(text)); }
+    }
+  });
+  $('editBtn').addEventListener('click', function () {
+    if (!state.result) return;
+    setEditing(!state.editing);
+    if (state.editing) {
+      var first = paper.querySelector('[data-path]');
+      $('editBar').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      if (first) setTimeout(function () { first.focus(); }, 150);
+    }
+  });
+  $('doneEdit').addEventListener('click', function () {
+    setEditing(false);
+    $('copyStatus').textContent = edited() ? 'Edits saved. Download Word or Save as PDF to get your updated resume.' : '';
+    $('editBtn').focus();
+  });
+  $('undoEdits').addEventListener('click', function () {
+    state.result.resume = JSON.parse(JSON.stringify(state.original));
+    drawResume();
+    saveSession(); updateUndo();
+    $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx”. Use Save as PDF for a PDF copy.';
+    $('copyStatus').textContent = 'Your edits were undone.';
+  });
 
   /** "Jordan Reyes - Data Analyst Resume": the person's name and the job title they applied with. */
   function fileBase() {
@@ -339,6 +481,7 @@
     $('copyStatus').textContent = 'Downloaded “' + fileBase() + '.docx”. Check your Downloads folder.';
   });
   $('dlPdf').addEventListener('click', function () {
+    if (state.editing) setEditing(false);
     var old = document.title;
     document.title = fileBase();
     window.print();
@@ -396,7 +539,7 @@
     var a = $('tpl-' + id), b = $('tplm-' + id);
     if (a) a.checked = true;
     if (b) b.checked = true;
-    if (state.result) R.renderResume($('paper'), state.result.resume, state.tpl);
+    if (state.result) drawResume();
     if (announce) $('copyStatus').textContent = R.template(id).name + ' template selected. Downloads use it too.';
   }
   buildPicker();
@@ -404,7 +547,7 @@
   // Bring back the last result after a refresh in the same tab.
   try {
     var saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null');
-    if (saved && saved.data && saved.data.resume) showResult(saved.data, !!saved.demo, false, saved.jobTitle);
+    if (saved && saved.data && saved.data.resume) showResult(saved.data, !!saved.demo, false, saved.jobTitle, saved.original);
   } catch (e) { /* nothing saved */ }
 
   readiness();

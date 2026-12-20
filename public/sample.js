@@ -130,6 +130,14 @@ window.SHORTLIST_SAMPLE = {
         { requirement: '2+ years in a data or reporting role', strength: 'strong', where: 'Reporting Coordinator since Mar 2022, plus the Summary.' },
         { requirement: 'Advanced Excel (pivot tables, Power Query)', strength: 'partial', where: 'Skills: pivot tables, VLOOKUP and macros. Power Query is not shown.' }
       ],
+      rewrites: [
+        { before: 'Hard-working professional looking for a new opportunity to grow my skills.', after: 'Reporting and data professional with 2+ years turning sales and inventory data into weekly KPI reporting and Power BI dashboards. Writes SQL to pull data from operational databases, automates recurring reports in Excel, and works directly with managers across departments to define what they need. Brings four years of retail operations experience in inventory, ordering and team leadership.' },
+        { before: '- Used SQL to get data from the company database', after: 'Write SQL queries to pull sales and inventory data from the company database for weekly reporting' },
+        { before: '- Made dashboards in Power BI for the sales team', after: 'Build and maintain Power BI dashboards (data visualization) used by the sales team to track performance' },
+        { before: '- Set up an Excel macro so the inventory report did not need to be copied by hand anymore, saved about 4 hours a week', after: 'Automated the weekly inventory report with an Excel macro, removing manual copying and saving about 4 hours a week' },
+        { before: '- Worked with managers in different departments to understand what reports they needed', after: 'Gather reporting requirements from managers across departments and turn them into reports they use' },
+        { before: '- Did the weekly sales numbers in Excel and sent them to the district manager', after: 'Compiled weekly sales figures in Excel and reported them to the district manager' }
+      ],
       changes: [
         'Replaced the generic objective with a summary aimed at a Data Analyst role.',
         'Rewrote Northwind bullets with strong verbs and the posting\'s terms (SQL queries, Power BI dashboards, KPI reports).',

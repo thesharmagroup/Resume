@@ -146,7 +146,7 @@
       if (b.type === 'heading') { body.push(heading(b.text)); firstInSection = true; return; }
       if (b.type === 'role') body.push(para(run(b.text, { bold: true }), { before: firstInSection ? 0 : sp(140), after: 0, keep: true }));
       else if (b.type === 'meta') body.push(para(run(b.text, { color: '444444' }), { after: sp(40), keep: true }));
-      else if (b.type === 'bullet') body.push(para(run(b.text), { bullet: true, after: sp(30) }));
+      else if (b.type === 'bullet') { if (b.text.trim()) body.push(para(run(b.text), { bullet: true, after: sp(30) })); }
       else if (b.type === 'skill') body.push(para((b.label ? run(b.label, { bold: true }) : '') + run(b.text), { after: sp(40) }));
       else body.push(para(run(b.text), { after: sp(60) }));
       firstInSection = false;

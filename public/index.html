@@ -152,6 +152,7 @@
       <div class="actions">
         <button type="button" class="btn-white sm" id="dlDocx">Download resume (Word)</button>
         <button type="button" class="btn-ghost sm" id="dlPdf">Save as PDF</button>
+        <button type="button" class="btn-ghost sm" id="editBtn" aria-pressed="false">Edit resume</button>
         <button type="button" class="btn-ghost sm" id="again">Tailor another</button>
       </div>
     </div>
@@ -160,6 +161,13 @@
       <div class="tpl-row" id="tplRow"></div>
     </fieldset>
     <p class="file-hint" id="fileHint"></p>
+    <div class="edit-bar" id="editBar" hidden>
+      <p><strong>Editing.</strong> Click any text on the resume to change it. In a bullet, press Enter to add a new bullet; empty a bullet to delete it. Downloads include your changes.</p>
+      <div class="edit-actions">
+        <button type="button" class="btn-ghost sm" id="undoEdits" hidden>Undo my edits</button>
+        <button type="button" class="btn-white sm" id="doneEdit">Done editing</button>
+      </div>
+    </div>
     <p class="copy-status" id="copyStatus" role="status"></p>
 
     <div class="result-grid">
@@ -206,6 +214,11 @@
         </div>
       </div>
     </div>
+    <section class="ba" id="baBlock" aria-labelledby="baTitle">
+      <h2 id="baTitle">Before and after</h2>
+      <p class="rep-sub">Lines from your original resume, and how they were rewritten for this job.</p>
+      <ol class="ba-list" id="baList"></ol>
+    </section>
   </div>
 </section>
 

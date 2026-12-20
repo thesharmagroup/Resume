@@ -4,6 +4,8 @@ A visitor pastes a **job title**, the **job description** and their **current re
 file). Claude (Anthropic's best model, Claude Opus 5.5) rewrites the resume for that job and the visitor gets:
 
 - the tailored resume, shown on the page, with **Download Word** and **Save as PDF** buttons;
+- **Edit resume**: click any text on the preview to change it, press Enter in a bullet to add one, empty a bullet to delete it, or **Undo my edits**; downloads include the edits;
+- **Before and after**: 4-8 of the most improved lines, original next to the rewrite;
 - a choice of **4 ATS-friendly templates** (Classic, Modern, Executive, Compact); the preview, Word file and PDF all follow the one picked;
 - **How your resume answers the job**: each of the job's main duties, marked Covered / Partly / Not yet, with where the new resume proves it;
 - a **keyword match score** (before → after) and every key term from the job, marked *already there*, *now worded in* or *not on your resume*;

@@ -29,3 +29,25 @@ test('each template keeps all the content, only in its own section order', () =>
 test('an unknown template id falls back to Classic', () => {
   assert.equal(R.template('fancy-two-column').id, 'classic');
 });
+
+test('an edit on the preview is written back to the right field', () => {
+  const r = structuredClone(resume);
+  R.setField(r, 'experience.0.bullets.1', 'Built 12 Power BI dashboards');
+  R.setField(r, 'contact.phone', '(709) 555-0199');
+  R.setField(r, 'skills.0.items', 'SQL,  Power BI , Excel');
+  R.setField(r, 'name', 'Jordan A. Reyes');
+  assert.equal(r.experience[0].bullets[1], 'Built 12 Power BI dashboards');
+  assert.equal(r.contact.phone, '(709) 555-0199');
+  assert.deepEqual(r.skills[0].items, ['SQL', 'Power BI', 'Excel']);
+  assert.equal(r.name, 'Jordan A. Reyes');
+  assert.equal(resume.name, 'Jordan Reyes'); // the original is untouched
+});
+
+test('every editable piece of the preview points at a real field', () => {
+  const blocks = R.resumeBlocks(resume, R.template('classic'));
+  const get = (path) => path.split('.').reduce((o, k) => o[/^\d+$/.test(k) ? Number(k) : k], resume);
+  for (const b of blocks) for (const s of b.segs) if (s.path) {
+    const v = get(s.path);
+    assert.equal(Array.isArray(v) ? v.join(', ') : v, s.text, s.path);
+  }
+});
