@@ -22,7 +22,7 @@ Want to do the same thing by hand in Gemini or ChatGPT? Use [`resume-prompt.md`]
 
 | Item | Cost |
 |---|---|
-| Cloudflare Pages + Functions + KV | Free at this size |
+| Cloudflare Workers + static assets + KV | Free at this size |
 | Claude Opus 5.5 | About **10–20 cents per resume** (estimate: a long resume or job posting costs more). Check the real number on the Anthropic Console's Usage page after your first few runs. |
 
 Built-in limits so the bill can't run away:
@@ -83,17 +83,17 @@ Copy the `id` it prints into `wrangler.toml`, replacing `PASTE_KV_NAMESPACE_ID_H
 ### 3. Deploy and add the secrets
 
 ```bash
-npx wrangler pages deploy public --project-name shortlist
+npx wrangler deploy
 ```
 
-The first time, it asks to create the project: say yes. Then add the secrets (each command asks you to paste the value):
+Then add the secrets (each command asks you to paste the value):
 
 ```bash
-npx wrangler pages secret put ANTHROPIC_API_KEY --project-name shortlist
+npx wrangler secret put ANTHROPIC_API_KEY
 ```
 
 ```bash
-npx wrangler pages secret put IP_SALT --project-name shortlist
+npx wrangler secret put IP_SALT
 ```
 
 For `IP_SALT`, type any long random sentence. It scrambles visitor IP addresses before they are counted.
@@ -101,11 +101,11 @@ For `IP_SALT`, type any long random sentence. It scrambles visitor IP addresses 
 Deploy once more so the secrets are picked up:
 
 ```bash
-npx wrangler pages deploy public --project-name shortlist
+npx wrangler deploy
 ```
 
 > Dragging the `public` folder into the Cloudflare dashboard is **not enough**: that publishes the page without the
-> AI backend. Always deploy with the command above.
+> AI backend.
 
 ### 4. Turn on the "I am human" check (recommended before you share the link)
 
@@ -114,32 +114,30 @@ npx wrangler pages deploy public --project-name shortlist
 3. Save the **secret key**:
 
 ```bash
-npx wrangler pages secret put TURNSTILE_SECRET --project-name shortlist
+npx wrangler secret put TURNSTILE_SECRET
 ```
 
 4. In `wrangler.toml`, set `REQUIRE_TURNSTILE = "true"`, then deploy again.
 
 ### 5. Your own address (optional)
 
-Cloudflare dashboard → Workers & Pages → `shortlist` → **Custom domains** → add, for example,
-`shortlist.sharmagroup.dev`.
+Cloudflare dashboard → Workers & Pages → `resume` → **Settings → Domains & Routes** → **Add → Custom domain** →
+`resume.sharmagroup.dev`.
 
 ---
 
 ## Easier: deploy from GitHub in the Cloudflare dashboard (no terminal)
 
-1. **Storage & databases → Workers KV → Create**: name it `SHORTLIST_KV`, copy its ID, and put it in
-   `wrangler.toml` in place of `PASTE_KV_NAMESPACE_ID_HERE` (edit the file on GitHub with the pencil icon and commit).
-2. **Workers & Pages → Create → Pages → Connect to Git** → choose `thesharmagroup/Resume`.
-   - Production branch: `main`
-   - Framework preset: None
-   - Build command: `npm install`
-   - Build output directory: `public`
+This project is a **Cloudflare Worker** (named `resume`) that serves the `public/` folder and the `/api/tailor` endpoint.
+
+1. The KV store `SHORTLIST_KV` already exists and its ID is in `wrangler.toml`.
+2. **Workers & Pages → Create → Import a repository** → choose `thesharmagroup/Resume`.
+   - Project name: `resume` (must match `name` in `wrangler.toml`)
+   - Build command: leave empty
+   - Deploy command: `npx wrangler deploy`
    - Root directory: leave empty
-3. **Save and Deploy**.
-4. **Settings → Variables and Secrets**: add `ANTHROPIC_API_KEY` and `IP_SALT` as type **Secret** (Production),
-   then **Deployments → Retry deployment**.
-5. **Custom domains** → add `resume.sharmagroup.dev`.
+3. **Settings → Variables and Secrets**: add `ANTHROPIC_API_KEY` and `IP_SALT` as type **Secret**.
+4. **Settings → Domains & Routes → Add → Custom domain** → `resume.sharmagroup.dev`.
 
 After this, every change pushed to `main` goes live by itself.
 
@@ -190,6 +188,7 @@ built-in Jordan Reyes example, clearly labelled as a sample.
 | `public/render.js` | Draws the resume, the plain-text copy and the match report (text only, never HTML) |
 | `public/motion.js`, `boot.js` | Entrance animation, logo, mobile menu |
 | `public/sample.js` | The example job, resume and result |
+| `src/worker.js` | Worker entry: sends `/api/tailor` to the API, everything else to `public/` |
 | `functions/api/tailor.js` | `POST /api/tailor`: checks, daily limits, then streams the result |
 | `lib/claude.js` | The Claude call (Opus 5.5, adaptive thinking, effort `medium`, structured JSON output, refusal fallback) |
 | `lib/prompt.js` | What Claude is told, including the "never invent" rules |

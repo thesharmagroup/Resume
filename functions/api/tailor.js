@@ -29,7 +29,7 @@ async function prepare(request, env) {
   return { client, input: checked.value, quota };
 }
 
-function streamRun(client, input, quota) {
+function streamRun(client, input, quota, waitUntil) {
   const enc = new TextEncoder();
   const { readable, writable } = new TransformStream();
   const writer = writable.getWriter();
@@ -38,7 +38,7 @@ function streamRun(client, input, quota) {
   const beat = setInterval(() => send({ t: 'wait' }), LIMITS.heartbeatMs);
   send({ t: 'wait' });
 
-  (async () => {
+  const work = (async () => {
     try {
       const data = await tailorResume(client, input);
       await send({ t: 'done', data, left: quota.left });
@@ -51,6 +51,8 @@ function streamRun(client, input, quota) {
       writer.close().catch(() => {});
     }
   })();
+  // Keep the Worker alive until the answer is written, even if the visitor's connection drops.
+  if (typeof waitUntil === 'function') waitUntil(work);
 
   return new Response(readable, {
     headers: {
@@ -61,10 +63,10 @@ function streamRun(client, input, quota) {
   });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   try {
     const { client, input, quota } = await prepare(request, env);
-    return streamRun(client, input, quota);
+    return streamRun(client, input, quota, waitUntil);
   } catch (err) {
     if (err instanceof HttpError) return json({ error: err.message, ...err.extra }, err.status);
     console.error('Unhandled API error', err);

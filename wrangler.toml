@@ -1,12 +1,14 @@
-# Cloudflare Pages project for Shortlist. See README.md for the full setup.
-name = "shortlist"
-pages_build_output_dir = "public"
+# Cloudflare Worker for Shortlist (static site in public/ plus the /api/tailor endpoint). See README.md.
+name = "resume"
+main = "src/worker.js"
 compatibility_date = "2025-11-18"
 compatibility_flags = ["nodejs_compat"]
 
-# Counts rewrites per visitor per day. Create it with:
-#   npx wrangler kv namespace create SHORTLIST_KV
-# and paste the id it prints here.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Counts rewrites per visitor per day.
 [[kv_namespaces]]
 binding = "SHORTLIST_KV"
 id = "fad2a63198e44d6690b0f7e143d194f4"
@@ -16,7 +18,5 @@ DAILY_PER_IP = "5"
 DAILY_TOTAL = "5"
 REQUIRE_TURNSTILE = "false"
 
-# Secrets (never put these in this file):
-#   npx wrangler pages secret put ANTHROPIC_API_KEY
-#   npx wrangler pages secret put IP_SALT
-#   npx wrangler pages secret put TURNSTILE_SECRET   (optional, recommended)
+# Secrets: add these in the dashboard (Settings > Variables and Secrets, type Secret), never in this file:
+#   ANTHROPIC_API_KEY, IP_SALT, TURNSTILE_SECRET (optional, recommended)
