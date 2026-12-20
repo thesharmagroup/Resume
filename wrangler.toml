@@ -9,7 +9,7 @@ compatibility_flags = ["nodejs_compat"]
 # and paste the id it prints here.
 [[kv_namespaces]]
 binding = "SHORTLIST_KV"
-id = "PASTE_KV_NAMESPACE_ID_HERE"
+id = "fad2a63198e44d6690b0f7e143d194f4"
 
 [vars]
 DAILY_PER_IP = "5"
