@@ -119,75 +119,53 @@
   }
   function para(runs, o) {
     o = o || {};
-    // Schema order: keepNext, numPr, pBdr, spacing.
+    // Schema order: keepNext, numPr, pBdr, spacing, jc.
     var pp = (o.keep ? '<w:keepNext/>' : '') +
       (o.bullet ? '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>' : '') +
-      (o.rule ? '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="222222"/></w:pBdr>' : '') +
-      '<w:spacing w:before="' + (o.before || 0) + '" w:after="' + (o.after == null ? 60 : o.after) + '"/>';
+      (o.rule ? '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="' + (o.ruleColor || '222222') + '"/></w:pBdr>' : '') +
+      '<w:spacing w:before="' + (o.before || 0) + '" w:after="' + (o.after == null ? 60 : o.after) + '"/>' +
+      (o.center ? '<w:jc w:val="center"/>' : '');
     return '<w:p><w:pPr>' + pp + '</w:pPr>' + runs + '</w:p>';
   }
-  function heading(text) { return para(run(text, { bold: true, size: 22, caps: true, spacing: 20 }), { before: 220, after: 80, rule: true, keep: true }); }
-
-  /** document.xml for a tailored resume (same order and wording as the on-screen preview). */
-  function documentXml(r, parts) {
+  /** document.xml for a tailored resume, using the same blocks (and order) as the on-screen preview. */
+  function documentXml(r, R, tpl) {
+    var g = tpl.gap;
+    var sp = function (n) { return Math.round(n * g); };
+    var accent = tpl.accent;
+    function heading(text) {
+      return para(run(tpl.headingCaps ? text : text, { bold: true, size: tpl.size + 2, caps: tpl.headingCaps, spacing: tpl.headingCaps ? 20 : 0, color: accent }),
+        { before: sp(220), after: sp(80), rule: tpl.headingRule, ruleColor: accent, keep: true, center: tpl.center && tpl.headingRule });
+    }
     var body = [];
-    body.push(para(run(r.name || 'Your Name', { bold: true, size: 36 }), { after: 20 }));
-    if (r.headline) body.push(para(run(r.headline, { bold: true, size: 24, color: '333333' }), { after: 40 }));
-    var contact = parts.contactLine(r);
-    if (contact) body.push(para(run(contact, { size: 20, color: '333333' }), { after: 120 }));
-    if (r.summary) { body.push(heading('Summary')); body.push(para(run(r.summary))); }
-    if (r.skills.length) {
-      body.push(heading('Skills'));
-      r.skills.forEach(function (g) {
-        if (!g.items.length) return;
-        body.push(para((g.group ? run(g.group + ': ', { bold: true }) : '') + run(g.items.join(', ')), { after: 40 }));
-      });
-    }
-    if (r.experience.length) {
-      body.push(heading('Experience'));
-      r.experience.forEach(function (j, i) {
-        body.push(para(run(parts.roleLine(j), { bold: true }), { before: i ? 140 : 0, after: 0, keep: true }));
-        var meta = parts.metaLine(j);
-        if (meta) body.push(para(run(meta, { color: '444444' }), { after: 40, keep: true }));
-        j.bullets.forEach(function (b) { body.push(para(run(b), { bullet: true, after: 30 })); });
-      });
-    }
-    if (r.projects.length) {
-      body.push(heading('Projects'));
-      r.projects.forEach(function (p, i) {
-        body.push(para(run(p.name, { bold: true }), { before: i ? 100 : 0, after: 20, keep: true }));
-        p.bullets.forEach(function (b) { body.push(para(run(b), { bullet: true, after: 30 })); });
-      });
-    }
-    if (r.education.length) {
-      body.push(heading('Education'));
-      r.education.forEach(function (e) {
-        body.push(para(run(e.credential, { bold: true }), { after: 0, keep: true }));
-        var meta = parts.eduMeta(e);
-        if (meta) body.push(para(run(meta, { color: '444444' }), { after: 40 }));
-        e.details.forEach(function (d) { body.push(para(run(d), { bullet: true, after: 30 })); });
-      });
-    }
-    if (r.certifications.length) {
-      body.push(heading('Certifications'));
-      r.certifications.forEach(function (c) { body.push(para(run(c), { bullet: true, after: 30 })); });
-    }
-    r.extra_sections.forEach(function (s) {
-      if (!s.items.length) return;
-      body.push(heading(s.heading || 'Additional'));
-      s.items.forEach(function (it) { body.push(para(run(it), { bullet: true, after: 30 })); });
+    body.push(para(run(r.name || 'Your Name', { bold: true, size: tpl.nameSize, color: tpl.id === 'modern' ? accent : null }), { after: 20, center: tpl.center }));
+    if (r.headline) body.push(para(run(r.headline, { bold: true, size: tpl.size + 2, color: '333333' }), { after: 40, center: tpl.center }));
+    var contact = R.parts.contactLine(r);
+    if (contact) body.push(para(run(contact, { size: tpl.size - 2, color: '333333' }), { after: sp(120), center: tpl.center }));
+    var firstInSection = false;
+    R.resumeBlocks(r, tpl).forEach(function (b) {
+      if (b.type === 'heading') { body.push(heading(b.text)); firstInSection = true; return; }
+      if (b.type === 'role') body.push(para(run(b.text, { bold: true }), { before: firstInSection ? 0 : sp(140), after: 0, keep: true }));
+      else if (b.type === 'meta') body.push(para(run(b.text, { color: '444444' }), { after: sp(40), keep: true }));
+      else if (b.type === 'bullet') body.push(para(run(b.text), { bullet: true, after: sp(30) }));
+      else if (b.type === 'skill') body.push(para((b.label ? run(b.label, { bold: true }) : '') + run(b.text), { after: sp(40) }));
+      else body.push(para(run(b.text), { after: sp(60) }));
+      firstInSection = false;
     });
+    var m = tpl.margin;
     return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<w:document xmlns:w="' + W + '"><w:body>' + body.join('') +
-      '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1008" w:right="1080" w:bottom="1008" w:left="1080" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>' +
+      '<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="' + m + '" w:right="' + m + '" w:bottom="' + m + '" w:left="' + m + '" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr>' +
       '</w:body></w:document>';
   }
 
-  var STYLES = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="' + W + '">' +
-    '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>' +
-    '<w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="en-CA"/></w:rPr></w:rPrDefault>' +
-    '<w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="259" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
-    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>';
+  function styles(tpl) {
+    var f = esc(tpl.font);
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="' + W + '">' +
+      '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="' + f + '" w:hAnsi="' + f + '" w:eastAsia="' + f + '" w:cs="' + f + '"/>' +
+      '<w:sz w:val="' + tpl.size + '"/><w:szCs w:val="' + tpl.size + '"/><w:lang w:val="en-CA"/></w:rPr></w:rPrDefault>' +
+      '<w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="259" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>';
+  }
   var NUMBERING = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering xmlns:w="' + W + '">' +
     '<w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/>' +
     '<w:lvlText w:val="\u2022"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="360" w:hanging="270"/></w:pPr></w:lvl></w:abstractNum>' +
@@ -209,14 +187,15 @@
       'xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>' + esc((r.name || 'Resume') + ' - Resume') + '</dc:title><dc:creator>' + esc(r.name || '') + '</dc:creator></cp:coreProperties>';
   }
 
-  function buildDocx(resume, parts) {
+  function buildDocx(resume, R, tplId) {
+    var tpl = R.template(tplId);
     return zip([
       { name: '[Content_Types].xml', text: CONTENT_TYPES },
       { name: '_rels/.rels', text: RELS },
       { name: 'docProps/core.xml', text: core(resume) },
       { name: 'word/_rels/document.xml.rels', text: DOC_RELS },
-      { name: 'word/document.xml', text: documentXml(resume, parts) },
-      { name: 'word/styles.xml', text: STYLES },
+      { name: 'word/document.xml', text: documentXml(resume, R, tpl) },
+      { name: 'word/styles.xml', text: styles(tpl) },
       { name: 'word/numbering.xml', text: NUMBERING }
     ]);
   }

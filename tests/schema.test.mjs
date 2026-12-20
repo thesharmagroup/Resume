@@ -36,3 +36,11 @@ test('match score counts required terms double and agrees with the sample', () =
     { term: 'b', importance: 'preferred', status: 'matched' }
   ]), { before: 33, after: 33 });
 });
+
+test('the prompt tells Claude to merge "X or Y" requirements and to credit evidenced soft skills', async () => {
+  const { SYSTEM_PROMPT } = await import('../lib/prompt.js');
+  assert.match(SYSTEM_PROMPT, /alternatives \("Power BI or Tableau"/);
+  assert.match(SYSTEM_PROMPT, /Never list an alternative the candidate lacks/);
+  assert.match(SYSTEM_PROMPT, /Soft skills and general terms/);
+  assert.match(SYSTEM_PROMPT, /Never invent employers/);
+});

@@ -152,6 +152,10 @@
         <button type="button" class="btn-ghost sm" id="again">Tailor another</button>
       </div>
     </div>
+    <fieldset class="tpl-pick">
+      <legend>Choose a template <span>All four are ATS-friendly: one column, real text, standard headings.</span></legend>
+      <div class="tpl-row" id="tplRow"></div>
+    </fieldset>
     <p class="file-hint" id="fileHint"></p>
     <p class="copy-status" id="copyStatus" role="status"></p>
 
@@ -251,6 +255,7 @@
       <details><summary>Will this guarantee me an interview?</summary><p>No tool can. Shortlist makes sure your resume is read correctly and matches the job’s language, so a recruiter actually sees what you’ve done. Your experience still has to fit the role.</p></details>
       <details><summary>Does it make things up?</summary><p>No. It rewords and reorganises what’s on your resume. If a number would help, it asks you to add one under “Check before you send” instead of guessing. Skills you don’t show are listed as gaps.</p></details>
       <details><summary>Which files can I upload?</summary><p>PDF, Word (.docx) or plain text, up to 5 MB. Scanned PDFs (photos of paper) may not read well. If yours doesn’t, paste the text instead.</p></details>
+      <details><summary>Which template should I choose?</summary><p>Any of them. All four are one column with standard headings, so every ATS reads them the same way. Classic suits almost any job. Modern puts your experience first. Executive has a centred header, for senior roles. Compact fits more on one page.</p></details>
       <details><summary>Should I send the Word file or the PDF?</summary><p>Use Word (.docx) when the application asks for it or doesn’t say. It’s the safest format for older systems. Use the PDF when you email a person or the posting asks for PDF.</p></details>
       <details><summary>Is it free?</summary><p>Yes, while we’re in early access. The site makes a limited number of free rewrites each day, so if today’s are used up, please come back tomorrow.</p></details>
       <details><summary>Should I tailor my resume for every job?</summary><p>For jobs you really want, yes. Run it once per posting. Each employer uses different words for the same skills, and matching them is what the ATS looks for.</p></details>
@@ -268,6 +273,7 @@
 </footer>
 
 <script src="sample.js"></script>
+<script src="templates.js"></script>
 <script src="docx.js"></script>
 <script src="render.js"></script>
 <script src="motion.js"></script>

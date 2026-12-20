@@ -1,24 +1,81 @@
 /* Turns Claude's structured answer into the on-screen resume, the plain-text copy and the match report.
+   One block list (resumeBlocks) feeds the preview, the text copy and the Word file, so all three match.
    Everything is set with textContent: nothing from the model or the visitor is ever parsed as HTML. */
 (function () {
   'use strict';
+
+  var TEMPLATES = window.SHORTLIST_TEMPLATES || [];
+  function template(id) {
+    for (var i = 0; i < TEMPLATES.length; i++) if (TEMPLATES[i].id === id) return TEMPLATES[i];
+    return TEMPLATES[0];
+  }
 
   var parts = {
     contactLine: function (r) {
       var c = r.contact || {};
       return [c.location, c.phone, c.email].concat(c.links || []).filter(Boolean).join(' | ');
     },
-    roleLine: function (j) {
-      return [j.title, j.company].filter(Boolean).join(', ');
-    },
+    roleLine: function (j) { return [j.title, j.company].filter(Boolean).join(', '); },
     metaLine: function (j) {
       var dates = [j.start, j.end].filter(Boolean).join(' – ');
       return [j.location, dates].filter(Boolean).join(' | ');
     },
-    eduMeta: function (e) {
-      return [e.school, e.location, e.end].filter(Boolean).join(' | ');
-    }
+    eduMeta: function (e) { return [e.school, e.location, e.end].filter(Boolean).join(' | '); }
   };
+
+  /** The resume body as a flat list of blocks, in the template's section order. */
+  function resumeBlocks(r, tpl) {
+    var out = [];
+    var add = function (type, text, extra) { var b = { type: type, text: text }; if (extra) for (var k in extra) b[k] = extra[k]; out.push(b); };
+    var builders = {
+      summary: function () { if (r.summary) { add('heading', 'Summary'); add('para', r.summary); } },
+      skills: function () {
+        var groups = r.skills.filter(function (g) { return g.items.length; });
+        if (!groups.length) return;
+        add('heading', 'Skills');
+        groups.forEach(function (g) { add('skill', g.items.join(', '), { label: g.group ? g.group + ': ' : '' }); });
+      },
+      experience: function () {
+        if (!r.experience.length) return;
+        add('heading', 'Experience');
+        r.experience.forEach(function (j) {
+          add('role', parts.roleLine(j));
+          var meta = parts.metaLine(j);
+          if (meta) add('meta', meta);
+          j.bullets.forEach(function (b) { add('bullet', b); });
+        });
+      },
+      projects: function () {
+        if (!r.projects.length) return;
+        add('heading', 'Projects');
+        r.projects.forEach(function (p) { add('role', p.name); p.bullets.forEach(function (b) { add('bullet', b); }); });
+      },
+      education: function () {
+        if (!r.education.length) return;
+        add('heading', 'Education');
+        r.education.forEach(function (e) {
+          add('role', e.credential);
+          var meta = parts.eduMeta(e);
+          if (meta) add('meta', meta);
+          e.details.forEach(function (d) { add('bullet', d); });
+        });
+      },
+      certifications: function () {
+        if (!r.certifications.length) return;
+        add('heading', 'Certifications');
+        r.certifications.forEach(function (c) { add('bullet', c); });
+      },
+      extra: function () {
+        r.extra_sections.forEach(function (s) {
+          if (!s.items.length) return;
+          add('heading', s.heading || 'Additional');
+          s.items.forEach(function (t) { add('bullet', t); });
+        });
+      }
+    };
+    tpl.order.forEach(function (key) { builders[key](); });
+    return out;
+  }
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -26,113 +83,54 @@
     if (text != null) n.textContent = text;
     return n;
   }
-  function list(items) {
-    var ul = el('ul');
-    items.forEach(function (t) { ul.appendChild(el('li', null, t)); });
-    return ul;
-  }
 
-  function renderResume(paper, r) {
+  function renderResume(paper, r, tplId) {
+    var tpl = template(tplId);
     paper.textContent = '';
-    paper.appendChild(el('h3', 'r-name', r.name || 'Your Name'));
-    if (r.headline) paper.appendChild(el('p', 'r-headline', r.headline));
+    paper.dataset.template = tpl.id;
+    var head = el('header', 'r-head');
+    head.appendChild(el('h3', 'r-name', r.name || 'Your Name'));
+    if (r.headline) head.appendChild(el('p', 'r-headline', r.headline));
     var contact = parts.contactLine(r);
-    if (contact) paper.appendChild(el('p', 'r-contact', contact));
+    if (contact) head.appendChild(el('p', 'r-contact', contact));
+    paper.appendChild(head);
 
-    if (r.summary) { paper.appendChild(el('h4', null, 'Summary')); paper.appendChild(el('p', null, r.summary)); }
-    var skills = r.skills.filter(function (g) { return g.items.length; });
-    if (skills.length) {
-      paper.appendChild(el('h4', null, 'Skills'));
-      skills.forEach(function (g) {
+    var box = paper, list = null;
+    resumeBlocks(r, tpl).forEach(function (b) {
+      if (b.type === 'heading') { box = paper; list = null; paper.appendChild(el('h4', null, b.text)); return; }
+      if (b.type === 'role') { box = el('div', 'r-job'); list = null; paper.appendChild(box); box.appendChild(el('p', 'r-role', b.text)); return; }
+      if (b.type === 'bullet') {
+        if (!list) { list = el('ul'); box.appendChild(list); }
+        list.appendChild(el('li', null, b.text));
+        return;
+      }
+      list = null;
+      if (b.type === 'meta') box.appendChild(el('p', 'r-meta', b.text));
+      else if (b.type === 'skill') {
         var p = el('p', 'r-skill');
-        if (g.group) p.appendChild(el('b', null, g.group + ': '));
-        p.appendChild(document.createTextNode(g.items.join(', ')));
-        paper.appendChild(p);
-      });
-    }
-    if (r.experience.length) {
-      paper.appendChild(el('h4', null, 'Experience'));
-      r.experience.forEach(function (j) {
-        var box = el('div', 'r-job');
-        box.appendChild(el('p', 'r-role', parts.roleLine(j)));
-        var meta = parts.metaLine(j);
-        if (meta) box.appendChild(el('p', 'r-meta', meta));
-        if (j.bullets.length) box.appendChild(list(j.bullets));
-        paper.appendChild(box);
-      });
-    }
-    if (r.projects.length) {
-      paper.appendChild(el('h4', null, 'Projects'));
-      r.projects.forEach(function (p) {
-        var box = el('div', 'r-job');
-        box.appendChild(el('p', 'r-role', p.name));
-        if (p.bullets.length) box.appendChild(list(p.bullets));
-        paper.appendChild(box);
-      });
-    }
-    if (r.education.length) {
-      paper.appendChild(el('h4', null, 'Education'));
-      r.education.forEach(function (e) {
-        var box = el('div', 'r-job');
-        box.appendChild(el('p', 'r-role', e.credential));
-        var meta = parts.eduMeta(e);
-        if (meta) box.appendChild(el('p', 'r-meta', meta));
-        if (e.details.length) box.appendChild(list(e.details));
-        paper.appendChild(box);
-      });
-    }
-    if (r.certifications.length) {
-      paper.appendChild(el('h4', null, 'Certifications'));
-      paper.appendChild(list(r.certifications));
-    }
-    r.extra_sections.forEach(function (s) {
-      if (!s.items.length) return;
-      paper.appendChild(el('h4', null, s.heading || 'Additional'));
-      paper.appendChild(list(s.items));
+        if (b.label) p.appendChild(el('b', null, b.label));
+        p.appendChild(document.createTextNode(b.text));
+        box.appendChild(p);
+      } else box.appendChild(el('p', null, b.text));
     });
   }
 
   /** Plain text in the same order, for pasting into an application form's text box. */
-  function toText(r) {
+  function toText(r, tplId) {
+    var tpl = template(tplId);
     var out = [r.name || 'Your Name'];
     if (r.headline) out.push(r.headline);
     var contact = parts.contactLine(r);
     if (contact) out.push(contact);
-    function section(title, lines) {
-      if (!lines.length) return;
-      out.push('', title.toUpperCase());
-      lines.forEach(function (l) { out.push(l); });
-    }
-    if (r.summary) section('Summary', [r.summary]);
-    section('Skills', r.skills.filter(function (g) { return g.items.length; }).map(function (g) {
-      return (g.group ? g.group + ': ' : '') + g.items.join(', ');
-    }));
-    var exp = [];
-    r.experience.forEach(function (j, i) {
-      if (i) exp.push('');
-      exp.push(parts.roleLine(j));
-      var meta = parts.metaLine(j);
-      if (meta) exp.push(meta);
-      j.bullets.forEach(function (b) { exp.push('- ' + b); });
+    var afterHeading = false;
+    resumeBlocks(r, tpl).forEach(function (b) {
+      if (b.type === 'heading') { out.push('', b.text.toUpperCase()); afterHeading = true; return; }
+      if (b.type === 'role') { if (!afterHeading) out.push(''); out.push(b.text); }
+      else if (b.type === 'bullet') out.push('- ' + b.text);
+      else if (b.type === 'skill') out.push(b.label + b.text);
+      else out.push(b.text);
+      afterHeading = false;
     });
-    section('Experience', exp);
-    var proj = [];
-    r.projects.forEach(function (p, i) {
-      if (i) proj.push('');
-      proj.push(p.name);
-      p.bullets.forEach(function (b) { proj.push('- ' + b); });
-    });
-    section('Projects', proj);
-    var edu = [];
-    r.education.forEach(function (e) {
-      edu.push(e.credential);
-      var meta = parts.eduMeta(e);
-      if (meta) edu.push(meta);
-      e.details.forEach(function (d) { edu.push('- ' + d); });
-    });
-    section('Education', edu);
-    section('Certifications', r.certifications.map(function (c) { return '- ' + c; }));
-    r.extra_sections.forEach(function (s) { section(s.heading || 'Additional', s.items.map(function (t) { return '- ' + t; })); });
     return out.join('\n');
   }
 
@@ -189,5 +187,8 @@
     return total ? { before: Math.round((b / total) * 100), after: Math.round((a / total) * 100) } : { before: 0, after: 0 };
   }
 
-  window.ShortlistRender = { parts: parts, renderResume: renderResume, renderReport: renderReport, toText: toText, matchScores: matchScores };
+  window.ShortlistRender = {
+    parts: parts, template: template, resumeBlocks: resumeBlocks,
+    renderResume: renderResume, renderReport: renderReport, toText: toText, matchScores: matchScores
+  };
 })();

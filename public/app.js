@@ -6,10 +6,18 @@
   var MIN = { job: 200, resume: 300 };
   var MAX_PDF = 5 * 1024 * 1024;
   var STORE_KEY = 'shortlist-last';
+  var TPL_KEY = 'shortlist-template';
+  var TEMPLATES = window.SHORTLIST_TEMPLATES;
 
   var form = $('tool'), title = $('fTitle'), job = $('fJob'), resume = $('fResume'), fileInput = $('fFile');
   var tabs = [$('tabJob'), $('tabResume')], panels = [$('panelJob'), $('panelResume')];
-  var state = { pdf: '', pdfName: '', busy: false, result: null, demo: false, tsWidget: null, jobTitle: '' };
+  var state = { pdf: '', pdfName: '', busy: false, result: null, demo: false, tsWidget: null, jobTitle: '', tpl: savedTemplate() };
+
+  function savedTemplate() {
+    var id = '';
+    try { id = localStorage.getItem('shortlist-template') || ''; } catch (e) { /* storage blocked */ }
+    return TEMPLATES.some(function (t) { return t.id === id; }) ? id : TEMPLATES[0].id;
+  }
 
   /* ---------- demo mode: the page is opened without its backend (a file, or a preview host) ---------- */
   var host = location.hostname;
@@ -290,7 +298,7 @@
     state.jobTitle = jobTitle || data.resume.headline || '';
     state.demo = demo;
     $('demoNote').hidden = !demo;
-    R.renderResume($('paper'), data.resume);
+    R.renderResume($('paper'), data.resume, state.tpl);
     R.renderReport(data, $);
     $('result').hidden = false;
     $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx”. Use Save as PDF for a PDF copy.';
@@ -311,7 +319,7 @@
   }
   $('dlDocx').addEventListener('click', function () {
     if (!state.result) return;
-    var blob = X.buildDocx(state.result.resume, R.parts);
+    var blob = X.buildDocx(state.result.resume, R, state.tpl);
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = fileBase() + '.docx';
@@ -330,7 +338,7 @@
   });
   $('copyTxt').addEventListener('click', async function () {
     if (!state.result) return;
-    var text = R.toText(state.result.resume);
+    var text = R.toText(state.result.resume, state.tpl);
     try {
       await navigator.clipboard.writeText(text);
       $('copyStatus').textContent = 'Copied. Paste it into the application form.';
@@ -355,6 +363,33 @@
     $('tool').scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(function () { title.focus({ preventScroll: true }); }, 400);
   });
+
+  /* ---------- template picker ---------- */
+  function buildPicker() {
+    var row = $('tplRow');
+    TEMPLATES.forEach(function (t) {
+      var label = document.createElement('label');
+      label.className = 'tpl';
+      var input = document.createElement('input');
+      input.type = 'radio'; input.name = 'tpl'; input.value = t.id; input.id = 'tpl-' + t.id;
+      input.checked = t.id === state.tpl;
+      var thumb = document.createElement('span');
+      thumb.className = 'tpl-thumb'; thumb.dataset.template = t.id; thumb.setAttribute('aria-hidden', 'true');
+      for (var i = 0; i < 7; i++) thumb.appendChild(document.createElement('i'));
+      var name = document.createElement('span'); name.className = 'tpl-name'; name.textContent = t.name;
+      var desc = document.createElement('span'); desc.className = 'tpl-desc'; desc.textContent = t.desc;
+      label.appendChild(input); label.appendChild(thumb); label.appendChild(name); label.appendChild(desc);
+      row.appendChild(label);
+      input.addEventListener('change', function () {
+        if (!input.checked) return;
+        state.tpl = t.id;
+        try { localStorage.setItem(TPL_KEY, t.id); } catch (e) { /* storage blocked */ }
+        if (state.result) R.renderResume($('paper'), state.result.resume, state.tpl);
+        $('copyStatus').textContent = t.name + ' template selected. Downloads use it too.';
+      });
+    });
+  }
+  buildPicker();
 
   // Bring back the last result after a refresh in the same tab.
   try {
