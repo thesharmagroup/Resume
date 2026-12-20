@@ -6,6 +6,8 @@ file). Claude (Anthropic's best model, Claude Opus 5.5) rewrites the resume for 
 - the tailored resume, shown on the page, with **Download Word** and **Save as PDF** buttons;
 - **Edit resume**: click any text on the preview to change it, press Enter in a bullet to add one, empty a bullet to delete it, or **Undo my edits**; downloads include the edits;
 - **Before and after**: 4-8 of the most improved lines, original next to the rewrite;
+- an **ATS health check** (12 instant checks run in the browser, no AI cost: contact details, weak openers, "I/my", long bullets, date formats, emoji, length...), updated live while editing;
+- **My applications**: the last 10 tailored resumes, saved only in the visitor's browser, to reopen, edit and download again for free;
 - a choice of **4 ATS-friendly templates** (Classic, Modern, Executive, Compact); the preview, Word file and PDF all follow the one picked;
 - **How your resume answers the job**: each of the job's main duties, marked Covered / Partly / Not yet, with where the new resume proves it;
 - a **keyword match score** (before → after) and every key term from the job, marked *already there*, *now worded in* or *not on your resume*;
@@ -189,6 +191,8 @@ built-in Jordan Reyes example, clearly labelled as a sample.
 | `public/index.html`, `styles.css` | The page (DeepThink design) |
 | `public/app.js` | Form, tabs, file upload, calling the API, result buttons |
 | `public/docx.js` | Reads uploaded `.docx` files and writes the Word download (no library) |
+| `public/health.js` | The ATS health check rules (run in the browser) |
+| `public/apps.js` | "My applications": saved resumes in the browser's localStorage only |
 | `public/templates.js` | The 4 templates: font, heading style, header layout, spacing, section order |
 | `public/render.js` | Draws the resume and the match report (text only, never HTML) |
 | `public/motion.js`, `boot.js` | Entrance animation, logo, mobile menu |

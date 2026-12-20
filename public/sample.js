@@ -130,6 +130,7 @@ window.SHORTLIST_SAMPLE = {
         { requirement: '2+ years in a data or reporting role', strength: 'strong', where: 'Reporting Coordinator since Mar 2022, plus the Summary.' },
         { requirement: 'Advanced Excel (pivot tables, Power Query)', strength: 'partial', where: 'Skills: pivot tables, VLOOKUP and macros. Power Query is not shown.' }
       ],
+      employer: 'Harbourline Logistics',
       rewrites: [
         { before: 'Hard-working professional looking for a new opportunity to grow my skills.', after: 'Reporting and data professional with 2+ years turning sales and inventory data into weekly KPI reporting and Power BI dashboards. Writes SQL to pull data from operational databases, automates recurring reports in Excel, and works directly with managers across departments to define what they need. Brings four years of retail operations experience in inventory, ordering and team leadership.' },
         { before: '- Used SQL to get data from the company database', after: 'Write SQL queries to pull sales and inventory data from the company database for weekly reporting' },

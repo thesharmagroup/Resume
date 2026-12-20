@@ -3,6 +3,7 @@
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var R = window.ShortlistRender, X = window.ShortlistDocx, SAMPLE = window.SHORTLIST_SAMPLE;
+  var H = window.ShortlistHealth, Apps = window.ShortlistApps;
   var MIN = { job: 200, resume: 300 };
   var MAX_PDF = 5 * 1024 * 1024;
   var STORE_KEY = 'shortlist-last';
@@ -11,7 +12,7 @@
 
   var form = $('tool'), title = $('fTitle'), job = $('fJob'), resume = $('fResume'), fileInput = $('fFile');
   var tabs = [$('tabJob'), $('tabResume')], panels = [$('panelJob'), $('panelResume')];
-  var state = { pdf: '', pdfName: '', busy: false, result: null, demo: false, tsWidget: null, jobTitle: '', tpl: savedTemplate() };
+  var state = { pdf: '', pdfName: '', busy: false, result: null, demo: false, tsWidget: null, jobTitle: '', tpl: savedTemplate(), viewTpl: '' };
 
   function savedTemplate() {
     var id = '';
@@ -298,11 +299,17 @@
     setBusy(false);
     resetTurnstile();
     showResult(data, demo, true, body.title);
+    // Keep a copy in this browser's "My applications" list.
+    state.appId = Apps.add({ jobTitle: body.title, employer: data.report.employer || '', tpl: state.viewTpl, demo: demo, data: state.result, original: state.original });
+    saveSession();
+    renderApps();
   });
 
   /* ---------- result ---------- */
-  function showResult(data, demo, scroll, jobTitle, original) {
+  function showResult(data, demo, scroll, jobTitle, original, appId, tplId) {
     state.result = data;
+    state.appId = appId || null;
+    setViewTemplate(R.template(tplId || state.tpl).id, true);
     state.original = original || JSON.parse(JSON.stringify(data.resume)); // Claude's version, for "Undo my edits"
     state.jobTitle = jobTitle || data.resume.headline || '';
     state.demo = demo;
@@ -323,8 +330,9 @@
 
   function saveSession() {
     try {
-      sessionStorage.setItem(STORE_KEY, JSON.stringify({ data: state.result, demo: state.demo, jobTitle: state.jobTitle, original: state.original }));
+      sessionStorage.setItem(STORE_KEY, JSON.stringify({ data: state.result, demo: state.demo, jobTitle: state.jobTitle, original: state.original, appId: state.appId, viewTpl: state.viewTpl }));
     } catch (e) { /* storage blocked or full */ }
+    if (state.appId) Apps.update(state.appId, { data: state.result, tpl: state.viewTpl });
   }
 
   /* ---------- before / after ---------- */
@@ -354,7 +362,8 @@
   var paper = $('paper');
   var LIST_PATH = /^(.*\.(?:bullets|details|items)|certifications)\.(\d+)$/;
   function drawResume(focusPath, atEnd) {
-    R.renderResume(paper, state.result.resume, state.tpl);
+    R.renderResume(paper, state.result.resume, state.viewTpl);
+    renderHealth();
     if (state.editing) {
       paper.querySelectorAll('[data-path]').forEach(function (n) {
         n.setAttribute('contenteditable', 'plaintext-only');
@@ -397,7 +406,7 @@
     if (!n || !state.editing) return;
     R.setField(state.result.resume, n.dataset.path, n.textContent.replace(/\s*\n\s*/g, ' '));
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(function () { saveSession(); updateUndo(); $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx”, with your edits.'; }, 300);
+    saveTimer = setTimeout(function () { saveSession(); updateUndo(); renderHealth(); $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx”, with your edits.'; }, 300);
   });
   paper.addEventListener('keydown', function (e) {
     var n = e.target.closest && e.target.closest('[data-path]');
@@ -460,6 +469,90 @@
     $('copyStatus').textContent = 'Your edits were undone.';
   });
 
+  /* ---------- ATS health check ---------- */
+  function renderHealth() {
+    if (!state.result) return;
+    var results = H.check(state.result.resume), sum = H.summary(results);
+    var order = { fail: 0, warn: 1, ok: 2 };
+    var list = $('healthList');
+    list.textContent = '';
+    results.slice().sort(function (a, b) { return order[a.level] - order[b.level]; }).forEach(function (r) {
+      var li = document.createElement('li');
+      li.className = 'h-' + r.level;
+      var mark = document.createElement('span');
+      mark.className = 'h-mark';
+      mark.textContent = r.level === 'ok' ? '✓' : r.level === 'warn' ? '!' : '✕';
+      mark.setAttribute('aria-hidden', 'true');
+      var body = document.createElement('span');
+      body.className = 'h-body';
+      var t = document.createElement('b');
+      t.textContent = r.title;
+      var sr = document.createElement('span');
+      sr.className = 'sr-only';
+      sr.textContent = r.level === 'ok' ? ' (passed): ' : r.level === 'warn' ? ' (worth fixing): ' : ' (must fix): ';
+      var d = document.createElement('span');
+      d.className = 'h-detail';
+      d.textContent = r.detail;
+      body.appendChild(t); body.appendChild(sr); body.appendChild(d);
+      li.appendChild(mark); li.appendChild(body);
+      list.appendChild(li);
+    });
+    $('healthCount').textContent = sum.toFix ? sum.passed + ' of ' + sum.total + ' passed' : 'All ' + sum.total + ' passed';
+    $('healthCount').className = 'h-count' + (sum.toFix ? ' some' : ' all');
+  }
+
+  /* ---------- My applications (this browser only) ---------- */
+  function renderApps() {
+    var items = Apps.list(), list = $('appsList');
+    list.textContent = '';
+    items.forEach(function (a) {
+      var li = document.createElement('li');
+      if (a.id === state.appId) li.className = 'current';
+      var info = document.createElement('div');
+      info.className = 'app-info';
+      var t = document.createElement('b');
+      t.textContent = a.jobTitle || a.data.resume.headline || 'Resume';
+      var meta = document.createElement('span');
+      var when = '';
+      try { when = new Date(a.savedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { when = ''; }
+      meta.textContent = [a.employer, when, R.template(a.tpl).name + ' template', a.demo ? 'sample' : ''].filter(Boolean).join(' · ');
+      info.appendChild(t); info.appendChild(meta);
+      var open = document.createElement('button');
+      open.type = 'button'; open.className = 'btn-white sm'; open.textContent = a.id === state.appId ? 'Showing' : 'Open';
+      open.disabled = a.id === state.appId;
+      open.setAttribute('aria-label', 'Open the ' + t.textContent + ' resume');
+      open.addEventListener('click', function () {
+        var entry = Apps.get(a.id);
+        if (!entry) return renderApps();
+        showResult(entry.data, !!entry.demo, true, entry.jobTitle, entry.original, entry.id, entry.tpl);
+        renderApps();
+      });
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'btn-ghost sm'; del.textContent = 'Delete';
+      del.setAttribute('aria-label', 'Delete the ' + t.textContent + ' resume from this browser');
+      del.addEventListener('click', function () {
+        Apps.remove(a.id);
+        if (a.id === state.appId) state.appId = null;
+        renderApps();
+        $('copyStatus').textContent = '';
+      });
+      var btns = document.createElement('div');
+      btns.className = 'app-btns';
+      btns.appendChild(open); btns.appendChild(del);
+      li.appendChild(info); li.appendChild(btns);
+      list.appendChild(li);
+    });
+    $('apps').hidden = !items.length;
+    $('appsLink').hidden = !items.length;
+    $('appsLinkA').textContent = items.length === 1 ? 'You have 1 saved resume ↓' : 'You have ' + items.length + ' saved resumes ↓';
+  }
+  $('appsClear').addEventListener('click', function () {
+    Apps.clear();
+    state.appId = null;
+    renderApps();
+    if (!$('result').hidden) $('resultTitle').focus(); else title.focus();
+  });
+
   /** "Jordan Reyes - Data Analyst Resume": the person's name and the job title they applied with. */
   function fileBase() {
     var name = (state.result.resume.name || '').trim();
@@ -469,7 +562,7 @@
   }
   $('dlDocx').addEventListener('click', function () {
     if (!state.result) return;
-    var blob = X.buildDocx(state.result.resume, R, state.tpl);
+    var blob = X.buildDocx(state.result.resume, R, state.viewTpl);
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = fileBase() + '.docx';
@@ -512,7 +605,7 @@
       var desc = document.createElement('span'); desc.className = 'tpl-desc'; desc.textContent = t.desc;
       label.appendChild(input); label.appendChild(thumb); label.appendChild(name); label.appendChild(desc);
       row.appendChild(label);
-      input.addEventListener('change', function () { if (input.checked) setTemplate(t.id, true); });
+      input.addEventListener('change', function () { if (input.checked) setViewTemplate(t.id); });
     });
 
     // The short version under the form, so visitors can choose before they start.
@@ -528,27 +621,38 @@
       name.textContent = t.name;
       label.appendChild(input); label.appendChild(name);
       mini.appendChild(label);
-      input.addEventListener('change', function () { if (input.checked) setTemplate(t.id, false); });
+      input.addEventListener('change', function () { if (input.checked) setNextTemplate(t.id); });
     });
   }
 
-  /** Keep both pickers, the preview and the saved choice in step. */
-  function setTemplate(id, announce) {
+  /* Two template choices: the chips under the form pick the template for the NEXT resume (and are
+     remembered); the picker on the result page changes the resume being viewed, and becomes the
+     remembered choice too. */
+  function setNextTemplate(id) {
     state.tpl = id;
     try { localStorage.setItem(TPL_KEY, id); } catch (e) { /* storage blocked */ }
-    var a = $('tpl-' + id), b = $('tplm-' + id);
-    if (a) a.checked = true;
+    var b = $('tplm-' + id);
     if (b) b.checked = true;
+  }
+  function setViewTemplate(id, quiet) {
+    state.viewTpl = id;
+    var a = $('tpl-' + id);
+    if (a) a.checked = true;
     if (state.result) drawResume();
-    if (announce) $('copyStatus').textContent = R.template(id).name + ' template selected. Downloads use it too.';
+    if (state.appId) Apps.update(state.appId, { tpl: id });
+    if (!quiet) {
+      setNextTemplate(id);
+      $('copyStatus').textContent = R.template(id).name + ' template selected. Downloads use it too.';
+    }
   }
   buildPicker();
 
   // Bring back the last result after a refresh in the same tab.
   try {
     var saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null');
-    if (saved && saved.data && saved.data.resume) showResult(saved.data, !!saved.demo, false, saved.jobTitle, saved.original);
+    if (saved && saved.data && saved.data.resume) showResult(saved.data, !!saved.demo, false, saved.jobTitle, saved.original, saved.appId, saved.viewTpl);
   } catch (e) { /* nothing saved */ }
 
+  renderApps();
   readiness();
 })();

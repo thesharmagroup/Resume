@@ -318,6 +318,37 @@ html.hero-ready .send::before{animation:send-ring-sweep 10s linear infinite}
 .ba-after .ba-tag{background:rgba(60,207,112,.16);color:#8ef0b0}
 .ba-before p,.ba-after p{margin:0;font-size:.95rem;line-height:1.5}
 
+/* ---- ATS health check ---- */
+.h-count{margin-left:.35em;padding:.12em .55em;border-radius:999px;font-size:.78rem;font-weight:600;vertical-align:middle}
+.h-count.all{background:rgba(60,207,112,.15);color:#8ef0b0}
+.h-count.some{background:rgba(255,212,0,.14);color:#ffe27a}
+.health{display:grid;gap:8px}
+.health li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.65em;align-items:start}
+.h-mark{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;margin-top:.1em}
+.h-ok .h-mark{background:rgba(60,207,112,.18);color:#8ef0b0}
+.h-warn .h-mark{background:rgba(255,212,0,.16);color:#ffe27a}
+.h-fail .h-mark{background:rgba(255,138,122,.18);color:#ffc4bb}
+.h-body{display:grid;gap:.1em;font-size:.9rem;line-height:1.4}
+.h-body b{font-weight:600;color:#ececec}
+.h-detail{color:#a9a9a9;font-size:.86rem}
+.h-ok .h-detail{color:#8d8d8d}
+
+/* ---- My applications ---- */
+.apps{padding:clamp(36px,5vw,72px) clamp(16px,4vw,64px);background:#0f0f0f;border-top:1px solid rgba(255,255,255,.05)}
+.apps-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem}
+.apps h2{margin:0;font-weight:500;letter-spacing:-.02em;font-size:clamp(1.4rem,2.4vw,2rem)}
+.apps .rep-sub{margin:.4rem 0 1rem;max-width:720px}
+.apps-list{display:grid;gap:10px}
+.apps-list li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1.2rem;padding:14px 16px;border-radius:14px;background:#141414;box-shadow:inset 0 0 0 1px var(--hairline)}
+.apps-list li.current{box-shadow:inset 0 0 0 2px var(--yellow)}
+.app-info{display:grid;gap:.15em;min-width:0}
+.app-info b{font-weight:600;color:#fafafa;overflow-wrap:anywhere}
+.app-info span{color:#a3a3a3;font-size:.9rem}
+.app-btns{display:flex;gap:.5rem}
+.app-btns button:disabled{opacity:.6;cursor:default}
+.apps-link{margin:0 0 .6rem;text-align:center;font-size:.95rem}
+.apps-link a{color:#ffe27a;text-underline-offset:3px}
+
 /* ============ SECTION 2 ============ */
 .section-two{background:var(--bg);padding:clamp(64px,9vw,150px) clamp(16px,6vw,91px) clamp(40px,5vw,80px)}
 .section-two h2{margin:0;font-weight:400;letter-spacing:-.02em;font-size:clamp(1.6rem,3.6vw,3.1rem);line-height:1.11;color:#fff}
@@ -415,7 +446,7 @@ html.hero-ready .send::before{animation:send-ring-sweep 10s linear infinite}
   html,body{background:#fff!important;color:#000}
   body>*:not(.result){display:none!important}
   .result{padding:0;background:#fff}
-  .result-head,.file-hint,.copy-status,.report,.demo-note,.tpl-pick,.tpl-mini,.edit-bar,.ba{display:none!important}
+  .result-head,.file-hint,.copy-status,.report,.demo-note,.tpl-pick,.tpl-mini,.edit-bar,.ba,.apps{display:none!important}
   .paper .ed{outline:none!important;background:none!important}
   .result-grid{display:block;margin:0}
   .paper{box-shadow:none;border-radius:0;padding:0;font-size:11pt}

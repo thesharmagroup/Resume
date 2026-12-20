@@ -118,6 +118,7 @@
         </fieldset>
         <div class="ts-box" id="tsBox" hidden></div>
         <p class="form-err" id="formErr" role="alert" hidden></p>
+        <p class="apps-link" id="appsLink" hidden><a href="#apps" id="appsLinkA"></a></p>
         <p class="fine">Your text is sent to our AI provider to write the result. <a href="#privacy">We don’t store it.</a></p>
       </div>
     </div>
@@ -189,6 +190,12 @@
           <li class="s-stretch"><b>Under 50%</b> A stretch. Read “Gaps” first.</li>
         </ul>
 
+        <div class="rep-block" id="healthBlock">
+          <h3>ATS health check <span class="h-count" id="healthCount"></span></h3>
+          <p class="rep-sub">Instant checks on your final resume. They update as you edit.</p>
+          <ul class="health" id="healthList"></ul>
+        </div>
+
         <div class="rep-block" id="coverBlock">
           <h3>How your resume answers the job</h3>
           <p class="rep-sub">The job’s main duties, and where your rewritten resume proves each one.</p>
@@ -219,6 +226,17 @@
       <p class="rep-sub">Lines from your original resume, and how they were rewritten for this job.</p>
       <ol class="ba-list" id="baList"></ol>
     </section>
+  </div>
+</section>
+
+<section class="apps" id="apps" hidden aria-labelledby="appsTitle">
+  <div class="wrap">
+    <div class="apps-head">
+      <h2 id="appsTitle">My applications</h2>
+      <button type="button" class="btn-ghost sm" id="appsClear">Clear all</button>
+    </div>
+    <p class="rep-sub">Resumes you tailored, saved only in this browser on this device (the last 10). Open one to view, edit or download it again: it costs nothing.</p>
+    <ul class="apps-list" id="appsList"></ul>
   </div>
 </section>
 
@@ -271,6 +289,7 @@
       <li>Anthropic handles that data under its commercial terms, which say it isn’t used to train its models.</li>
       <li>To stop overuse of the free service, we count rewrites per connection per day. We store only a scrambled one-way code of your internet address, never the address itself, and the count is deleted after two days.</li>
       <li>You can leave your phone number and street address off before you start, and add them back in the Word file.</li>
+      <li>“My applications” keeps your last 10 tailored resumes in this browser on this device only, so you can download them again. Nothing is sent anywhere. Delete them any time with “Clear all”, and don’t use it on a shared computer.</li>
     </ul>
   </div>
 </section>
@@ -303,6 +322,8 @@
 
 <script src="sample.js"></script>
 <script src="templates.js"></script>
+<script src="health.js"></script>
+<script src="apps.js"></script>
 <script src="docx.js"></script>
 <script src="render.js"></script>
 <script src="motion.js"></script>
