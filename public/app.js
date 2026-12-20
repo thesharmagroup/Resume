@@ -164,7 +164,8 @@
     window.onShortlistTurnstile = function () {
       var box = $('tsBox');
       box.hidden = false;
-      state.tsWidget = window.turnstile.render(box, { sitekey: siteKey, theme: 'dark' });
+      // 'compact' fits phones narrower than the standard 300px widget.
+      state.tsWidget = window.turnstile.render(box, { sitekey: siteKey, theme: 'dark', size: innerWidth < 380 ? 'compact' : 'flexible' });
     };
     var s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onShortlistTurnstile';
@@ -257,6 +258,13 @@
     if (state.busy) return;
     showFormError('');
     if (!checkForm()) return;
+    if (siteKey && !previewHost && !turnstileToken()) {
+      showFormError(state.tsWidget == null
+        ? 'The “I am human” check didn’t load. Refresh the page, or turn off an ad blocker for this site, then try again.'
+        : 'Please wait for the “I am human” check below to show a green tick, then press the arrow again.');
+      $('tsBox').scrollIntoView({ block: 'center', behavior: 'smooth' });
+      return;
+    }
     var body = {
       title: title.value.trim(),
       job: job.value.trim(),
