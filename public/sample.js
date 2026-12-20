@@ -1,0 +1,142 @@
+/* A fictional example: used by "Try an example" and as the result shown in demo mode (no backend). */
+window.SHORTLIST_SAMPLE = {
+  title: 'Data Analyst',
+  job: [
+    'Data Analyst - Harbourline Logistics (St. John\'s, NL, hybrid)',
+    '',
+    'Harbourline moves freight across Atlantic Canada. We are looking for a Data Analyst to turn shipment, warehouse and customer data into decisions.',
+    '',
+    'What you will do',
+    '- Write SQL queries to pull and clean data from our operational databases',
+    '- Build and maintain dashboards in Power BI for operations and finance leaders',
+    '- Track KPIs such as on-time delivery, cost per shipment and warehouse utilization',
+    '- Present findings to non-technical stakeholders and recommend improvements',
+    '- Automate recurring reports and improve data quality',
+    '',
+    'Required',
+    '- 2+ years in a data or reporting role',
+    '- Strong SQL',
+    '- Power BI or Tableau',
+    '- Advanced Excel (pivot tables, Power Query)',
+    '- Clear communication and stakeholder management',
+    '',
+    'Nice to have',
+    '- Python for data analysis',
+    '- Experience in logistics, supply chain or retail',
+    '- Data visualization best practices',
+    '- Snowflake or another cloud data warehouse'
+  ].join('\n'),
+  resume: [
+    'Jordan Reyes',
+    'St. John\'s, NL | jordan.reyes@example.com | (709) 555-0142 | linkedin.com/in/jordan-reyes-example',
+    '',
+    'Objective',
+    'Hard-working professional looking for a new opportunity to grow my skills.',
+    '',
+    'Experience',
+    'Reporting Coordinator, Northwind Supply Co., St. John\'s, NL - Mar 2022 to Present',
+    '- Responsible for weekly sales and inventory reports',
+    '- Made dashboards in Power BI for the sales team',
+    '- Used SQL to get data from the company database',
+    '- Worked with managers in different departments to understand what reports they needed',
+    '- Set up an Excel macro so the inventory report did not need to be copied by hand anymore, saved about 4 hours a week',
+    '',
+    'Assistant Store Manager, Coastal Outfitters, Mount Pearl, NL - Jun 2018 to Feb 2022',
+    '- Managed a team of 8 staff',
+    '- Did the weekly sales numbers in Excel and sent them to the district manager',
+    '- Handled ordering and stock counts',
+    '- Helped customers',
+    '',
+    'Education',
+    'Business Administration Diploma, College of the North Atlantic, 2018',
+    '',
+    'Skills',
+    'Excel (pivot tables, VLOOKUP, macros), Power BI, SQL, Microsoft Office, teamwork, customer service'
+  ].join('\n'),
+  result: {
+    input_problem: '',
+    resume: {
+      name: 'Jordan Reyes',
+      headline: 'Data Analyst',
+      contact: {
+        email: 'jordan.reyes@example.com',
+        phone: '(709) 555-0142',
+        location: 'St. John\'s, NL',
+        links: ['linkedin.com/in/jordan-reyes-example']
+      },
+      summary: 'Reporting and data professional with 2+ years turning sales and inventory data into weekly KPI reporting and Power BI dashboards. Writes SQL to pull data from operational databases, automates recurring reports in Excel, and works directly with managers across departments to define what they need. Brings four years of retail operations experience in inventory, ordering and team leadership.',
+      skills: [
+        { group: 'Data & Analytics', items: ['SQL', 'Power BI', 'Data visualization', 'KPI reporting', 'Report automation'] },
+        { group: 'Excel', items: ['Advanced Excel', 'Pivot tables', 'VLOOKUP', 'Macros'] },
+        { group: 'Business', items: ['Stakeholder management', 'Inventory management', 'Retail operations', 'Team leadership'] }
+      ],
+      experience: [
+        {
+          title: 'Reporting Coordinator',
+          company: 'Northwind Supply Co.',
+          location: 'St. John\'s, NL',
+          start: 'Mar 2022',
+          end: 'Present',
+          bullets: [
+            'Write SQL queries to pull sales and inventory data from the company database for weekly reporting',
+            'Build and maintain Power BI dashboards (data visualization) used by the sales team to track performance',
+            'Produce weekly sales and inventory KPI reports for department managers',
+            'Automated the weekly inventory report with an Excel macro, removing manual copying and saving about 4 hours a week',
+            'Gather reporting requirements from managers across departments and turn them into reports they use'
+          ]
+        },
+        {
+          title: 'Assistant Store Manager',
+          company: 'Coastal Outfitters',
+          location: 'Mount Pearl, NL',
+          start: 'Jun 2018',
+          end: 'Feb 2022',
+          bullets: [
+            'Compiled weekly sales figures in Excel and reported them to the district manager',
+            'Managed ordering and stock counts for the store and led a team of 8 staff'
+          ]
+        }
+      ],
+      education: [
+        { credential: 'Business Administration Diploma', school: 'College of the North Atlantic', location: '', end: '2018', details: [] }
+      ],
+      certifications: [],
+      projects: [],
+      extra_sections: []
+    },
+    report: {
+      keywords: [
+        { term: 'SQL', importance: 'required', status: 'matched' },
+        { term: 'Power BI', importance: 'required', status: 'matched' },
+        { term: 'Advanced Excel', importance: 'required', status: 'added' },
+        { term: 'Pivot tables', importance: 'required', status: 'matched' },
+        { term: 'Power Query', importance: 'required', status: 'missing' },
+        { term: 'Dashboards', importance: 'required', status: 'matched' },
+        { term: 'Stakeholder management', importance: 'required', status: 'added' },
+        { term: 'KPI reporting', importance: 'required', status: 'added' },
+        { term: 'Report automation', importance: 'required', status: 'added' },
+        { term: '2+ years in a data or reporting role', importance: 'required', status: 'matched' },
+        { term: 'Data visualization', importance: 'preferred', status: 'added' },
+        { term: 'Retail experience', importance: 'preferred', status: 'matched' },
+        { term: 'Python', importance: 'preferred', status: 'missing' },
+        { term: 'Snowflake / cloud data warehouse', importance: 'preferred', status: 'missing' }
+      ],
+      changes: [
+        'Replaced the generic objective with a summary aimed at a Data Analyst role.',
+        'Rewrote Northwind bullets with strong verbs and the posting\'s terms (SQL queries, Power BI dashboards, KPI reports).',
+        'Put the Excel automation result (about 4 hours a week saved) in its own bullet so it stands out.',
+        'Shortened the retail role to the two bullets that relate to reporting and inventory.',
+        'Grouped skills and removed "Microsoft Office", "teamwork" and "customer service", which add nothing for this job.'
+      ],
+      verify: [
+        '"Advanced Excel" is based on your pivot tables, VLOOKUP and macros. Make sure you\'re comfortable being tested on it.',
+        '"KPI reports" describes your weekly sales and inventory reports. Check that this matches what they tracked.',
+        'If you know how many people use your Power BI dashboards, or how many you built, add the number to that bullet.'
+      ],
+      gaps: [
+        'Power Query is listed as required. If you have used it, add it to your skills. If not, a short free course before applying would help.',
+        'Python and Snowflake are nice-to-haves you don\'t show. Leave them off unless you have real experience.'
+      ]
+    }
+  }
+};

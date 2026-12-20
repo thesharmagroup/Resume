@@ -1,0 +1,212 @@
+# Shortlist: ATS-ready resumes, tailored to the job
+
+A visitor pastes a **job title**, the **job description** and their **current resume** (or uploads a PDF or Word
+file). Claude (Anthropic's best model, Claude Opus 5.5) rewrites the resume for that job and the visitor gets:
+
+- the tailored resume, shown on the page, with **Download Word**, **Save as PDF** and **Copy text** buttons;
+- a **keyword match score** (before → after) and every key term from the job, marked *already there*, *now worded in* or *not on your resume*;
+- a **Check before you send** list (reworded claims to confirm, places where a number would help);
+- **Gaps**: requirements they don't meet, with honest suggestions;
+- a short **What changed** list.
+
+Claude is told never to invent jobs, dates, degrees, tools or numbers. It only rewords and reorders what is on the
+resume, and lists what is missing instead of adding it.
+
+Design: adapted from the MotionSites **DeepThink** design (dark, Inter, yellow-to-teal glow).
+
+Want to do the same thing by hand in Gemini or ChatGPT? Use [`resume-prompt.md`](resume-prompt.md).
+
+---
+
+## What it costs
+
+| Item | Cost |
+|---|---|
+| Cloudflare Pages + Functions + KV | Free at this size |
+| Claude Opus 5.5 | About **10–20 cents per resume** (estimate: a long resume or job posting costs more). Check the real number on the Anthropic Console's Usage page after your first few runs. |
+
+Built-in limits so the bill can't run away:
+
+- **5 rewrites per visitor per day** (`DAILY_PER_IP`)
+- **5 rewrites per day for the whole site** (`DAILY_TOTAL`): about $0.50–1 a day at most
+- a hidden bot trap, a same-site check and an optional Cloudflare "I am human" check (Turnstile)
+
+### Recommended spending limits (start here)
+
+| Setting | Where | Start with | Why |
+|---|---|---|---|
+| Prepaid credit, **auto-reload off** | Anthropic Console → Billing | **$20** | When the credit runs out, the site simply stops. Nothing more can be charged. |
+| Monthly spend limit | Anthropic Console → Limits | **$25** | A second hard stop, in case auto-reload is ever turned on. |
+| `DAILY_TOTAL` | `wrangler.toml` | **5** | Spreads the budget across the month, so one busy day (or one abuser) can't use it all. |
+| `DAILY_PER_IP` | `wrangler.toml` | **5** | One person can use the whole day's 5. Lower it if you want more people to get a turn. |
+
+$20 buys roughly 100–200 resumes. When people start using it and you want more, raise `DAILY_TOTAL`
+(for example to 30) and the monthly limit together. Keep the monthly limit at about
+`DAILY_TOTAL × 30 × $0.20` or lower.
+
+When a limit is reached, visitors see "We have reached today's limit of free rewrites" (daily cap) or
+"not available right now" (Anthropic credit used up). Nothing breaks.
+
+---
+
+## Set it up (about 20 minutes, once)
+
+You need: a computer with Node.js 20+, your Cloudflare account, and an Anthropic account.
+
+### 1. Get an Anthropic API key
+
+1. Go to **console.anthropic.com** and sign in (this is separate from claude.ai).
+2. **Settings → Billing**: add a card, buy **$20** of credit, and leave **auto-reload off**.
+3. **Settings → Limits**: set a monthly spend limit of **$25**.
+4. **Settings → API keys → Create key**. Name it `shortlist`, then copy it. You only see it once.
+
+Never paste the key into a file in this folder, into chat, or into the website code. It only goes into Cloudflare in step 3.
+
+### 2. Install and create the counter store
+
+In a terminal, inside this repository's folder:
+
+```bash
+npm install
+```
+
+```bash
+npx wrangler login
+```
+
+```bash
+npx wrangler kv namespace create SHORTLIST_KV
+```
+
+Copy the `id` it prints into `wrangler.toml`, replacing `PASTE_KV_NAMESPACE_ID_HERE`.
+
+### 3. Deploy and add the secrets
+
+```bash
+npx wrangler pages deploy public --project-name shortlist
+```
+
+The first time, it asks to create the project: say yes. Then add the secrets (each command asks you to paste the value):
+
+```bash
+npx wrangler pages secret put ANTHROPIC_API_KEY --project-name shortlist
+```
+
+```bash
+npx wrangler pages secret put IP_SALT --project-name shortlist
+```
+
+For `IP_SALT`, type any long random sentence. It scrambles visitor IP addresses before they are counted.
+
+Deploy once more so the secrets are picked up:
+
+```bash
+npx wrangler pages deploy public --project-name shortlist
+```
+
+> Dragging the `public` folder into the Cloudflare dashboard is **not enough**: that publishes the page without the
+> AI backend. Always deploy with the command above.
+
+### 4. Turn on the "I am human" check (recommended before you share the link)
+
+1. Cloudflare dashboard → **Turnstile → Add widget**. Add your site's domain. Mode: *Managed*.
+2. Paste the **site key** into `public/index.html`: `<meta name="turnstile-sitekey" content="PASTE_HERE">`.
+3. Save the **secret key**:
+
+```bash
+npx wrangler pages secret put TURNSTILE_SECRET --project-name shortlist
+```
+
+4. In `wrangler.toml`, set `REQUIRE_TURNSTILE = "true"`, then deploy again.
+
+### 5. Your own address (optional)
+
+Cloudflare dashboard → Workers & Pages → `shortlist` → **Custom domains** → add, for example,
+`shortlist.sharmagroup.dev`.
+
+---
+
+## Easier: deploy from GitHub in the Cloudflare dashboard (no terminal)
+
+1. **Storage & databases → Workers KV → Create**: name it `SHORTLIST_KV`, copy its ID, and put it in
+   `wrangler.toml` in place of `PASTE_KV_NAMESPACE_ID_HERE` (edit the file on GitHub with the pencil icon and commit).
+2. **Workers & Pages → Create → Pages → Connect to Git** → choose `thesharmagroup/Resume`.
+   - Production branch: `main`
+   - Framework preset: None
+   - Build command: `npm install`
+   - Build output directory: `public`
+   - Root directory: leave empty
+3. **Save and Deploy**.
+4. **Settings → Variables and Secrets**: add `ANTHROPIC_API_KEY` and `IP_SALT` as type **Secret** (Production),
+   then **Deployments → Retry deployment**.
+5. **Custom domains** → add `resume.sharmagroup.dev`.
+
+After this, every change pushed to `main` goes live by itself.
+
+---
+
+## Change the limits
+
+Edit `[vars]` in `wrangler.toml` and deploy again:
+
+- `DAILY_PER_IP`: rewrites per visitor per day (default 5)
+- `DAILY_TOTAL`: rewrites per day for the whole site (default 5)
+
+If you change the per-visitor number, also update the FAQ answer "Is it free?" in `public/index.html`.
+
+---
+
+## Try it on your computer
+
+The tests need no API key (they use a fake Claude server):
+
+```bash
+npm test
+```
+
+Run the site locally with your real key. Put it in a file named `.dev.vars` (already git-ignored, never commit it):
+
+```
+ANTHROPIC_API_KEY=your-key-here
+IP_SALT=anything
+```
+
+```bash
+npm run dev
+```
+
+Opening `public/index.html` straight from disk (or the Claude preview link) runs a **demo**: any input shows the
+built-in Jordan Reyes example, clearly labelled as a sample.
+
+---
+
+## How it works (for developers)
+
+| File | Job |
+|---|---|
+| `public/index.html`, `styles.css` | The page (DeepThink design) |
+| `public/app.js` | Form, tabs, file upload, calling the API, result buttons |
+| `public/docx.js` | Reads uploaded `.docx` files and writes the Word download (no library) |
+| `public/render.js` | Draws the resume, the plain-text copy and the match report (text only, never HTML) |
+| `public/motion.js`, `boot.js` | Entrance animation, logo, mobile menu |
+| `public/sample.js` | The example job, resume and result |
+| `functions/api/tailor.js` | `POST /api/tailor`: checks, daily limits, then streams the result |
+| `lib/claude.js` | The Claude call (Opus 5.5, adaptive thinking, effort `medium`, structured JSON output, refusal fallback) |
+| `lib/prompt.js` | What Claude is told, including the "never invent" rules |
+| `lib/schema.js` | The answer's exact shape, checked again on our side; the match score formula |
+| `lib/validate.js`, `limits.js`, `http.js`, `config.js` | Input checks, daily counters, request helpers, every limit in one place |
+
+- PDFs go to Claude as a document, so it reads the layout itself. Word and text files are turned into text in the browser.
+- While Claude writes (30–90 seconds), the server sends a small "still working" line every 5 seconds so the
+  connection stays open. Then it sends the result.
+- Nothing the visitor sends is stored. KV only holds daily counters keyed by a salted hash of the IP, deleted after 2 days.
+- The score is worked out by our code from Claude's keyword list (required terms count double), so the number always matches the list.
+
+## Known limits
+
+- Scanned PDFs (photos of paper) may not read well. Visitors can paste the text instead.
+- Old `.doc` files aren't supported. The page asks visitors to save as `.docx` or PDF.
+- The daily counters can overshoot by a few under a burst of simultaneous requests. The Anthropic spend limit is the hard cap.
+- **Not yet tested against the real Claude API**: there's no API key in this environment. Everything else (the SDK
+  request, streaming, the Cloudflare runtime, the browser flow, the Word file) was tested against a fake Claude server.
+  Do one real run after setup and read the result carefully.

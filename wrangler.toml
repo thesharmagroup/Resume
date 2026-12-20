@@ -1,0 +1,22 @@
+# Cloudflare Pages project for Shortlist. See README.md for the full setup.
+name = "shortlist"
+pages_build_output_dir = "public"
+compatibility_date = "2025-11-18"
+compatibility_flags = ["nodejs_compat"]
+
+# Counts rewrites per visitor per day. Create it with:
+#   npx wrangler kv namespace create SHORTLIST_KV
+# and paste the id it prints here.
+[[kv_namespaces]]
+binding = "SHORTLIST_KV"
+id = "PASTE_KV_NAMESPACE_ID_HERE"
+
+[vars]
+DAILY_PER_IP = "5"
+DAILY_TOTAL = "5"
+REQUIRE_TURNSTILE = "false"
+
+# Secrets (never put these in this file):
+#   npx wrangler pages secret put ANTHROPIC_API_KEY
+#   npx wrangler pages secret put IP_SALT
+#   npx wrangler pages secret put TURNSTILE_SECRET   (optional, recommended)

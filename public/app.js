@@ -1,0 +1,366 @@
+/* The resume tool: form, file upload, the call to /api/tailor, and the result actions. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var R = window.ShortlistRender, X = window.ShortlistDocx, SAMPLE = window.SHORTLIST_SAMPLE;
+  var MIN = { job: 200, resume: 300 };
+  var MAX_PDF = 5 * 1024 * 1024;
+  var STORE_KEY = 'shortlist-last';
+
+  var form = $('tool'), title = $('fTitle'), job = $('fJob'), resume = $('fResume'), fileInput = $('fFile');
+  var tabs = [$('tabJob'), $('tabResume')], panels = [$('panelJob'), $('panelResume')];
+  var state = { pdf: '', pdfName: '', busy: false, result: null, demo: false, tsWidget: null, jobTitle: '' };
+
+  /* ---------- demo mode: the page is opened without its backend (a file, or a preview host) ---------- */
+  var host = location.hostname;
+  var previewHost = location.protocol === 'file:' || /(^|\.)claude\.ai$|claudeusercontent\.com$/.test(host);
+
+  /* ---------- tabs ---------- */
+  function selectTab(i, focus) {
+    tabs.forEach(function (t, k) {
+      var on = k === i;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      panels[k].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(i); (i ? resume : job).focus(); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); selectTab(i ? 0 : 1, true); }
+      if (e.key === 'Home') { e.preventDefault(); selectTab(0, true); }
+      if (e.key === 'End') { e.preventDefault(); selectTab(1, true); }
+    });
+  });
+
+  function readiness() {
+    var hasJob = job.value.trim().length >= MIN.job;
+    var hasResume = !!state.pdf || resume.value.trim().length >= MIN.resume;
+    tabs[0].classList.toggle('done', hasJob);
+    tabs[1].classList.toggle('done', hasResume);
+    var ready = title.value.trim() && hasJob && hasResume;
+    $('sendBtn').classList.toggle('go', !!ready);
+    $('readyText').textContent = ready ? 'Ready' : !hasJob ? 'Add the job' : !hasResume ? 'Add your resume' : 'Add the job title';
+  }
+  [title, job, resume].forEach(function (f) {
+    f.addEventListener('input', function () { clearFieldError(f); readiness(); });
+  });
+
+  /* ---------- errors ---------- */
+  var errFor = { fTitle: 'eTitle', fJob: 'eJob', fResume: 'eResume' };
+  function setFieldError(field, msg) {
+    var p = $(errFor[field.id]);
+    p.textContent = msg;
+    p.hidden = !msg;
+    if (msg) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+  }
+  function clearFieldError(field) { setFieldError(field, ''); }
+  function showFormError(msg) {
+    var p = $('formErr');
+    p.textContent = msg || '';
+    p.hidden = !msg;
+  }
+
+  function checkForm() {
+    var errors = [];
+    if (!title.value.trim()) errors.push([title, 'Enter the job title you are applying for.', 0]);
+    if (job.value.trim().length < MIN.job) errors.push([job, 'Paste the full job description (the duties and requirements), not just a line.', 0]);
+    if (!state.pdf && resume.value.trim().length < MIN.resume) errors.push([resume, 'Paste your current resume, or upload it as a PDF or Word file.', 1]);
+    [title, job, resume].forEach(clearFieldError);
+    errors.forEach(function (e) { setFieldError(e[0], e[1]); });
+    if (errors.length) {
+      var first = errors[0];
+      if (first[0] !== title) selectTab(first[2]);
+      first[0].focus();
+    }
+    return !errors.length;
+  }
+
+  /* ---------- file upload ---------- */
+  function setPdf(b64, name) {
+    state.pdf = b64;
+    state.pdfName = name;
+    $('filePill').hidden = !name;
+    $('fileName').textContent = name ? name + (b64 ? ' (Claude will read this PDF)' : ' (text added below, check it)') : '';
+    resume.hidden = !!b64;
+    readiness();
+  }
+  $('fileRemove').addEventListener('click', function () {
+    setPdf('', '');
+    resume.hidden = false;
+    fileInput.value = '';
+    resume.focus();
+  });
+
+  function readAsBase64(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result).split(',')[1] || ''); };
+      fr.onerror = function () { reject(fr.error); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  fileInput.addEventListener('change', async function () {
+    var file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    selectTab(1);
+    clearFieldError(resume);
+    var name = file.name.toLowerCase();
+    try {
+      if (file.size > MAX_PDF) throw new Error('That file is over 5 MB. Save a smaller copy, or paste the text.');
+      if (name.endsWith('.pdf') || file.type === 'application/pdf') {
+        setPdf(await readAsBase64(file), file.name);
+      } else if (name.endsWith('.docx')) {
+        var text = await X.readDocx(file);
+        if (text.length < 50) throw new Error('We couldn’t find text in that Word file. Paste your resume instead.');
+        resume.value = text;
+        setPdf('', file.name);
+      } else if (name.endsWith('.txt') || file.type === 'text/plain') {
+        resume.value = (await file.text()).trim();
+        setPdf('', file.name);
+      } else if (name.endsWith('.doc')) {
+        throw new Error('Old .doc files can’t be read here. In Word, use File → Save As → .docx or PDF, then upload that.');
+      } else {
+        throw new Error('Upload a PDF, Word (.docx) or text file, or paste your resume.');
+      }
+    } catch (err) {
+      var msg = err && err.message && !/zip|xml|document|unsupported|compression/.test(err.message)
+        ? err.message : 'We couldn’t read that file. Try saving it as a PDF, or paste the text.';
+      setFieldError(resume, msg);
+      setPdf('', '');
+      resume.hidden = false;
+    }
+    fileInput.value = '';
+    readiness();
+  });
+
+  /* ---------- example ---------- */
+  $('exampleBtn').addEventListener('click', function () {
+    title.value = SAMPLE.title;
+    job.value = SAMPLE.job;
+    resume.value = SAMPLE.resume;
+    setPdf('', '');
+    resume.hidden = false;
+    [title, job, resume].forEach(clearFieldError);
+    showFormError('');
+    readiness();
+    selectTab(1);
+    $('readyText').textContent = 'Example loaded';
+  });
+
+  /* ---------- Turnstile bot check (only when a site key is configured) ---------- */
+  var siteKey = (document.querySelector('meta[name="turnstile-sitekey"]') || {}).content || '';
+  if (siteKey && !previewHost) {
+    window.onShortlistTurnstile = function () {
+      var box = $('tsBox');
+      box.hidden = false;
+      state.tsWidget = window.turnstile.render(box, { sitekey: siteKey, theme: 'dark' });
+    };
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onShortlistTurnstile';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+  function turnstileToken() {
+    try { return state.tsWidget != null && window.turnstile ? window.turnstile.getResponse(state.tsWidget) || '' : ''; } catch (e) { return ''; }
+  }
+  function resetTurnstile() {
+    try { if (state.tsWidget != null && window.turnstile) window.turnstile.reset(state.tsWidget); } catch (e) { /* widget gone */ }
+  }
+
+  /* ---------- working animation ---------- */
+  var stepTimers = [];
+  var STEP_AT = [0, 7000, 20000, 45000];
+  var STEP_TEXT = ['Reading the job description…', 'Matching your experience…', 'Rewriting your bullets…', 'Checking the ATS format…'];
+  function setBusy(on) {
+    state.busy = on;
+    $('cform').hidden = on;
+    $('working').hidden = !on;
+    $('composer').classList.toggle('busy', on);
+    form.setAttribute('aria-busy', String(on));
+    stepTimers.forEach(clearTimeout);
+    stepTimers = [];
+    var items = $('steps').children;
+    for (var i = 0; i < items.length; i++) items[i].className = '';
+    if (!on) return;
+    STEP_AT.forEach(function (t, i) {
+      stepTimers.push(setTimeout(function () {
+        for (var k = 0; k < items.length; k++) items[k].className = k < i ? 'ok' : k === i ? 'on' : '';
+        $('workStep').textContent = STEP_TEXT[i];
+      }, t));
+    });
+  }
+
+  /* ---------- the request ---------- */
+  function readLines(res, onLine) {
+    var reader = res.body.getReader(), dec = new TextDecoder(), buf = '';
+    function pump() {
+      return reader.read().then(function (r) {
+        if (r.done) { if (buf.trim()) onLine(buf); return; }
+        buf += dec.decode(r.value, { stream: true });
+        var idx;
+        while ((idx = buf.indexOf('\n')) >= 0) {
+          var line = buf.slice(0, idx); buf = buf.slice(idx + 1);
+          if (line.trim()) onLine(line);
+        }
+        return pump();
+      });
+    }
+    return pump();
+  }
+
+  async function callApi(body) {
+    var res = await fetch('/api/tailor', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    var type = res.headers.get('content-type') || '';
+    if (type.indexOf('application/x-ndjson') >= 0) {
+      var final = null;
+      await readLines(res, function (line) {
+        var msg;
+        try { msg = JSON.parse(line); } catch (e) { return; }
+        if (msg.t === 'done' || msg.t === 'error') final = msg;
+      });
+      if (!final) throw { message: 'The connection dropped before your resume was ready. Please try again.' };
+      if (final.t === 'error') throw { message: final.error, fields: final.fields };
+      return final.data;
+    }
+    if (type.indexOf('application/json') >= 0) {
+      var data = await res.json();
+      throw { message: data.error || 'Something went wrong. Please try again.', fields: data.fields, status: res.status };
+    }
+    // No API here at all (static preview): fall back to the demo.
+    if (res.status === 404 || res.status === 405 || res.ok) throw { demo: true };
+    throw { message: 'The service is not responding. Please try again in a minute.' };
+  }
+
+  function demoResult() {
+    var data = JSON.parse(JSON.stringify(SAMPLE.result));
+    data.scores = R.matchScores(data.report.keywords);
+    return data;
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    if (state.busy) return;
+    showFormError('');
+    if (!checkForm()) return;
+    var body = {
+      title: title.value.trim(),
+      job: job.value.trim(),
+      resumeText: state.pdf ? '' : resume.value.trim(),
+      resumePdf: state.pdf || '',
+      website: $('fWebsite').value,
+      turnstile: turnstileToken()
+    };
+    setBusy(true);
+    var data = null, demo = false;
+    try {
+      if (previewHost) throw { demo: true };
+      data = await callApi(body);
+    } catch (err) {
+      if (err && err.demo) {
+        demo = true;
+        await new Promise(function (r) { setTimeout(r, 2600); }); // let the demo show the working state briefly
+        data = demoResult();
+      } else {
+        setBusy(false);
+        resetTurnstile();
+        var fields = (err && err.fields) || {};
+        if (fields.title) setFieldError(title, fields.title);
+        if (fields.job) setFieldError(job, fields.job);
+        if (fields.resume) setFieldError(resume, fields.resume);
+        showFormError((err && err.message) || 'We couldn’t reach the service. Check your connection and try again.');
+        $('formErr').scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+    }
+    setBusy(false);
+    resetTurnstile();
+    showResult(data, demo, true, body.title);
+  });
+
+  /* ---------- result ---------- */
+  function showResult(data, demo, scroll, jobTitle) {
+    state.result = data;
+    state.jobTitle = jobTitle || data.resume.headline || '';
+    state.demo = demo;
+    $('demoNote').hidden = !demo;
+    R.renderResume($('paper'), data.resume);
+    R.renderReport(data, $);
+    $('result').hidden = false;
+    $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx”. Use Save as PDF for a PDF copy.';
+    $('copyStatus').textContent = '';
+    try { sessionStorage.setItem(STORE_KEY, JSON.stringify({ data: data, demo: demo, jobTitle: state.jobTitle })); } catch (e) { /* storage blocked */ }
+    if (scroll) {
+      $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function () { $('resultTitle').focus({ preventScroll: true }); }, 400);
+    }
+  }
+
+  /** "Jordan Reyes - Data Analyst Resume": the person's name and the job title they applied with. */
+  function fileBase() {
+    var name = (state.result.resume.name || '').trim();
+    var job = (state.jobTitle || state.result.resume.headline || '').trim();
+    var base = [name, job ? job + ' Resume' : 'Resume'].filter(Boolean).join(' - ');
+    return base.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || 'Resume';
+  }
+  $('dlDocx').addEventListener('click', function () {
+    if (!state.result) return;
+    var blob = X.buildDocx(state.result.resume, R.parts);
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = fileBase() + '.docx';
+    a.textContent = 'Download';
+    a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    $('copyStatus').textContent = 'Downloaded “' + fileBase() + '.docx”. Check your Downloads folder.';
+  });
+  $('dlPdf').addEventListener('click', function () {
+    var old = document.title;
+    document.title = fileBase();
+    window.print();
+    setTimeout(function () { document.title = old; }, 500);
+  });
+  $('copyTxt').addEventListener('click', async function () {
+    if (!state.result) return;
+    var text = R.toText(state.result.resume);
+    try {
+      await navigator.clipboard.writeText(text);
+      $('copyStatus').textContent = 'Copied. Paste it into the application form.';
+    } catch (e) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      ta.remove();
+      $('copyStatus').textContent = ok ? 'Copied. Paste it into the application form.' : 'Your browser blocked copying. Use Download Word instead.';
+    }
+  });
+  $('again').addEventListener('click', function () {
+    job.value = '';
+    title.value = '';
+    readiness();
+    selectTab(0);
+    $('tool').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function () { title.focus({ preventScroll: true }); }, 400);
+  });
+
+  // Bring back the last result after a refresh in the same tab.
+  try {
+    var saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null');
+    if (saved && saved.data && saved.data.resume) showResult(saved.data, !!saved.demo, false, saved.jobTitle);
+  } catch (e) { /* nothing saved */ }
+
+  readiness();
+})();
