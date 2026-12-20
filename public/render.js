@@ -155,6 +155,12 @@
     $('ringNum').textContent = String(after);
     $('ring').setAttribute('aria-label', 'Keyword match ' + after + ' percent, up from ' + before + ' percent');
     $('scoreDelta').textContent = before + '% → ' + after + '%';
+    var level = after >= 75 ? 'strong' : after >= 50 ? 'good' : 'stretch';
+    var verdict = $('scoreVerdict');
+    verdict.textContent = { strong: 'Strong match', good: 'Good match', stretch: 'A stretch for this job' }[level];
+    verdict.className = 'score-verdict v-' + level;
+    var scale = document.querySelectorAll('.score-scale li');
+    for (var i = 0; i < scale.length; i++) scale[i].classList.toggle('on', scale[i].className.indexOf('s-' + level) >= 0);
 
     var kw = $('kwList');
     kw.textContent = '';

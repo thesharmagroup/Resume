@@ -206,6 +206,15 @@ html.hero-ready .send::before{animation:send-ring-sweep 10s linear infinite}
 .score-label{margin:0;color:#a8a8a8;font-size:.9rem}
 .score-delta{margin:.15em 0 .35em;font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums}
 .score-help{margin:0;color:#9a9a9a;font-size:.86rem;line-height:1.4}
+.score-verdict{display:inline-block;margin:0 0 .45em;padding:.2em .65em;border-radius:999px;font-size:.85rem;font-weight:600}
+.v-strong{background:rgba(60,207,112,.14);color:#8ef0b0}
+.v-good{background:rgba(255,212,0,.13);color:#ffe27a}
+.v-stretch{background:rgba(255,138,122,.13);color:#ffc4bb}
+.score-scale{display:grid;gap:4px;padding:10px 12px;border-radius:14px;background:#121212;box-shadow:inset 0 0 0 1px var(--hairline)}
+.score-scale li{display:flex;gap:.7em;align-items:baseline;padding:.35em .5em;border-radius:8px;color:#9a9a9a;font-size:.88rem;line-height:1.35}
+.score-scale b{flex:none;width:5.6em;font-variant-numeric:tabular-nums;color:#cfcfcf}
+.score-scale li.on{background:#1b1b1b;color:#ececec}
+.score-scale li.s-strong.on b{color:#8ef0b0}.score-scale li.s-good.on b{color:#ffe27a}.score-scale li.s-stretch.on b{color:#ffc4bb}
 .rep-block{padding:16px 18px;border-radius:16px;background:#121212;box-shadow:inset 0 0 0 1px var(--hairline)}
 .rep-block h3{margin:0 0 .7em;font-size:1rem;font-weight:600}
 .rep-block.warn{box-shadow:inset 0 0 0 1px rgba(255,212,0,.35);background:linear-gradient(180deg,rgba(255,212,0,.06),rgba(255,212,0,0)),#121212}
