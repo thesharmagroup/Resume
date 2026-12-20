@@ -380,14 +380,35 @@
       var desc = document.createElement('span'); desc.className = 'tpl-desc'; desc.textContent = t.desc;
       label.appendChild(input); label.appendChild(thumb); label.appendChild(name); label.appendChild(desc);
       row.appendChild(label);
-      input.addEventListener('change', function () {
-        if (!input.checked) return;
-        state.tpl = t.id;
-        try { localStorage.setItem(TPL_KEY, t.id); } catch (e) { /* storage blocked */ }
-        if (state.result) R.renderResume($('paper'), state.result.resume, state.tpl);
-        $('copyStatus').textContent = t.name + ' template selected. Downloads use it too.';
-      });
+      input.addEventListener('change', function () { if (input.checked) setTemplate(t.id, true); });
     });
+
+    // The short version under the form, so visitors can choose before they start.
+    var mini = $('tplMini');
+    TEMPLATES.forEach(function (t) {
+      var label = document.createElement('label');
+      label.className = 'tpl-chip';
+      label.title = t.desc;
+      var input = document.createElement('input');
+      input.type = 'radio'; input.name = 'tplMini'; input.value = t.id; input.id = 'tplm-' + t.id;
+      input.checked = t.id === state.tpl;
+      var name = document.createElement('span');
+      name.textContent = t.name;
+      label.appendChild(input); label.appendChild(name);
+      mini.appendChild(label);
+      input.addEventListener('change', function () { if (input.checked) setTemplate(t.id, false); });
+    });
+  }
+
+  /** Keep both pickers, the preview and the saved choice in step. */
+  function setTemplate(id, announce) {
+    state.tpl = id;
+    try { localStorage.setItem(TPL_KEY, id); } catch (e) { /* storage blocked */ }
+    var a = $('tpl-' + id), b = $('tplm-' + id);
+    if (a) a.checked = true;
+    if (b) b.checked = true;
+    if (state.result) R.renderResume($('paper'), state.result.resume, state.tpl);
+    if (announce) $('copyStatus').textContent = R.template(id).name + ' template selected. Downloads use it too.';
   }
   buildPicker();
 

@@ -225,6 +225,17 @@ html.hero-ready .send::before{animation:send-ring-sweep 10s linear infinite}
 .ticks.big li{font-size:1.05rem;padding-left:1.4em;color:#cfcfcf}
 .ticks.big li::before{background:var(--teal)}
 
+/* ---- template choice under the form ---- */
+.tpl-mini{margin:0 0 1rem;padding:0;border:0;min-width:0}
+.tpl-mini legend{padding:0;margin-bottom:.55rem;font-size:.95rem;font-weight:500;color:#d6d6d6}
+.tpl-mini legend span{font-weight:400;color:#9a9a9a}
+.tpl-mini-row{display:flex;flex-wrap:wrap;gap:8px}
+.tpl-chip{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 1.05em;border-radius:999px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#d9d9d9;font-size:.95rem;font-weight:500;cursor:pointer;transition-property:background-color,box-shadow,color;transition-duration:.18s}
+.tpl-chip:hover{background:rgba(255,255,255,.07)}
+.tpl-chip input{position:absolute;opacity:0;pointer-events:none}
+.tpl-chip:has(input:checked){background:#f3f3f3;color:#0c0c0c;box-shadow:none}
+.tpl-chip:has(input:focus-visible){outline:2px solid var(--yellow);outline-offset:3px}
+
 /* ---- template picker ---- */
 .tpl-pick{margin:1.2rem 0 0;padding:0;border:0;min-width:0}
 .tpl-pick legend{padding:0;margin-bottom:.7rem;font-weight:600;font-size:1.05rem;color:#fafafa}
@@ -359,7 +370,7 @@ html.hero-ready .send::before{animation:send-ring-sweep 10s linear infinite}
   html,body{background:#fff!important;color:#000}
   body>*:not(.result){display:none!important}
   .result{padding:0;background:#fff}
-  .result-head,.file-hint,.copy-status,.report,.demo-note,.tpl-pick{display:none!important}
+  .result-head,.file-hint,.copy-status,.report,.demo-note,.tpl-pick,.tpl-mini{display:none!important}
   .result-grid{display:block;margin:0}
   .paper{box-shadow:none;border-radius:0;padding:0;font-size:11pt}
   .paper h4{break-after:avoid}
