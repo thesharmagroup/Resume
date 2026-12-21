@@ -4,7 +4,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var R = window.ShortlistRender, X = window.ShortlistDocx, SAMPLE = window.SHORTLIST_SAMPLE;
   var H = window.ShortlistHealth, Apps = window.ShortlistApps;
-  var F = window.ShortlistFixit, I = window.ShortlistImprove;
+  var F = window.ShortlistFixit, I = window.ShortlistImprove, S = window.ShortlistSuggest;
   var MIN = { job: 200, resume: 300 };
   var MAX_PDF = 5 * 1024 * 1024;
   var STORE_KEY = 'shortlist-last';
@@ -205,6 +205,7 @@
   function resetTurnstile() {
     try { if (state.tsWidget != null && window.turnstile) window.turnstile.reset(state.tsWidget); } catch (e) { /* widget gone */ }
     try { if (state.coverTs != null && window.turnstile) window.turnstile.reset(state.coverTs); } catch (e) { /* widget gone */ }
+    try { if (state.fixTs != null && window.turnstile) window.turnstile.reset(state.fixTs); } catch (e) { /* widget gone */ }
   }
   function coverCheckToken() {
     try { return state.coverTs != null && window.turnstile ? window.turnstile.getResponse(state.coverTs) || '' : ''; } catch (e) { return ''; }
@@ -229,6 +230,20 @@
     } else {
       resetTurnstile();
     }
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  /* The same in-place check for "Suggest fixes", shown in the checklist; the request starts once it passes. */
+  function fixCheckToken() {
+    try { return state.fixTs != null && window.turnstile ? window.turnstile.getResponse(state.fixTs) || '' : ''; } catch (e) { return ''; }
+  }
+  function askFixCheck(then) {
+    var wrap = $('fixTsWrap');
+    wrap.hidden = false;
+    if (!window.turnstile) { $('fixErr').textContent = 'The “I am human” check didn’t load. Refresh the page, or turn off an ad blocker for this site, then try again.'; $('fixErr').hidden = false; return; }
+    if (state.fixTs == null) {
+      state.fixTs = window.turnstile.render($('fixTs'), { sitekey: siteKey, theme: 'light', size: innerWidth < 380 ? 'compact' : 'flexible', callback: function () { then(); } });
+    } else { resetTurnstile(); }
     wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
@@ -390,6 +405,7 @@
     state.changes = I.pairPaths(data.resume, data.report.rewrites || []); // for "Review every change"
     state.jobText = extra.jobText || '';
     state.cover = extra.cover || null;
+    state.fixes = extra.fixes || null;
     state.appId = appId || null;
     setViewTemplate(R.template(tplId || state.tpl).id, true);
     state.original = original || JSON.parse(JSON.stringify(data.resume)); // Claude's version, for "Undo my edits"
@@ -399,6 +415,7 @@
     setEditing(false);
     drawResume();
     R.renderReport(data, $);
+    S.refresh(); // gap suggestions sit inside the list renderReport just rebuilt
     showCover();
     $('result').hidden = false;
     $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx” or “' + fileBase() + '.pdf”.';
@@ -412,9 +429,9 @@
 
   function saveSession() {
     try {
-      sessionStorage.setItem(STORE_KEY, JSON.stringify({ data: state.result, demo: state.demo, jobTitle: state.jobTitle, original: state.original, appId: state.appId, viewTpl: state.viewTpl, jobText: state.jobText, cover: state.cover }));
+      sessionStorage.setItem(STORE_KEY, JSON.stringify({ data: state.result, demo: state.demo, jobTitle: state.jobTitle, original: state.original, appId: state.appId, viewTpl: state.viewTpl, jobText: state.jobText, cover: state.cover, fixes: state.fixes }));
     } catch (e) { /* storage blocked or full */ }
-    if (state.appId) Apps.update(state.appId, { data: state.result, tpl: state.viewTpl, cover: state.cover });
+    if (state.appId) Apps.update(state.appId, { data: state.result, tpl: state.viewTpl, cover: state.cover, fixes: state.fixes });
   }
 
   /* ---------- review every change: keep the rewritten line or go back to the original ---------- */
@@ -438,7 +455,7 @@
   /* ---------- fix-it checklist and [X] number blanks ---------- */
   function renderFixit() {
     var items = F.check(state.result.resume, { jobTitle: state.jobTitle });
-    I.renderFixit($('fixList'), $('fixCount'), $('fixDone'), items, jumpToLine);
+    I.renderFixit($('fixList'), $('fixCount'), $('fixDone'), items, jumpToLine, S.decorateLine);
     var n = F.countBlanks(state.result.resume);
     $('blankBar').hidden = !n;
     $('blankTitle').textContent = n === 1 ? '1 number to fill in.' : n + ' numbers to fill in.';
@@ -461,6 +478,15 @@
     bar.classList.remove('flash'); void bar.offsetWidth; bar.classList.add('flash');
     return true;
   }
+  S.init({
+    $: $, state: state, F: F, I: I, R: R, callApi: callApi,
+    changed: function (msg) { drawResume(); saveSession(); updateUndo(); if (msg) $('fixStatus').textContent = msg; },
+    needsCheck: function () { return !!siteKey && !previewHost && !state.demo; },
+    token: function () { return turnstileToken() || coverCheckToken() || fixCheckToken(); },
+    askCheck: function (kind, then) { askFixCheck(then); },
+    resetChecks: resetTurnstile,
+    demo: function () { return previewHost || state.demo; }
+  });
   $('fillBlanks').addEventListener('click', function () { var p = firstBlankPath(); if (p) jumpToLine(p); });
 
   /* ---------- edit before download ---------- */
@@ -613,6 +639,7 @@
     $('healthCount').className = 'h-count' + (sum.toFix ? ' some' : ' all');
     renderFixit();
     renderReview();
+    S.refresh();
   }
 
   /* ---------- My applications (this browser only) ---------- */
@@ -638,7 +665,7 @@
       open.addEventListener('click', function () {
         var entry = Apps.get(a.id);
         if (!entry) return renderApps();
-        showResult(entry.data, !!entry.demo, true, entry.jobTitle, entry.original, entry.id, entry.tpl, { jobText: entry.jobText, cover: entry.cover });
+        showResult(entry.data, !!entry.demo, true, entry.jobTitle, entry.original, entry.id, entry.tpl, { jobText: entry.jobText, cover: entry.cover, fixes: entry.fixes });
         renderApps();
       });
       var del = document.createElement('button');
@@ -895,7 +922,7 @@
   // Bring back the last result after a refresh in the same tab.
   try {
     var saved = JSON.parse(sessionStorage.getItem(STORE_KEY) || 'null');
-    if (saved && saved.data && saved.data.resume) showResult(saved.data, !!saved.demo, false, saved.jobTitle, saved.original, saved.appId, saved.viewTpl, { jobText: saved.jobText, cover: saved.cover });
+    if (saved && saved.data && saved.data.resume) showResult(saved.data, !!saved.demo, false, saved.jobTitle, saved.original, saved.appId, saved.viewTpl, { jobText: saved.jobText, cover: saved.cover, fixes: saved.fixes });
   } catch (e) { /* nothing saved */ }
 
   renderApps();

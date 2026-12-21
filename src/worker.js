@@ -1,10 +1,11 @@
 /* Cloudflare Worker entry: /api/tailor (resume), /api/cover (cover letter) and /api/usage (today's allowance), /api/admin/* (owner page); every other path is a file from public/. */
 import * as tailor from '../functions/api/tailor.js';
 import * as cover from '../functions/api/cover.js';
+import * as fixes from '../functions/api/fixes.js';
 import * as usage from '../functions/api/usage.js';
 import { adminRequest } from '../functions/api/admin.js';
 
-const ROUTES = { '/api/tailor': tailor, '/api/cover': cover };
+const ROUTES = { '/api/tailor': tailor, '/api/cover': cover, '/api/fixes': fixes };
 
 export default {
   async fetch(request, env, ctx) {

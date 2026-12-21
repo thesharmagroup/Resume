@@ -220,6 +220,13 @@
         <div class="rep-block fixit" id="fixBlock">
           <h3>Fix-it checklist <span class="h-count" id="fixCount"></span></h3>
           <p class="rep-sub">Line by line, on your final resume. Click a line to fix it. Updates as you type.</p>
+          <div class="fix-ai">
+            <button type="button" class="btn-white sm" id="fixBtn">Suggest fixes</button>
+            <p class="fix-ai-note">Writes a better version of each line below and a bullet for each gap, using only what’s on your resume. Uses 1 of today’s free rewrites.</p>
+            <div class="cover-ts" id="fixTsWrap" hidden><p><strong>One quick check first.</strong> Tick the box and your suggestions start by themselves.</p><div id="fixTs"></div></div>
+            <p class="form-err" id="fixErr" role="alert" hidden></p>
+            <p class="fix-status" id="fixStatus" role="status"></p>
+          </div>
           <ol class="fix-list" id="fixList"></ol>
           <p class="fix-done" id="fixDone" hidden>✓ Nothing to fix. Your resume is ready to send.</p>
         </div>
@@ -235,6 +242,7 @@
           <h3>How your resume answers the job</h3>
           <p class="rep-sub">The job’s main duties, and where your rewritten resume proves each one.</p>
           <ul class="cover" id="coverList"></ul>
+          <p class="cov-more"><button type="button" class="btn-ghost sm" id="covFixBtn">Suggest bullets for the gaps</button></p>
         </div>
         <div class="rep-block">
           <h3>Keywords from the job</h3>
@@ -390,6 +398,7 @@
 <script src="health.js"></script>
 <script src="fixit.js"></script>
 <script src="improve.js"></script>
+<script src="suggest.js"></script>
 <script src="apps.js"></script>
 <script src="docx.js"></script>
 <script src="pdfexport.js"></script>

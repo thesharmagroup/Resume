@@ -67,8 +67,9 @@
   }
 
   var MAX_LINES_SHOWN = 6;
-  /** The Fix-it checklist. onJump(path) is called when a line is clicked. */
-  function renderFixit(list, count, done, items, onJump) {
+  /** The Fix-it checklist. onJump(path) is called when a line is clicked; decorate(row, path), if given,
+   *  can add a suggested replacement under a line. */
+  function renderFixit(list, count, done, items, onJump, decorate) {
     list.textContent = '';
     var must = items.filter(function (i) { return i.level === 'must'; }).length;
     items.forEach(function (item) {
@@ -85,6 +86,7 @@
         b.setAttribute('aria-label', 'Go to and edit: ' + l.text);
         b.addEventListener('click', function () { onJump(l.path); });
         var row = el('li'); row.appendChild(b); lines.appendChild(row);
+        if (decorate) decorate(row, l.path);
       });
       if (item.lines.length > MAX_LINES_SHOWN) lines.appendChild(el('li', 'fix-more', '+ ' + (item.lines.length - MAX_LINES_SHOWN) + ' more'));
       li.appendChild(lines);

@@ -1,5 +1,20 @@
 /* A fictional example: used by "Try an example" and as the result shown in demo mode (no backend). */
 window.SHORTLIST_SAMPLE = {
+  /* Demo "Suggest fixes" result, in the shape /api/fixes returns (lines keyed by path and current text). */
+  fixes: {
+    lines: [
+      { path: 'experience.0.bullets.0', text: 'Write SQL queries to pull sales and inventory data from the company database for weekly reporting', better: 'Write SQL queries that pull sales and inventory data for [X] weekly reports used by department managers', why: 'Shows who uses the work and leaves room for how many reports you run.' },
+      { path: 'experience.0.bullets.2', text: 'Produce weekly sales and inventory KPI reports for department managers', better: 'Produce weekly sales and inventory KPI reports for [X] department managers, tracking stock levels and sales against targets', why: 'Names what the KPIs track, which matches the posting’s KPI duty.' },
+      { path: 'experience.0.bullets.4', text: 'Gather reporting requirements from managers across departments and turn them into reports they use', better: 'Gather reporting requirements from managers in [X] departments and turn them into reports they use every week', why: 'Adds scope: how many teams rely on you.' },
+      { path: 'experience.1.bullets.0', text: 'Compiled weekly sales figures in Excel and reported them to the district manager', better: 'Compiled weekly sales figures in Excel and presented them to the district manager, flagging trends for [X] product lines', why: 'Turns a task into presenting findings, which the job asks for.' }
+    ],
+    coverage: [
+      { requirement: 'Track KPIs (delivery, cost, utilization)', bullet: 'Tracked stock turnover and ordering costs each week to keep inventory within budget', role: 1, note: 'Add this only if you tracked costs or turnover at Coastal Outfitters.' },
+      { requirement: 'Present findings to non-technical stakeholders', bullet: 'Presented weekly sales and inventory findings to [X] store and department managers in plain language', role: 0, note: 'Add this only if you walked managers through your reports.' },
+      { requirement: 'Advanced Excel (pivot tables, Power Query)', bullet: 'Built pivot-table summaries in Excel to compare weekly sales across [X] product categories', role: 0, note: 'Add Power Query too, but only if you have used it.' }
+    ]
+  },
+
   cover: {
     input_problem: '',
     greeting: 'Dear Hiring Manager,',
