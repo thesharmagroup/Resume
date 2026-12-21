@@ -1,28 +1,28 @@
 /* Admin page: same tokens and buttons as the site (styles.css), laid out as a quiet dashboard. */
-body.admin{background:var(--mist)}
+body.admin{background:var(--canvas)}
 .ad-top{display:flex;align-items:center;gap:12px;max-width:880px;margin:0 auto;padding:18px clamp(16px,4vw,24px);border-bottom:1px solid var(--rule)}
-.ad-tag{padding:.15em .6em;border-radius:5px;background:var(--ink);color:#fff;font-size:.8rem;font-weight:700}
+.ad-tag{padding:.15em .6em;border-radius:999px;background:var(--ink);color:#fff;font-size:.8rem;font-weight:700}
 #signOut{margin-left:auto}
 .ad-main{max-width:880px;margin:0 auto;padding:clamp(24px,4vw,40px) clamp(16px,4vw,24px) 64px}
-.ad-main h1{margin:0;font-size:clamp(1.8rem,3vw,2.3rem);font-weight:700;letter-spacing:-.03em}
+.ad-main h1{margin:0;font-size:clamp(1.9rem,3vw,2.5rem);letter-spacing:-.044em}
 .ad-main h2{margin:0 0 .5rem;font-size:1.15rem;font-weight:700}
 .ad-sub{margin:.3rem 0 1rem;color:var(--muted);font-size:.92rem}
 .ad-loading{color:var(--muted)}
-.ad-card{margin-top:16px;padding:20px 22px;border-radius:var(--r-lg);background:var(--paper);box-shadow:0 0 0 1px var(--rule)}
+.ad-card{margin-top:16px;padding:22px 24px;border-radius:var(--r-lg);background:var(--paper);box-shadow:var(--shadow)}
 .ad-login{max-width:420px;margin:clamp(24px,8vh,80px) auto 0}
 .ad-login form{display:grid;gap:.5rem}
 .ad-login label,.ad-lim label{font-weight:600;font-size:.92rem;color:var(--ink)}
 .ad-login input,.ad-lim input{width:100%;min-height:46px;padding:.6em .8em;border:1px solid var(--rule-2);border-radius:8px;font:inherit;font-size:1rem;color:var(--ink);background:var(--paper)}
 .ad-login input:focus,.ad-lim input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-wash)}
 .ad-login .btn-white{margin-top:.4rem}
-.ad-err{margin:0;padding:.6em .8em;border-radius:8px;background:var(--bad-wash);color:#7d2416;font-size:.92rem}
+.ad-err{margin:0;padding:.6em .8em;border-radius:8px;background:var(--bad-wash);color:#8c2112;font-size:.92rem}
 .ad-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1rem}
 .ad-head .ad-sub{margin:0}
 .ad-owner{margin:1rem 0 0;padding:.75em 1em;border-radius:var(--r);background:var(--blue-wash);box-shadow:inset 0 0 0 1px var(--blue-line);color:var(--ink);font-size:.92rem}
 .ad-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 0}
-.ad-stats>li{padding:16px 18px;border-radius:var(--r-lg);background:var(--paper);box-shadow:0 0 0 1px var(--rule);display:grid;gap:4px;align-content:start}
+.ad-stats>li{padding:18px 20px;border-radius:var(--r-lg);background:var(--paper);box-shadow:var(--shadow);display:grid;gap:4px;align-content:start}
 .ad-stats .st-l{color:var(--muted);font-size:.86rem;font-weight:600}
-.ad-stats .st-n{font-size:2rem;font-weight:700;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.ad-stats .st-n{font-family:var(--display);font-size:2.2rem;font-weight:600;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
 .ad-stats .st-n small{margin-left:.3em;font-size:.95rem;font-weight:500;color:var(--muted)}
 .ad-note{color:var(--muted);font-size:.8rem}
 .ad-bar{display:block;height:6px;margin-top:6px;border-radius:99px;background:var(--mist-2);overflow:hidden}
@@ -42,9 +42,9 @@ body.admin{background:var(--mist)}
 .ad-status{min-height:1.4em;margin:.6rem 0 0;color:var(--ok);font-weight:600;font-size:.92rem}
 .ad-status.bad{color:var(--bad)}
 .ad-confirm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:12px 14px;border-radius:var(--r);background:var(--bad-wash);box-shadow:inset 0 0 0 1px rgba(178,55,37,.3)}
-.ad-confirm p{margin:0;flex:1 1 260px;color:#7d2416;font-size:.92rem}
-.ad-danger{background:var(--bad)}
-.ad-danger:hover{background:#8f2b1d}
+.ad-confirm p{margin:0;flex:1 1 260px;color:#8c2112;font-size:.92rem}
+.ad-danger{background:var(--bad);color:#fff}
+.ad-danger:hover{background:#a52a19}
 @media (max-width:640px){
   .ad-stats{grid-template-columns:1fr}
   .ad-week td.chart{display:none}

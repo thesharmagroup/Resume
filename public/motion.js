@@ -1,10 +1,18 @@
-/* The mobile menu, and the hero's single moment of motion: the job's terms are underlined on the
-   sample resume, one after another, once the fonts are ready. */
+/* Motion for the landing page, in plain JS with the Web Animations API:
+   - the hero's rewrite machine (one orchestrated, looping sequence, only while on screen and the tab is visible),
+   - the "How it works" scroll story (the step in view lights up; the sticky visual follows),
+   - a sparing reveal for list items, a magnetic pull on the main buttons, smooth FAQ answers,
+   - and the mobile menu.
+   With reduced motion everything is shown in its final state and nothing moves. */
 (function () {
   'use strict';
   var root = document.documentElement;
+  var MOTION = root.classList.contains('motion-on');
+  var T = { fast: 160, base: 320, slow: 620, word: 55, hold: 3200, gap: 700 };
+  var EASE = 'cubic-bezier(.16,1,.3,1)';
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
 
-  // Mobile menu: a modal overlay with focus kept inside while open.
+  /* ---------- mobile menu: a modal overlay with focus kept inside while open ---------- */
   var burger = document.getElementById('burger'), ov = document.getElementById('navOverlay');
   var closeBtn = document.getElementById('burger2');
   ov.setAttribute('inert', '');
@@ -28,9 +36,179 @@
   });
   window.addEventListener('resize', function () { if (innerWidth > 1024 && ov.classList.contains('open')) setMenu(false); });
 
-  if (!root.classList.contains('hero-armed')) return;
-  var fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  Promise.race([fonts, new Promise(function (r) { setTimeout(r, 500); })]).then(function () {
-    requestAnimationFrame(function () { root.classList.add('hero-play'); });
+  /* ---------- FAQ: answers open and close smoothly ---------- */
+  document.querySelectorAll('.faq details').forEach(function (d) {
+    var sum = d.querySelector('summary'), body = d.querySelector('p');
+    sum.addEventListener('click', function (e) {
+      if (!MOTION || !body.animate) return;
+      e.preventDefault();
+      if (d.open) {
+        body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-4px)' }], { duration: T.fast, easing: 'ease-in' })
+          .finished.then(function () { d.open = false; });
+      } else {
+        d.open = true;
+        body.animate([{ opacity: 0, transform: 'translateY(-6px)' }, { opacity: 1, transform: 'none' }], { duration: T.base, easing: EASE });
+      }
+    });
+  });
+
+  if (!MOTION || !Element.prototype.animate) return;
+
+  /* ---------- magnetic primary buttons (fine pointers only) ---------- */
+  if (window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.send, .top-right .btn-white').forEach(function (el) {
+      el.classList.add('magnetic');
+      var PULL = 6;
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = ((e.clientX - r.left) / r.width - 0.5) * 2 * PULL, y = ((e.clientY - r.top) / r.height - 0.5) * 2 * PULL;
+        el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+  }
+
+  /* ---------- sparing reveal: the ATS principles and privacy points ---------- */
+  var items = document.querySelectorAll('.principles li, .ticks.big li');
+  if ('IntersectionObserver' in window && items.length) {
+    root.classList.add('reveal-on');
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var i = Array.prototype.indexOf.call(e.target.parentNode.children, e.target);
+        e.target.style.transitionDelay = Math.min(i, 5) * 70 + 'ms';
+        e.target.classList.add('in');
+        ro.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { el.setAttribute('data-reveal', ''); ro.observe(el); });
+  }
+
+  /* ---------- scroll story ---------- */
+  var steps = document.querySelectorAll('.story .step'), stages = document.querySelectorAll('.story .stage');
+  if ('IntersectionObserver' in window && steps.length) {
+    root.classList.add('story-on');
+    var show = function (n) {
+      steps.forEach(function (s, i) { s.classList.toggle('on', i === n); });
+      stages.forEach(function (s, i) { s.classList.toggle('on', i === n); });
+    };
+    show(0);
+    var so = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) show(Number(e.target.dataset.step)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(function (s) { so.observe(s); });
+  }
+
+  /* ---------- the rewrite machine ---------- */
+  var m = document.getElementById('machine');
+  if (!m) return;
+  var lines = m.querySelectorAll('.m-line'), chips = m.querySelector('.m-chips'), scan = m.querySelector('.m-scan');
+  var ring = m.querySelector('.m-ring'), num = document.getElementById('mNum'), score = m.querySelector('.m-score');
+  var C = 2 * Math.PI * 50, FROM = 46, TO = 83, current = FROM;
+  var run = 0, visible = false, playing = false;
+
+  function setScore(v) {
+    current = v;
+    num.textContent = String(Math.round(v));
+    ring.style.strokeDashoffset = String(C * (1 - v / 100));
+  }
+  function countTo(v, ms) {
+    var start = current, t0 = performance.now(), id = run;
+    return new Promise(function (res) {
+      (function frame(t) {
+        if (id !== run) return res();
+        var k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+        setScore(start + (v - start) * e);
+        if (k < 1) requestAnimationFrame(frame); else res();
+      })(t0);
+    });
+  }
+  function resetLine(line) {
+    var before = line.querySelector('.m-before');
+    before.classList.remove('struck');
+    line.querySelectorAll('.w').forEach(function (w) { w.getAnimations().forEach(function (a) { a.cancel(); }); w.style.opacity = '0'; });
+    line.querySelectorAll('.kw').forEach(function (k) { k.classList.remove('lit'); });
+    line.querySelector('.m-after .m-tag').style.opacity = '0';
+  }
+
+  async function playLine(line, step, id) {
+    lines.forEach(function (l) { l.style.display = l === line ? 'grid' : 'none'; });
+    resetLine(line);
+    chips.textContent = '';
+    var before = line.querySelector('.m-before');
+    // 1. scan the old line
+    var r = before.getBoundingClientRect(), sr = m.querySelector('.m-stage').getBoundingClientRect();
+    scan.style.top = (r.top - sr.top) + 'px';
+    await scan.animate([{ opacity: 0, transform: 'translateX(0)' }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.85 }, { opacity: 0, transform: 'translateX(' + (r.width - 40) + 'px)' }],
+      { duration: 900, easing: 'ease-in-out' }).finished;
+    if (id !== run) return;
+    // 2. strike it out
+    before.classList.add('struck');
+    await sleep(T.base);
+    // 3. write the new line word by word
+    var tag = line.querySelector('.m-after .m-tag');
+    tag.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T.base, fill: 'forwards' });
+    var words = line.querySelectorAll('.w');
+    for (var i = 0; i < words.length; i++) {
+      if (id !== run) return;
+      words[i].animate([{ opacity: 0, transform: 'translateY(6px)', filter: 'blur(3px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: T.base, easing: EASE, fill: 'forwards' });
+      await sleep(T.word);
+    }
+    await sleep(T.base);
+    // 4. each job term lights up, drops into the chip row, then flies into the ring
+    var kws = line.querySelectorAll('.kw');
+    for (var k = 0; k < kws.length; k++) {
+      if (id !== run) return;
+      kws[k].classList.add('lit');
+      var chip = document.createElement('span');
+      chip.className = 'm-chip'; chip.textContent = kws[k].textContent;
+      chips.appendChild(chip);
+      chip.animate([{ opacity: 0, transform: 'translateY(8px) scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: T.base, easing: EASE });
+      await sleep(T.slow);
+      var cr = chip.getBoundingClientRect(), rr = score.getBoundingClientRect();
+      var dx = rr.left + rr.width / 2 - (cr.left + cr.width / 2), dy = rr.top + rr.height / 2 - (cr.top + cr.height / 2);
+      var fly = chip.cloneNode(true);
+      fly.style.cssText = 'position:fixed;left:' + cr.left + 'px;top:' + cr.top + 'px;margin:0;z-index:5;pointer-events:none';
+      document.body.appendChild(fly);
+      chip.style.visibility = 'hidden';
+      var target = Math.min(TO, current + step);
+      await fly.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.4)', opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.5,0,.2,1)' }).finished;
+      fly.remove(); chip.style.visibility = '';
+      if (id !== run) return;
+      score.classList.remove('pulse'); void score.offsetWidth; score.classList.add('pulse');
+      await countTo(target, 520);
+    }
+  }
+
+  async function loop() {
+    if (playing) return;
+    playing = true;
+    var id = ++run;
+    setScore(FROM);
+    var stepPerKw = (TO - FROM) / 4; // two lines with two terms each
+    while (id === run && visible && !document.hidden) {
+      for (var i = 0; i < lines.length && id === run; i++) {
+        await playLine(lines[i], stepPerKw, id);
+        await sleep(T.hold);
+      }
+      if (id === run) { await sleep(T.gap); setScore(FROM); }
+    }
+    if (id === run) playing = false; // an older, cancelled loop must not clear a newer one's flag
+  }
+  function stop() { run++; playing = false; }
+
+  // Final state until the first play (and for anyone who never scrolls back up).
+  lines.forEach(function (l, i) { l.style.display = i === 0 ? 'grid' : 'none'; });
+  lines[0].querySelector('.m-before').classList.add('struck');
+  lines[0].querySelectorAll('.kw').forEach(function (k) { k.classList.add('lit'); });
+  setScore(TO);
+
+  var mo = new IntersectionObserver(function (es) {
+    visible = es[0].isIntersecting;
+    if (visible) loop(); else stop();
+  }, { threshold: 0.35 });
+  mo.observe(m);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop(); else if (visible) loop();
   });
 })();

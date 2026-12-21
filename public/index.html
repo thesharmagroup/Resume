@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shortlist · ATS-ready resumes, tailored to the job</title>
 <meta name="description" content="Paste a job description and your resume. Shortlist rewrites it for that job in a clean, ATS-ready format, without inventing experience. Download as Word or PDF.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#e9ecf3">
 <meta name="color-scheme" content="light">
 <meta name="turnstile-sitekey" content="0x4AAAAAAG5Hk94CYumlr0Zs">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <script src="boot.js"></script>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -23,7 +23,7 @@
   <div class="page">
     <header class="topbar">
       <a class="logo" href="#home" aria-label="Shortlist home">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2.5" width="21" height="27" rx="3" fill="#0A1F44"/><path d="M9 9.5h11M9 14.5h11M9 19.5h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="6.5" fill="#2350E0" stroke="#fff" stroke-width="2"/><path d="M21.2 23.7l1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2.5" width="21" height="27" rx="3" fill="#0B0B0F"/><path d="M9 9.5h11M9 14.5h11M9 19.5h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="6.5" fill="#2D5BFF" stroke="#fff" stroke-width="2"/><path d="M21.2 23.7l1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="logo-word">Shortlist</span>
       </a>
       <nav aria-label="Main"><ul class="nav-links">
@@ -40,7 +40,7 @@
 
     <div class="hero">
       <div class="hero-main">
-      <h1>Your resume, rewritten for the job you want.</h1>
+      <h1>Your resume<span class="pn">,</span> rewritten for the job you want<span class="pn">.</span></h1>
       <p class="subtitle">Paste a job posting and your resume. In about a minute you get an ATS-ready rewrite, in Word and PDF, built only from what you’ve really done.</p>
 
       <form class="composer-shell" id="tool" novalidate>
@@ -132,27 +132,27 @@
       </ul>
       </div>
 
-      <figure class="hero-doc" aria-hidden="true">
-        <div class="doc">
-          <p class="doc-name">Jordan Reyes</p>
-          <p class="doc-title">Data Analyst</p>
-          <p class="doc-contact">St. John’s, NL | jordan.reyes@example.com</p>
-          <p class="doc-h">Professional summary</p>
-          <p class="doc-p">Reporting professional with 2+ years turning sales and inventory data into <span class="hit">weekly KPI reporting</span> and <span class="hit">Power BI dashboards</span> for managers.</p>
-          <p class="doc-h">Work experience</p>
-          <p class="doc-role"><b>Reporting Coordinator</b><span>Mar 2022 – Present</span></p>
-          <p class="doc-co">Northwind Supply Co.</p>
-          <ul class="doc-ul">
-            <li>Write <span class="hit">SQL queries</span> to pull sales and inventory data for weekly reporting</li>
-            <li>Automated the weekly inventory report in Excel, saving about 4 hours a week</li>
-            <li>Gather <span class="hit">reporting requirements</span> from managers across departments</li>
-          </ul>
-          <p class="doc-role"><b>Assistant Store Manager</b><span>Jun 2018 – Feb 2022</span></p>
-          <p class="doc-co">Coastal Outfitters</p>
-          <ul class="doc-ul"><li>Managed ordering and stock counts and led a team of 8 staff</li></ul>
+      <figure class="machine" id="machine" aria-label="Example: a resume line rewritten for a Data Analyst job raises the keyword match from 46% to 83%.">
+        <div class="m-card">
+          <div class="m-head"><span class="m-live" aria-hidden="true"></span><span>Tailoring for <b>Data Analyst</b> at Harbourline</span></div>
+          <div class="m-stage" aria-hidden="true">
+            <div class="m-line" data-ex="0">
+              <p class="m-before"><span class="m-tag">Before</span><span class="m-old">Made dashboards in Power BI for the sales team</span></p>
+              <p class="m-after"><span class="m-tag">After</span><span class="w">Build</span> <span class="w">and</span> <span class="w">maintain</span> <span class="w kw" data-kw="0">Power BI dashboards</span> <span class="w">the</span> <span class="w">sales</span> <span class="w">team</span> <span class="w">uses</span> <span class="w">to</span> <span class="w kw" data-kw="1">track performance</span> <span class="w">every</span> <span class="w">week</span></p>
+            </div>
+            <div class="m-line" data-ex="1">
+              <p class="m-before"><span class="m-tag">Before</span><span class="m-old">Worked with managers to understand what reports they needed</span></p>
+              <p class="m-after"><span class="m-tag">After</span><span class="w">Gather</span> <span class="w kw" data-kw="0">reporting requirements</span> <span class="w">from</span> <span class="w">managers</span> <span class="w">across</span> <span class="w">departments</span> <span class="w">and</span> <span class="w">turn</span> <span class="w">them</span> <span class="w">into</span> <span class="w kw" data-kw="1">KPI reports</span></p>
+            </div>
+            <span class="m-scan"></span>
+          </div>
+          <div class="m-foot" aria-hidden="true"><span class="m-foot-l">Job terms found in your experience</span><span class="m-chips"></span></div>
         </div>
-        <div class="doc-score"><span class="ds-label">Keyword match</span><span class="ds-num">46% <span class="ds-to">to</span> 83%</span></div>
-        <div class="doc-note"><span class="dn-label">Terms from the job post, now on the resume</span><span class="dn-terms"><i>SQL queries</i><i>Power BI dashboards</i><i>KPI reporting</i><i>Reporting requirements</i></span></div>
+        <div class="m-score" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><circle class="m-ring-bg" cx="60" cy="60" r="50"/><circle class="m-ring" cx="60" cy="60" r="50"/></svg>
+          <span class="m-num"><b id="mNum">83</b>%</span>
+          <span class="m-lbl">Keyword match</span>
+        </div>
       </figure>
     </div>
   </div>
@@ -299,21 +299,42 @@
 </section>
 
 <section class="section-two" id="how" aria-labelledby="howTitle">
-  <div class="wrap">
-    <h2 id="howTitle">From job post to tailored resume in three steps</h2>
-    <p class="subcopy">Most large employers screen applications with an applicant tracking system before a person reads them. Shortlist makes sure yours is read correctly and speaks the job’s language.</p>
-    <ol class="how-steps">
-      <li><h3>Paste the job and your resume</h3><p>Add the posting and your current resume as text, PDF or Word. There’s no account to create.</p></li>
-      <li><h3>Get a rewrite for that job</h3><p>Claude reworks every bullet around the job’s main duties, using only what you’ve really done. Where a number would help, it leaves [X] for you to fill in.</p></li>
-      <li><h3>Review, fix and download</h3><p>Keep or undo each change, work through the fix-it checklist, then download Word or PDF. Add a matching cover letter if you need one.</p></li>
-    </ol>
+  <div class="wrap story">
+    <div class="story-text">
+      <h2 id="howTitle">From job post to tailored resume in three steps</h2>
+      <p class="subcopy">Most large employers screen applications with an applicant tracking system before a person reads them. Shortlist makes sure yours is read correctly and speaks the job’s language.</p>
+      <ol class="story-steps">
+        <li class="step" data-step="0"><h3>Paste the job and your resume</h3><p>Add the posting and your current resume as text, PDF or Word. There’s no account to create.</p></li>
+        <li class="step" data-step="1"><h3>Get a rewrite for that job</h3><p>Claude reworks every bullet around the job’s main duties, using only what you’ve really done. Where a number would help, it leaves [X] for you to fill in.</p></li>
+        <li class="step" data-step="2"><h3>Review, fix and download</h3><p>Keep or undo each change, work through the fix-it checklist, then download Word or PDF. Add a matching cover letter if you need one.</p></li>
+      </ol>
+    </div>
+    <div class="story-stage" aria-hidden="true">
+      <div class="stage" data-stage="0">
+        <div class="sg-field"><span>Job title</span><b>Data Analyst</b></div>
+        <div class="sg-field tall"><span>Job posting</span><i></i><i></i><i class="short"></i></div>
+        <div class="sg-file"><span class="sg-icon">PDF</span><b>Jordan_Reyes_Resume.pdf</b><em>Read in 0.4 s</em></div>
+      </div>
+      <div class="stage" data-stage="1">
+        <p class="sg-old">Did the weekly sales numbers in Excel</p>
+        <p class="sg-new">Compiled <mark>weekly sales figures</mark> in Excel and reported them to the district manager</p>
+        <p class="sg-old">Made dashboards in Power BI</p>
+        <p class="sg-new">Build and maintain <mark>[X] Power BI dashboards</mark> used to <mark>track performance</mark></p>
+      </div>
+      <div class="stage" data-stage="2">
+        <div class="sg-row ok"><b>✓</b>Contact details, standard headings, one column</div>
+        <div class="sg-row tip"><b>!</b>Fill in 1 number marked [X]</div>
+        <div class="sg-row ok"><b>✓</b>6 of 6 changes reviewed</div>
+        <div class="sg-dl"><span>Jordan Reyes - Data Analyst Resume.docx</span><span>.pdf</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="plain" id="ats" aria-labelledby="atsTitle">
   <div class="wrap two-col">
     <div>
-      <h2 id="atsTitle">Plain on purpose, where it counts.</h2>
+      <h2 id="atsTitle">Plain on purpose<span class="pn">,</span> where it counts<span class="pn">.</span></h2>
       <p class="lead">Fancy templates look great to people and terrible to parsers. Columns, text boxes, icons and tables often come out scrambled or empty. Shortlist keeps the layout plain and puts the effort into the words.</p>
     </div>
     <ul class="principles">
@@ -328,7 +349,7 @@
 
 <section class="plain alt" id="privacy" aria-labelledby="privTitle">
   <div class="wrap narrow">
-    <h2 id="privTitle">Your resume isn’t kept.</h2>
+    <h2 id="privTitle">Your resume isn<span class="pn">’</span>t kept<span class="pn">.</span></h2>
     <ul class="ticks big">
       <li>Your job description and resume are sent to Anthropic’s Claude AI to write the result, then shown to you. Shortlist doesn’t save them, and there are no accounts.</li>
       <li>Anthropic handles that data under its commercial terms, which say it isn’t used to train its models.</li>
