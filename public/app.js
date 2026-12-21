@@ -203,6 +203,32 @@
   }
   function resetTurnstile() {
     try { if (state.tsWidget != null && window.turnstile) window.turnstile.reset(state.tsWidget); } catch (e) { /* widget gone */ }
+    try { if (state.coverTs != null && window.turnstile) window.turnstile.reset(state.coverTs); } catch (e) { /* widget gone */ }
+  }
+  function coverCheckToken() {
+    try { return state.coverTs != null && window.turnstile ? window.turnstile.getResponse(state.coverTs) || '' : ''; } catch (e) { return ''; }
+  }
+  /* The "I am human" check for the cover letter appears right in the letter section, and the letter
+     starts by itself once it passes, so nobody has to scroll back up to the form to find it. */
+  function askCoverCheck() {
+    $('coverSec').hidden = false;
+    $('coverTools').hidden = true;
+    var wrap = $('coverTsWrap');
+    wrap.hidden = false;
+    if (!window.turnstile) {
+      coverError('The “I am human” check didn’t load. Refresh the page, or turn off an ad blocker for this site, then try again.');
+      return;
+    }
+    coverError('');
+    if (state.coverTs == null) {
+      state.coverTs = window.turnstile.render($('coverTs'), {
+        sitekey: siteKey, theme: 'light', size: innerWidth < 380 ? 'compact' : 'flexible',
+        callback: function () { writeCover(); }
+      });
+    } else {
+      resetTurnstile();
+    }
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   /* ---------- working animation ---------- */
@@ -659,11 +685,12 @@
       coverError('The job description for this resume wasn’t saved (it was made before cover letters were added). Tailor the resume again, then write the letter.');
       return;
     }
-    if (siteKey && !previewHost && !state.demo && !turnstileToken()) {
-      $('coverSec').hidden = false;
-      coverError('Please wait for the “I am human” check under the form to show a green tick, then try again.');
-      return;
+    var token = '';
+    if (siteKey && !previewHost && !state.demo) {
+      token = turnstileToken() || coverCheckToken();
+      if (!token) { askCoverCheck(); return; }
     }
+    $('coverTsWrap').hidden = true;
     setCoverBusy(true);
     $('coverSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
     var cover = null;
@@ -674,7 +701,7 @@
       } else {
         cover = await callApi({
           title: state.jobTitle, job: state.jobText, employer: state.result.report.employer || '',
-          resume: state.result.resume, website: $('fWebsite').value, turnstile: turnstileToken()
+          resume: state.result.resume, website: $('fWebsite').value, turnstile: token
         }, '/api/cover');
       }
     } catch (err) {
