@@ -9,7 +9,7 @@ file). Claude (Anthropic's best model, Claude Opus 5.5) rewrites the resume for 
 - a **cover letter** for the same job, written from the tailored resume (nothing invented, nothing made up about the employer), editable on the page, as Word or PDF; each letter counts as one of the day's rewrites and runs at medium effort;
 - an **ATS health check** (12 instant checks run in the browser, no AI cost: contact details, weak openers, "I/my", long bullets, date formats, emoji, length...), updated live while editing;
 - **My applications**: the last 10 tailored resumes, saved only in the visitor's browser, to reopen, edit and download again for free;
-- one **standard ATS-friendly design** for everyone: centred name and contact block, dark-green name and section headings with a thin rule, job title and dates on one line, company in italics;
+- one **standard ATS-friendly design** for everyone: centred name and contact block, black name and section headings with a thin rule, job title and dates on one line, company in italics;
 - **How your resume answers the job**: each of the job's main duties, marked Covered / Partly / Not yet, with where the new resume proves it;
 - a **keyword match score** (before → after) and every key term from the job, marked *already there*, *now worded in* or *not on your resume*;
 - a **Check before you send** list (reworded claims to confirm, places where a number would help);

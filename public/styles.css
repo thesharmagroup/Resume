@@ -180,8 +180,8 @@ h1{margin:0;font-weight:500;color:var(--ink);line-height:1.03;letter-spacing:-.0
 .copy-status{min-height:1.4em;margin:.4rem 0 0;color:var(--green);font-size:.92rem;font-weight:500}
 .result-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:clamp(18px,2.4vw,32px);margin-top:1rem;align-items:start}
 
-/* the resume itself: one column, like the downloads. Accent colour on the name and headings only. */
-.paper{--accent:#1f5c3f;background:#fff;color:#1b1b1b;border-radius:12px;box-shadow:0 24px 60px -28px rgba(31,58,43,.45),0 0 0 1px rgba(0,0,0,.05);padding:clamp(22px,4vw,52px) clamp(20px,4.4vw,56px);
+/* the resume itself: one column, like the downloads. Name and headings in black. */
+.paper{--accent:#111111;background:#fff;color:#1b1b1b;border-radius:12px;box-shadow:0 24px 60px -28px rgba(31,58,43,.45),0 0 0 1px rgba(0,0,0,.05);padding:clamp(22px,4vw,52px) clamp(20px,4.4vw,56px);
   font-family:Calibri,"Carlito","Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.4;min-width:0}
 .paper .r-head{text-align:center}
 .paper h3.r-name{margin:0;font-size:2em;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--accent);text-wrap:balance}
