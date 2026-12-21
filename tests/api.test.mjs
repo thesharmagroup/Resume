@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { onRequestPost } from '../functions/api/tailor.js';
-import { SYSTEM_PROMPT } from '../lib/prompt.js';
+import { SYSTEM_PROMPT, JSON_RULES } from '../lib/prompt.js';
+import { readJson } from '../lib/claude.js';
+import { OutputSchema } from '../lib/schema.js';
 import { memoryKV, mockClaude, sampleResult } from './helpers.mjs';
 
 const S = sampleResult();
@@ -44,8 +46,10 @@ test('full rewrite: the SDK request is well-formed and the visitor gets the chec
     assert.equal(sent.body.stream, true);
     assert.deepEqual(sent.body.thinking, { type: 'adaptive' });
     assert.equal(sent.body.output_config.effort, 'high');
-    assert.equal(sent.body.output_config.format.type, 'json_schema');
-    assert.equal(sent.body.system[0].text, SYSTEM_PROMPT);
+    // The resume format is too big for the API to enforce, so it is described in the prompt instead.
+    assert.equal(sent.body.output_config.format, undefined);
+    assert.equal(sent.body.system[0].text, SYSTEM_PROMPT + JSON_RULES);
+    assert.match(JSON_RULES, /"coverage"/);
     const userText = sent.body.messages[0].content.map((c) => c.text || '').join('\n');
     assert.match(userText, /<job_description>[\s\S]*Harbourline[\s\S]*<\/job_description>/);
     assert.match(userText, /<current_resume>[\s\S]*Jordan Reyes/);
@@ -148,4 +152,27 @@ test('when the API rejects a request, the visitor sees its reason and keeps the 
     assert.equal(last.refund, undefined);
     assert.deepEqual([...kv.store.values()], ['0', '0']);
   } finally { console.error = origError; await new Promise((r) => server.close(r)); }
+});
+
+test('a malformed answer gets exactly one correction round before failing', async () => {
+  const mock = await mockClaude({ reply: '{"resume": 1}' });
+  const origError = console.error; console.error = () => {};
+  try {
+    const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: memoryKV() };
+    const last = (await lines(await onRequestPost({ request: post(body), env }))).at(-1);
+    assert.equal(last.status, 503);
+    assert.equal(mock.seen.length, 2);
+    const fix = mock.seen[1].body.messages.at(-1).content;
+    assert.match(fix, /not valid for the required format/);
+  } finally { console.error = origError; await mock.close(); }
+});
+
+test('an answer wrapped in a code fence or extra words is still read', () => {
+  const json = JSON.stringify(S.result);
+  for (const text of ['```json\n' + json + '\n```', 'Here it is:\n' + json]) {
+    const r = readJson({ content: [{ type: 'text', text }] }, OutputSchema);
+    assert.equal(r.ok, true);
+    assert.equal(r.value.resume.name, 'Jordan Reyes');
+  }
+  assert.equal(readJson({ content: [{ type: 'text', text: 'sorry' }] }, OutputSchema).ok, false);
 });
