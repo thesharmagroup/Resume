@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   var PAGE_W = 612, PAGE_H = 792, M = 50, W = PAGE_W - 2 * M; // US Letter, points
-  var LH = 1.32; // line height
+  var LH = 1.32; // line height (the letter may loosen it to fill its page)
   var BLACK = [17, 17, 17], GREY = [68, 68, 68];
 
   var loading = null;
@@ -128,23 +128,41 @@
     return doc.output('blob');
   }
 
-  async function letterPdf(r, c, meta, R, title) {
-    var jspdf = await load();
-    var doc = newDoc(jspdf, title, r.name);
-    var w = writer(doc);
+  /* The letter is laid out at the largest comfortable size that still fits on one page:
+     a normal letter gets 12.5pt text with 1-inch margins; only a very long one goes smaller. */
+  var LETTER_FITS = [
+    { size: 12.5, margin: 72 }, { size: 12, margin: 72 }, { size: 11.5, margin: 66 },
+    { size: 11, margin: 60 }, { size: 10.5, margin: 54 }, { size: 10, margin: 50 }
+  ];
+  var LETTER_LH = [1.6, 1.5, 1.42, 1.32]; // roomier spacing first, so a normal letter fills the page
+  function layoutLetter(jspdf, r, c, meta, R, title, fit, lh) {
+    M = fit.margin; W = PAGE_W - 2 * M; LH = lh;
+    var s = fit.size, doc = newDoc(jspdf, title, r.name), w = writer(doc);
     w.lines((r.name || 'Your Name').toUpperCase(), 20, 'bold', { align: 'center' });
     var contact = R.parts.contactLine(r);
-    if (contact) w.lines(contact, 9.5, 'normal', { align: 'center', color: GREY });
-    w.gap(8); w.rule(); w.gap(22);
-    var para = function (t) { if (t && t.trim()) { w.lines(t, 10.5, 'normal'); w.gap(9); } };
+    if (contact) w.lines(contact, Math.min(s - 1, 10.5), 'normal', { align: 'center', color: GREY });
+    w.gap(8); w.rule(); w.gap(s * 2);
+    var para = function (t) { if (t && t.trim()) { w.lines(t, s, 'normal'); w.gap(s * 0.85); } };
     para(meta.date);
     para(meta.to);
     para(c.greeting);
     c.paragraphs.forEach(para);
-    w.gap(4);
+    w.gap(s * 0.4);
     para(c.closing);
-    w.gap(14);
-    if (c.signature) w.lines(c.signature, 10.5, 'bold');
+    w.gap(s * 1.6);
+    if (c.signature) w.lines(c.signature, s, 'bold');
+    return doc;
+  }
+  async function letterPdf(r, c, meta, R, title) {
+    var jspdf = await load(), keepM = M, keepLH = LH, doc;
+    try {
+      search: for (var i = 0; i < LETTER_FITS.length; i++) {
+        for (var j = 0; j < LETTER_LH.length; j++) {
+          doc = layoutLetter(jspdf, r, c, meta, R, title, LETTER_FITS[i], LETTER_LH[j]);
+          if (doc.getNumberOfPages() === 1) break search;
+        }
+      }
+    } finally { M = keepM; W = PAGE_W - 2 * M; LH = keepLH; }
     return doc.output('blob');
   }
 
