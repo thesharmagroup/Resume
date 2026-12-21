@@ -32,3 +32,11 @@ test('by default the whole site stops after 5 rewrites a day', async () => {
   for (const ip of ['192.0.2.1', '192.0.2.2', '192.0.2.3', '192.0.2.4', '192.0.2.5']) await reserveRun(env, ip, day);
   await assert.rejects(reserveRun(env, '192.0.2.6', day), (e) => e.extra.code === 'daily_total');
 });
+
+test('a released run gives the rewrite back', async () => {
+  const env = { SHORTLIST_KV: memoryKV() };
+  const first = await reserveRun(env, '203.0.113.7', day);
+  assert.equal(first.left, 4);
+  await first.release();
+  assert.equal((await reserveRun(env, '203.0.113.7', day)).left, 4);
+});

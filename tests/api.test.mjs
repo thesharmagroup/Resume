@@ -128,3 +128,24 @@ test('an oversized upload is refused from its declared size, before the body is 
   const res = await onRequestPost({ request: post(body, { 'content-length': String(9 * 1024 * 1024) }), env });
   assert.equal(res.status, 413);
 });
+
+test('when the API rejects a request, the visitor sees its reason and keeps the daily rewrite', async () => {
+  const http = await import('node:http');
+  const server = http.createServer((req, res) => {
+    req.resume(); req.on('end', () => {
+      res.writeHead(400, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({ type: 'error', error: { type: 'invalid_request_error', message: 'output_config.format.schema: too complex' } }));
+    });
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const origError = console.error; console.error = () => {};
+  try {
+    const kv = memoryKV();
+    const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: `http://127.0.0.1:${server.address().port}`, SHORTLIST_KV: kv };
+    const last = (await lines(await onRequestPost({ request: post(body), env }))).at(-1);
+    assert.equal(last.status, 422);
+    assert.equal(last.detail, 'output_config.format.schema: too complex');
+    assert.equal(last.refund, undefined);
+    assert.deepEqual([...kv.store.values()], ['0', '0']);
+  } finally { console.error = origError; await new Promise((r) => server.close(r)); }
+});

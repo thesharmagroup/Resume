@@ -261,7 +261,7 @@
         if (msg.t === 'done' || msg.t === 'error') final = msg;
       });
       if (!final) throw { message: 'The connection dropped before your resume was ready. Please try again.' };
-      if (final.t === 'error') throw { message: final.error, fields: final.fields };
+      if (final.t === 'error') throw { message: final.error + (final.detail ? '\nDetails: ' + final.detail : ''), fields: final.fields };
       return final.data;
     }
     if (type.indexOf('application/json') >= 0) {
