@@ -289,6 +289,7 @@
       var u = await res.json();
       if (!u.you || !u.site) { box.hidden = true; return; }
       drawUsageRow($('uYouBar'), $('uYou'), u.you);
+      if (u.you.unlimited) { $('uYouBar').style.width = '0%'; $('uYou').textContent = 'Unlimited (site owner)'; }
       drawUsageRow($('uSiteBar'), $('uSite'), u.site);
       box.hidden = false;
     } catch (e) { box.hidden = true; } // offline or a static preview: no bar, the form still works

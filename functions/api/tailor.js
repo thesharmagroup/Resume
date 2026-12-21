@@ -2,6 +2,7 @@ import { LIMITS } from '../../lib/config.js';
 import { HttpError, json, readJSON, assertSameOrigin, clientIp, ipBucket, verifyTurnstile } from '../../lib/http.js';
 import { validateRequest } from '../../lib/validate.js';
 import { reserveRun } from '../../lib/limits.js';
+import { isOwner } from '../../lib/admin.js';
 import { makeClient, tailorResume } from '../../lib/claude.js';
 import { streamJob } from '../../lib/stream.js';
 
@@ -25,7 +26,7 @@ async function prepare(request, env) {
     throw new HttpError(403, 'Please complete the “I am human” check and try again.', { code: 'turnstile' });
   }
   const client = makeClient(env); // fails before a run is reserved if the key is missing
-  const quota = await reserveRun(env, ipBucket(ip));
+  const quota = await reserveRun(env, ipBucket(ip), undefined, { owner: await isOwner(request, env) }); // the owner has no limit
   return { client, input: checked.value, quota };
 }
 

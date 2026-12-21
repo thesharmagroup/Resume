@@ -1,6 +1,7 @@
 import { LIMITS } from '../../lib/config.js';
 import { HttpError, json, readJSON, assertSameOrigin, clientIp, ipBucket, verifyTurnstile } from '../../lib/http.js';
 import { reserveRun } from '../../lib/limits.js';
+import { isOwner } from '../../lib/admin.js';
 import { makeClient, askClaude } from '../../lib/claude.js';
 import { streamJob } from '../../lib/stream.js';
 import { COVER_PROMPT, COVER_SCHEMA, CoverSchema, validateCover, buildCoverContent } from '../../lib/cover.js';
@@ -18,7 +19,7 @@ async function prepare(request, env) {
     throw new HttpError(403, 'Please complete the “I am human” check and try again.', { code: 'turnstile' });
   }
   const client = makeClient(env);
-  const quota = await reserveRun(env, ipBucket(ip));
+  const quota = await reserveRun(env, ipBucket(ip), undefined, { owner: await isOwner(request, env) }); // the owner has no limit
   return { client, input: checked.value, quota };
 }
 

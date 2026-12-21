@@ -4,7 +4,13 @@ import { readFileSync } from 'node:fs';
 /** Fake KV namespace with the two methods the app uses. */
 export function memoryKV() {
   const m = new Map();
-  return { store: m, get: async (k) => (m.has(k) ? m.get(k) : null), put: async (k, v) => { m.set(k, v); } };
+  return {
+    store: m,
+    get: async (k) => (m.has(k) ? m.get(k) : null),
+    put: async (k, v) => { m.set(k, v); },
+    delete: async (k) => { m.delete(k); },
+    list: async ({ prefix = '' } = {}) => ({ keys: [...m.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true })
+  };
 }
 
 /** The sample result from public/sample.js, loaded without a browser. */

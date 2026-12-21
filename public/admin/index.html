@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortlist admin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<header class="ad-top">
+  <a class="logo" href="../" aria-label="Back to Shortlist">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2.5" width="21" height="27" rx="3" fill="#0A1F44"/><path d="M9 9.5h11M9 14.5h11M9 19.5h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="6.5" fill="#2350E0" stroke="#fff" stroke-width="2"/><path d="M21.2 23.7l1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="logo-word">Shortlist</span>
+  </a>
+  <span class="ad-tag">Admin</span>
+  <button type="button" class="btn-ghost sm" id="signOut" hidden>Sign out</button>
+</header>
+
+<main class="ad-main" id="main">
+  <p class="ad-loading" id="loading">Loading…</p>
+
+  <section class="ad-card ad-login" id="loginBox" hidden aria-labelledby="loginTitle">
+    <h1 id="loginTitle">Sign in</h1>
+    <p class="ad-sub" id="loginSub">Only the site owner can open this page.</p>
+    <form id="loginForm" novalidate>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <p class="ad-err" id="loginErr" role="alert" hidden></p>
+      <button type="submit" class="btn-white" id="loginBtn">Sign in</button>
+    </form>
+  </section>
+
+  <div id="dash" hidden>
+    <div class="ad-head">
+      <h1>Today</h1>
+      <p class="ad-sub" id="resetsAt"></p>
+    </div>
+    <p class="ad-owner">This browser is signed in as the owner. Your resumes and letters have no daily limit and don’t use up visitors’ allowance.</p>
+    <ul class="ad-stats">
+      <li><span class="st-l">Visitor runs</span><span class="st-n"><span id="sUsed"></span><small id="sOf"></small></span><span class="ad-bar" aria-hidden="true"><i id="sBar"></i></span></li>
+      <li><span class="st-l">Visitors</span><span class="st-n" id="sVisitors"></span><small class="ad-note">Different connections that made at least one run</small></li>
+      <li><span class="st-l">Your runs</span><span class="st-n" id="sOwner"></span><small class="ad-note">Not counted toward the limit</small></li>
+    </ul>
+
+    <section class="ad-card" aria-labelledby="weekTitle">
+      <h2 id="weekTitle">Last 7 days</h2>
+      <table class="ad-week">
+        <thead><tr><th scope="col">Day</th><th scope="col">Visitor runs</th><th scope="col">Your runs</th><th scope="col"><span class="sr-only">Chart</span></th></tr></thead>
+        <tbody id="weekRows"></tbody>
+      </table>
+    </section>
+
+    <section class="ad-card" aria-labelledby="limTitle">
+      <h2 id="limTitle">Daily limits</h2>
+      <p class="ad-sub">Changes apply straight away, with no redeploy. A resume or a cover letter uses one run.</p>
+      <form id="limForm" class="ad-lim" novalidate>
+        <label>Per person<input id="limPer" type="number" min="0" max="1000" step="1" inputmode="numeric" required></label>
+        <label>Whole site<input id="limTotal" type="number" min="0" max="1000" step="1" inputmode="numeric" required></label>
+        <button type="submit" class="btn-white">Save limits</button>
+      </form>
+      <p class="ad-status" id="limStatus" role="status"></p>
+    </section>
+
+    <section class="ad-card" aria-labelledby="resetTitle">
+      <h2 id="resetTitle">Reset today</h2>
+      <p class="ad-sub">Clears today’s visitor runs and every visitor’s count, for example after testing. Your own runs and past days stay.</p>
+      <button type="button" class="btn-ghost" id="resetBtn">Reset today’s counts</button>
+      <div class="ad-confirm" id="resetConfirm" hidden>
+        <p id="resetQ"></p>
+        <button type="button" class="btn-white sm ad-danger" id="resetYes">Reset now</button>
+        <button type="button" class="btn-ghost sm" id="resetNo">Cancel</button>
+      </div>
+      <p class="ad-status" id="resetStatus" role="status"></p>
+    </section>
+  </div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>

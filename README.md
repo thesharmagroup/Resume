@@ -154,14 +154,25 @@ After this, every change pushed to `main` goes live by itself.
 
 ---
 
+## Admin page (owner only)
+
+`https://resume.sharmagroup.dev/admin/` lets the owner:
+
+- **sign in once per device**: that browser then has **no daily limit**, on any network, and its runs don't use up visitors' allowance (they're counted separately);
+- see **today** (visitor runs out of the site limit, number of visitors, your own runs) and the **last 7 days**;
+- **change the daily limits** with no redeploy (saved in KV; they override `wrangler.toml`);
+- **reset today's counts**, for example after testing.
+
+Set it up once: Cloudflare dashboard → **Workers & Pages** → **resume** → **Settings** → **Variables and Secrets** → **Add** → type **Secret**, name `ADMIN_PASSWORD`, value a long password (8+ characters, longer is better) → **Deploy**. Changing the password signs every device out.
+
+Security: the password is only a Cloudflare secret; a signed-in browser holds an HttpOnly, Secure, SameSite=Strict cookie signed with it (30 days). Five wrong passwords lock that connection out for 15 minutes. The page is `noindex`. Without `ADMIN_PASSWORD` the admin page is switched off. The page never shows anything a visitor typed: the site doesn't store it.
+
 ## Change the limits
 
-Edit `[vars]` in `wrangler.toml` and deploy again:
+Use the admin page, or edit `[vars]` in `wrangler.toml` and deploy again (the admin page's saved limits win over these):
 
-- `DAILY_PER_IP`: rewrites per visitor per day (default 5)
-- `DAILY_TOTAL`: rewrites per day for the whole site (default 5)
-
-If you change the per-visitor number, also update the FAQ answer "Is it free?" in `public/index.html`.
+- `DAILY_PER_IP`: rewrites per visitor per day
+- `DAILY_TOTAL`: rewrites per day for the whole site
 
 ---
 
@@ -198,6 +209,8 @@ built-in Jordan Reyes example, clearly labelled as a sample.
 | `public/docx.js` | Reads uploaded `.docx` files and writes the Word download (no library) |
 | `public/health.js` | The ATS health check rules (run in the browser) |
 | `public/fixit.js` | The Fix-it checklist rules and the `[X]` blank counter (run in the browser) |
+| `public/admin/` | The owner's admin page (sign in, stats, limits, reset) |
+| `lib/admin.js` | Owner sign-in: password check, lockout, signed cookie |
 | `public/improve.js` | Blank highlights, the checklist list, and Review every change (keep/undo per line) |
 | `public/apps.js` | "My applications": saved resumes in the browser's localStorage only |
 | `public/templates.js` | The standard design: font, accent colour, margins, section order and names |
