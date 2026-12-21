@@ -364,7 +364,8 @@ mark.blank{padding:0 .2em;border-radius:3px;background:#ffe9a8;color:#4a3300;fon
 .fix-lines{display:grid;gap:4px}
 .fix-line{display:block;width:100%;min-height:36px;padding:.35em .6em;border-radius:6px;background:var(--mist-2);color:var(--ink);font-size:.84rem;text-align:left;line-height:1.4;transition:background-color .15s}
 .fix-line:hover{background:var(--blue-wash)}
-.fix-more{font-size:.8rem;color:var(--muted);padding:.1em .6em}
+.fix-more{min-height:32px;padding:.2em .6em;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--blue-deep)}
+.fix-more:hover{background:var(--blue-wash)}
 .fix-ai{display:grid;gap:8px;margin:0 0 12px;padding:12px;border-radius:14px;background:var(--blue-wash)}
 .fix-ai .btn-white{justify-self:start}
 .fix-ai-note{margin:0;font-size:.82rem;color:var(--text)}
@@ -372,10 +373,10 @@ mark.blank{padding:0 .2em;border-radius:3px;background:#ffe9a8;color:#4a3300;fon
 .fix-ai .form-err{margin:0}
 .fix-status{margin:0;min-height:0;font-size:.86rem;font-weight:600;color:var(--blue-deep)}
 .fix-status:empty{display:none}
-.fix-sugg,.cov-sugg{display:grid;gap:6px;margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--blue-line)}
+.fix-sugg,.cov-sugg{display:grid;gap:5px;margin:5px 0 4px;padding:8px 10px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--blue-line)}
 .cov-sugg{margin-top:8px;background:var(--mist)}
 .fix-sugg-tag{justify-self:start;padding:.1em .55em;border-radius:999px;font-size:.7rem;font-weight:700;background:var(--blue);color:var(--on-blue)}
-.fix-sugg-text{margin:0;font-size:.9rem;line-height:1.5;color:var(--ink);font-weight:500}
+.fix-sugg-text{margin:0;font-size:.86rem;line-height:1.5;color:var(--ink);font-weight:500}
 .fix-sugg-why{margin:0;font-size:.8rem;color:var(--muted)}
 .fix-sugg-acts{display:flex;flex-wrap:wrap;gap:6px}
 .fix-sugg-acts .sm{min-height:36px;padding:6px 12px;font-size:.82rem}
@@ -467,6 +468,12 @@ html:not(.story-on) .stage[data-stage="0"]{opacity:1;transform:none}
 .foot-in{display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:baseline;justify-content:space-between}
 .foot p{margin:0;color:rgba(255,255,255,.82);font-size:.9rem;line-height:1.6;max-width:720px}
 .foot a{color:#fff}
+
+/* On desktop the report column stays beside the resume and scrolls on its own, so a long checklist
+   (with suggestions) never leaves empty space under the resume. */
+@media (min-width:1025px){
+  .report{max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule-2) transparent;padding:2px 6px 2px 2px;margin:-2px -6px -2px -2px;border-radius:var(--r-lg)}
+}
 
 /* sparing scroll reveal for list items (motion.js adds .in) */
 html.reveal-on [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity var(--t-slow) var(--ease-out),transform var(--t-slow) var(--ease-out)}

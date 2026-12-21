@@ -66,7 +66,8 @@
     return true;
   }
 
-  var MAX_LINES_SHOWN = 6;
+  var MAX_LINES_SHOWN = 3;
+  var expanded = {}; // checklist items the visitor opened with "Show N more" (kept across re-renders)
   /** The Fix-it checklist. onJump(path) is called when a line is clicked; decorate(row, path), if given,
    *  can add a suggested replacement under a line. */
   function renderFixit(list, count, done, items, onJump, decorate) {
@@ -80,7 +81,8 @@
       li.appendChild(head);
       li.appendChild(el('p', 'fix-tip', item.tip));
       var lines = el('ul', 'fix-lines');
-      item.lines.slice(0, MAX_LINES_SHOWN).forEach(function (l) {
+      var shown = expanded[item.id] ? item.lines : item.lines.slice(0, MAX_LINES_SHOWN);
+      shown.forEach(function (l) {
         var b = el('button', 'fix-line', quote(l.text));
         b.type = 'button';
         b.setAttribute('aria-label', 'Go to and edit: ' + l.text);
@@ -88,7 +90,16 @@
         var row = el('li'); row.appendChild(b); lines.appendChild(row);
         if (decorate) decorate(row, l.path);
       });
-      if (item.lines.length > MAX_LINES_SHOWN) lines.appendChild(el('li', 'fix-more', '+ ' + (item.lines.length - MAX_LINES_SHOWN) + ' more'));
+      if (item.lines.length > MAX_LINES_SHOWN) {
+        var more = el('button', 'fix-more', expanded[item.id] ? 'Show fewer' : 'Show ' + (item.lines.length - MAX_LINES_SHOWN) + ' more');
+        more.type = 'button';
+        more.setAttribute('aria-expanded', String(!!expanded[item.id]));
+        more.addEventListener('click', function () {
+          expanded[item.id] = !expanded[item.id];
+          renderFixit(list, count, done, items, onJump, decorate);
+        });
+        var mr = el('li'); mr.appendChild(more); lines.appendChild(mr);
+      }
       li.appendChild(lines);
       list.appendChild(li);
     });
