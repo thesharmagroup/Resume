@@ -642,7 +642,7 @@
     $('coverBtn').disabled = on;
     $('coverAgain').disabled = on;
     if (on) $('coverSec').hidden = false;
-    letter.hidden = on;
+    letter.hidden = on || !state.cover; // no empty letter box when nothing was written
     $('coverTools').hidden = on || !state.cover;
   }
   function coverError(msg) {

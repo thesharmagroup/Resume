@@ -34,8 +34,8 @@ Want to do the same thing by hand in Gemini or ChatGPT? Use [`resume-prompt.md`]
 
 Built-in limits so the bill can't run away:
 
-- **5 rewrites per visitor per day** (`DAILY_PER_IP`)
-- **5 rewrites per day for the whole site** (`DAILY_TOTAL`): about $0.50–1 a day at most
+- **10 rewrites per visitor per day** (`DAILY_PER_IP`)
+- **10 rewrites per day for the whole site** (`DAILY_TOTAL`): about $1–2 a day at most
 - a hidden bot trap, a same-site check and an optional Cloudflare "I am human" check (Turnstile)
 
 ### Recommended spending limits (start here)
