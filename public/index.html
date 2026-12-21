@@ -118,10 +118,6 @@
       </form>
 
       <div class="below-tool">
-        <fieldset class="tpl-mini">
-          <legend>Resume template <span>(you can change it after, too)</span></legend>
-          <div class="tpl-mini-row" id="tplMini"></div>
-        </fieldset>
         <div class="ts-box" id="tsBox" hidden></div>
         <p class="form-err" id="formErr" role="alert" hidden></p>
         <p class="apps-link" id="appsLink" hidden><a href="#apps" id="appsLinkA"></a></p>
@@ -164,10 +160,6 @@
         <button type="button" class="btn-ghost sm" id="again">Tailor another</button>
       </div>
     </div>
-    <fieldset class="tpl-pick">
-      <legend>Choose a template <span>All four are ATS-friendly: one column, real text, standard headings.</span></legend>
-      <div class="tpl-row" id="tplRow"></div>
-    </fieldset>
     <p class="file-hint" id="fileHint"></p>
     <div class="edit-bar" id="editBar" hidden>
       <p><strong>Editing.</strong> Click any text on the resume to change it. In a bullet, press Enter to add a new bullet; empty a bullet to delete it. Downloads include your changes.</p>
@@ -197,26 +189,27 @@
           <li class="s-stretch"><b>Under 50%</b> A stretch. Read “Gaps” first.</li>
         </ul>
 
-        <div class="rep-block" id="healthBlock">
-          <h3>ATS health check <span class="h-count" id="healthCount"></span></h3>
-          <p class="rep-sub">Instant checks on your final resume. They update as you edit.</p>
-          <ul class="health" id="healthList"></ul>
+        <div class="rep-block warn" id="verifyBlock">
+          <h3>Check before you send</h3>
+          <ul class="ticks" id="verifyList"></ul>
         </div>
-
+      </div>
+    </div>
+    <div class="report-more" role="region" aria-label="Detailed report">
         <div class="rep-block" id="coverBlock">
           <h3>How your resume answers the job</h3>
           <p class="rep-sub">The job’s main duties, and where your rewritten resume proves each one.</p>
           <ul class="cover" id="coverList"></ul>
         </div>
-
         <div class="rep-block">
           <h3>Keywords from the job</h3>
           <ul class="legend"><li><i class="k-matched"></i>Already there</li><li><i class="k-added"></i>Now worded in</li><li><i class="k-missing"></i>Not on your resume</li></ul>
           <ul class="chips" id="kwList"></ul>
         </div>
-        <div class="rep-block warn" id="verifyBlock">
-          <h3>Check before you send</h3>
-          <ul class="ticks" id="verifyList"></ul>
+        <div class="rep-block" id="healthBlock">
+          <h3>ATS health check <span class="h-count" id="healthCount"></span></h3>
+          <p class="rep-sub">Instant checks on your final resume. They update as you edit.</p>
+          <ul class="health" id="healthList"></ul>
         </div>
         <div class="rep-block" id="gapsBlock">
           <h3>Gaps to think about</h3>
@@ -226,7 +219,6 @@
           <h3>What changed</h3>
           <ul class="ticks" id="changesList"></ul>
         </div>
-      </div>
     </div>
     <section class="letter-sec" id="coverSec" hidden aria-labelledby="coverTitle">
       <div class="letter-head">
@@ -330,7 +322,6 @@
       <details><summary>Which files can I upload?</summary><p>PDF, Word (.docx) or plain text, up to 5 MB. Scanned PDFs (photos of paper) may not read well. If yours doesn’t, paste the text instead.</p></details>
       <details><summary>Why isn’t my score 100%?</summary><p>Because it only counts skills your resume truthfully shows, and job ads are wish lists that almost nobody matches completely. 75% or more is a strong match, and 50–74% is good. Shortlist never adds skills you don’t have to push the number up: that would get you caught in an interview, and stuffed keywords can look like a red flag to recruiters. If you do have a skill marked “Not on your resume”, add it to your resume and run it again.</p></details>
       <details><summary>Can it write a cover letter too?</summary><p>Yes. After your resume is ready, press “Write cover letter”. It’s written from your tailored resume and the job posting, with the same rule: nothing invented, and nothing made up about the employer. You can edit it on the page and download it as Word or PDF. Each letter uses one of the day’s free rewrites.</p></details>
-      <details><summary>Which template should I choose?</summary><p>Any of them. All four are one column with standard headings, so every ATS reads them the same way. Classic suits almost any job. Modern puts your experience first. Executive has a centred header, for senior roles. Compact fits more on one page.</p></details>
       <details><summary>Should I send the Word file or the PDF?</summary><p>Use Word (.docx) when the application asks for it or doesn’t say. It’s the safest format for older systems. Use the PDF when you email a person or the posting asks for PDF.</p></details>
       <details><summary>Is it free?</summary><p>Yes, while we’re in early access. The site makes a limited number of free rewrites each day, so if today’s are used up, please come back tomorrow.</p></details>
       <details><summary>Should I tailor my resume for every job?</summary><p>For jobs you really want, yes. Run it once per posting. Each employer uses different words for the same skills, and matching them is what the ATS looks for.</p></details>

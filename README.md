@@ -9,7 +9,7 @@ file). Claude (Anthropic's best model, Claude Opus 5.5) rewrites the resume for 
 - a **cover letter** for the same job, written from the tailored resume (nothing invented, nothing made up about the employer), editable on the page, as Word or PDF; each letter counts as one of the day's rewrites and runs at medium effort;
 - an **ATS health check** (12 instant checks run in the browser, no AI cost: contact details, weak openers, "I/my", long bullets, date formats, emoji, length...), updated live while editing;
 - **My applications**: the last 10 tailored resumes, saved only in the visitor's browser, to reopen, edit and download again for free;
-- a choice of **4 ATS-friendly templates** (Classic, Modern, Executive, Compact); the preview, Word file and PDF all follow the one picked;
+- one **standard ATS-friendly design** for everyone: centred name and contact block, dark-green name and section headings with a thin rule, job title and dates on one line, company in italics;
 - **How your resume answers the job**: each of the job's main duties, marked Covered / Partly / Not yet, with where the new resume proves it;
 - a **keyword match score** (before → after) and every key term from the job, marked *already there*, *now worded in* or *not on your resume*;
 - a **Check before you send** list (reworded claims to confirm, places where a number would help);
@@ -194,7 +194,7 @@ built-in Jordan Reyes example, clearly labelled as a sample.
 | `public/docx.js` | Reads uploaded `.docx` files and writes the Word download (no library) |
 | `public/health.js` | The ATS health check rules (run in the browser) |
 | `public/apps.js` | "My applications": saved resumes in the browser's localStorage only |
-| `public/templates.js` | The 4 templates: font, heading style, header layout, spacing, section order |
+| `public/templates.js` | The standard design: font, accent colour, margins, section order and names |
 | `public/render.js` | Draws the resume and the match report (text only, never HTML) |
 | `public/motion.js`, `boot.js` | Entrance animation, logo, mobile menu |
 | `public/sample.js` | The example job, resume and result |

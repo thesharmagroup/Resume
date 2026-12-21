@@ -12,22 +12,24 @@ const T = window.SHORTLIST_TEMPLATES, R = window.ShortlistRender;
 const resume = sampleResult().result.resume;
 const SECTIONS = ['summary', 'skills', 'experience', 'projects', 'education', 'certifications', 'extra'];
 
-test('there are four templates, each listing every section exactly once', () => {
-  assert.deepEqual(T.map((t) => t.id), ['classic', 'modern', 'executive', 'compact']);
-  for (const t of T) assert.deepEqual([...t.order].sort(), [...SECTIONS].sort(), t.id);
+test('there is one standard design, listing every section exactly once', () => {
+  assert.deepEqual(T.map((t) => t.id), ['standard']);
+  assert.deepEqual([...T[0].order].sort(), [...SECTIONS].sort());
 });
 
-test('each template keeps all the content, only in its own section order', () => {
-  const words = (id) => R.resumeBlocks(resume, R.template(id)).filter((b) => b.type !== 'heading').map((b) => b.text).sort();
-  const classic = words('classic');
-  for (const t of T) assert.deepEqual(words(t.id), classic, t.id);
-  const heads = (id) => R.resumeBlocks(resume, R.template(id)).filter((b) => b.type === 'heading').map((b) => b.text);
-  assert.deepEqual(heads('modern'), ['Summary', 'Experience', 'Skills', 'Education']);
-  assert.deepEqual(heads('executive'), ['Summary', 'Experience', 'Education', 'Skills']);
+test('the standard design keeps all the content, with clear section names', () => {
+  const blocks = R.resumeBlocks(resume, R.template('standard'));
+  assert.deepEqual(blocks.filter((b) => b.type === 'heading').map((b) => b.text), ['Professional Summary', 'Core Skills', 'Work Experience', 'Education']);
+  const role = blocks.find((b) => b.type === 'role');
+  assert.equal(role.text, 'Reporting Coordinator');
+  assert.equal(role.dates.map((d) => d.sep ?? d.text).join(''), 'Mar 2022 – Present');
+  assert.equal(blocks.find((b) => b.type === 'meta').text, "Northwind Supply Co., St. John's, NL");
+  const bullets = blocks.filter((b) => b.type === 'bullet').length;
+  assert.equal(bullets, resume.experience.reduce((n, j) => n + j.bullets.length, 0));
 });
 
-test('an unknown template id falls back to Classic', () => {
-  assert.equal(R.template('fancy-two-column').id, 'classic');
+test('an old saved template id falls back to the standard design', () => {
+  assert.equal(R.template('modern').id, 'standard');
 });
 
 test('an edit on the preview is written back to the right field', () => {

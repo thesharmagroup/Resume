@@ -1,28 +1,12 @@
-/* Resume templates. All are ATS-safe: one column, real text, standard section names, no tables or graphics.
-   They differ in font, heading style, header layout, spacing and the order of sections. */
+/* The one resume design every visitor gets: centred name and contact block, section headings in a dark
+   green accent with a thin rule, job title and dates on one line (dates right-aligned), company in italics.
+   One column and real text throughout, so every ATS reads it in order. Colour is used only for the name and
+   headings, and is dark enough to print well in black and white. */
 window.SHORTLIST_TEMPLATES = [
   {
-    id: 'classic', name: 'Classic', desc: 'Calibri, ruled headings. Safe for any job.',
-    font: 'Calibri', size: 22, nameSize: 36, accent: '111111', headingRule: true, headingCaps: true, center: false,
-    margin: 1080, gap: 1,
-    order: ['summary', 'skills', 'experience', 'projects', 'education', 'certifications', 'extra']
-  },
-  {
-    id: 'modern', name: 'Modern', desc: 'Arial with navy headings. Experience first.',
-    font: 'Arial', size: 21, nameSize: 40, accent: '1F4E79', headingRule: false, headingCaps: false, center: false,
-    margin: 1008, gap: 1,
-    order: ['summary', 'experience', 'skills', 'projects', 'education', 'certifications', 'extra']
-  },
-  {
-    id: 'executive', name: 'Executive', desc: 'Georgia serif, centred header. For senior roles.',
-    font: 'Georgia', size: 21, nameSize: 38, accent: '222222', headingRule: true, headingCaps: true, center: true,
-    margin: 1152, gap: 1.15,
-    order: ['summary', 'experience', 'education', 'skills', 'projects', 'certifications', 'extra']
-  },
-  {
-    id: 'compact', name: 'Compact', desc: 'Tighter spacing to fit one page.',
-    font: 'Calibri', size: 20, nameSize: 30, accent: '333333', headingRule: false, headingCaps: true, center: false,
-    margin: 720, gap: 0.7,
-    order: ['summary', 'skills', 'experience', 'education', 'projects', 'certifications', 'extra']
+    id: 'standard', name: 'Standard',
+    font: 'Calibri', size: 21, nameSize: 40, accent: '1F5C3F', margin: 1008,
+    order: ['summary', 'skills', 'experience', 'projects', 'education', 'certifications', 'extra'],
+    headings: { summary: 'Professional Summary', skills: 'Core Skills', experience: 'Work Experience', projects: 'Projects', education: 'Education', certifications: 'Certifications' }
   }
 ];

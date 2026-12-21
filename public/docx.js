@@ -113,7 +113,7 @@
   function run(text, o) {
     o = o || {};
     // Element order follows the OOXML schema (b, caps, color, spacing, sz): Word rejects other orders.
-    var rp = (o.bold ? '<w:b/>' : '') + (o.caps ? '<w:caps/>' : '') + (o.color ? '<w:color w:val="' + o.color + '"/>' : '') +
+    var rp = (o.bold ? '<w:b/>' : '') + (o.italic ? '<w:i/>' : '') + (o.caps ? '<w:caps/>' : '') + (o.color ? '<w:color w:val="' + o.color + '"/>' : '') +
       (o.spacing ? '<w:spacing w:val="' + o.spacing + '"/>' : '') + (o.size ? '<w:sz w:val="' + o.size + '"/><w:szCs w:val="' + o.size + '"/>' : '');
     return '<w:r>' + (rp ? '<w:rPr>' + rp + '</w:rPr>' : '') + '<w:t xml:space="preserve">' + esc(text) + '</w:t></w:r>';
   }
@@ -123,32 +123,37 @@
     var pp = (o.keep ? '<w:keepNext/>' : '') +
       (o.bullet ? '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>' : '') +
       (o.rule ? '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="1" w:color="' + (o.ruleColor || '222222') + '"/></w:pBdr>' : '') +
+      (o.tabPos ? '<w:tabs><w:tab w:val="right" w:pos="' + o.tabPos + '"/></w:tabs>' : '') +
       '<w:spacing w:before="' + (o.before || 0) + '" w:after="' + (o.after == null ? 60 : o.after) + '"/>' +
       (o.center ? '<w:jc w:val="center"/>' : '');
     return '<w:p><w:pPr>' + pp + '</w:pPr>' + runs + '</w:p>';
   }
+  var TAB = '<w:r><w:tab/></w:r>';
+
   /** document.xml for a tailored resume, using the same blocks (and order) as the on-screen preview. */
   function documentXml(r, R, tpl) {
-    var g = tpl.gap;
-    var sp = function (n) { return Math.round(n * g); };
-    var accent = tpl.accent;
-    function heading(text) {
-      return para(run(tpl.headingCaps ? text : text, { bold: true, size: tpl.size + 2, caps: tpl.headingCaps, spacing: tpl.headingCaps ? 20 : 0, color: accent }),
-        { before: sp(220), after: sp(80), rule: tpl.headingRule, ruleColor: accent, keep: true, center: tpl.center && tpl.headingRule });
-    }
+    var accent = tpl.accent, textWidth = 12240 - 2 * tpl.margin;
     var body = [];
-    body.push(para(run(r.name || 'Your Name', { bold: true, size: tpl.nameSize, color: tpl.id === 'modern' ? accent : null }), { after: 20, center: tpl.center }));
-    if (r.headline) body.push(para(run(r.headline, { bold: true, size: tpl.size + 2, color: '333333' }), { after: 40, center: tpl.center }));
+    body.push(para(run(r.name || 'Your Name', { bold: true, caps: true, size: tpl.nameSize, color: accent }), { after: 20, center: true }));
+    if (r.headline) body.push(para(run(r.headline, { size: tpl.size + 1, color: '333333' }), { after: 20, center: true }));
     var contact = R.parts.contactLine(r);
-    if (contact) body.push(para(run(contact, { size: tpl.size - 2, color: '333333' }), { after: sp(120), center: tpl.center }));
+    if (contact) body.push(para(run(contact, { size: tpl.size - 1, color: '444444' }), { after: 160, center: true }));
     var firstInSection = false;
     R.resumeBlocks(r, tpl).forEach(function (b) {
-      if (b.type === 'heading') { body.push(heading(b.text)); firstInSection = true; return; }
-      if (b.type === 'role') body.push(para(run(b.text, { bold: true }), { before: firstInSection ? 0 : sp(140), after: 0, keep: true }));
-      else if (b.type === 'meta') body.push(para(run(b.text, { color: '444444' }), { after: sp(40), keep: true }));
-      else if (b.type === 'bullet') { if (b.text.trim()) body.push(para(run(b.text), { bullet: true, after: sp(30) })); }
-      else if (b.type === 'skill') body.push(para((b.label ? run(b.label, { bold: true }) : '') + run(b.text), { after: sp(40) }));
-      else body.push(para(run(b.text), { after: sp(60) }));
+      if (b.type === 'heading') {
+        body.push(para(run(b.text, { bold: true, caps: true, size: tpl.size + 2, color: accent }), { before: 200, after: 80, rule: true, ruleColor: accent, keep: true }));
+        firstInSection = true;
+        return;
+      }
+      if (b.type === 'role') {
+        var dates = b.dates && b.dates.length ? b.dates.map(function (d) { return d.sep != null ? d.sep : d.text; }).join('') : '';
+        body.push(para(run(b.text, { bold: true }) + (dates ? TAB + run(dates, { bold: true }) : ''),
+          { before: firstInSection ? 0 : 120, after: 0, keep: true, tabPos: textWidth }));
+      }
+      else if (b.type === 'meta') body.push(para(run(b.text, { italic: true, color: '333333' }), { after: 40, keep: true }));
+      else if (b.type === 'bullet') { if (b.text.trim()) body.push(para(run(b.text), { bullet: true, after: 20 })); }
+      else if (b.type === 'skill') body.push(para((b.label ? run(b.label, { bold: true }) : '') + run(b.text), { bullet: true, after: 20 }));
+      else body.push(para(run(b.text), { after: 60 }));
       firstInSection = false;
     });
     var m = tpl.margin;
@@ -203,10 +208,9 @@
   /** The cover letter as a Word file, in the same font and margins as the chosen resume template. */
   function letterXml(r, c, meta, R, tpl) {
     var body = [];
-    var center = tpl.center;
-    body.push(para(run(r.name || 'Your Name', { bold: true, size: tpl.nameSize, color: tpl.id === 'modern' ? tpl.accent : null }), { after: 20, center: center }));
+    body.push(para(run(r.name || 'Your Name', { bold: true, caps: true, size: tpl.nameSize, color: tpl.accent }), { after: 20, center: true }));
     var contact = R.parts.contactLine(r);
-    if (contact) body.push(para(run(contact, { size: tpl.size - 2, color: '333333' }), { after: 360, center: center, rule: tpl.headingRule, ruleColor: tpl.accent }));
+    if (contact) body.push(para(run(contact, { size: tpl.size - 1, color: '444444' }), { after: 360, center: true, rule: true, ruleColor: tpl.accent }));
     if (meta.date) body.push(para(run(meta.date), { after: 240 }));
     if (meta.to) body.push(para(run(meta.to), { after: 240 }));
     if (c.greeting) body.push(para(run(c.greeting), { after: 200 }));

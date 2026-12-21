@@ -544,7 +544,7 @@
       var meta = document.createElement('span');
       var when = '';
       try { when = new Date(a.savedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { when = ''; }
-      meta.textContent = [a.employer, when, R.template(a.tpl).name + ' template', a.demo ? 'sample' : ''].filter(Boolean).join(' · ');
+      meta.textContent = [a.employer, when, a.demo ? 'sample' : ''].filter(Boolean).join(' · ');
       info.appendChild(t); info.appendChild(meta);
       var open = document.createElement('button');
       open.type = 'button'; open.className = 'btn-white sm'; open.textContent = a.id === state.appId ? 'Showing' : 'Open';
@@ -755,45 +755,7 @@
     setTimeout(function () { title.focus({ preventScroll: true }); }, 400);
   });
 
-  /* ---------- template picker ---------- */
-  function buildPicker() {
-    var row = $('tplRow');
-    TEMPLATES.forEach(function (t) {
-      var label = document.createElement('label');
-      label.className = 'tpl';
-      var input = document.createElement('input');
-      input.type = 'radio'; input.name = 'tpl'; input.value = t.id; input.id = 'tpl-' + t.id;
-      input.checked = t.id === state.tpl;
-      var thumb = document.createElement('span');
-      thumb.className = 'tpl-thumb'; thumb.dataset.template = t.id; thumb.setAttribute('aria-hidden', 'true');
-      for (var i = 0; i < 7; i++) thumb.appendChild(document.createElement('i'));
-      var name = document.createElement('span'); name.className = 'tpl-name'; name.textContent = t.name;
-      var desc = document.createElement('span'); desc.className = 'tpl-desc'; desc.textContent = t.desc;
-      label.appendChild(input); label.appendChild(thumb); label.appendChild(name); label.appendChild(desc);
-      row.appendChild(label);
-      input.addEventListener('change', function () { if (input.checked) setViewTemplate(t.id); });
-    });
-
-    // The short version under the form, so visitors can choose before they start.
-    var mini = $('tplMini');
-    TEMPLATES.forEach(function (t) {
-      var label = document.createElement('label');
-      label.className = 'tpl-chip';
-      label.title = t.desc;
-      var input = document.createElement('input');
-      input.type = 'radio'; input.name = 'tplMini'; input.value = t.id; input.id = 'tplm-' + t.id;
-      input.checked = t.id === state.tpl;
-      var name = document.createElement('span');
-      name.textContent = t.name;
-      label.appendChild(input); label.appendChild(name);
-      mini.appendChild(label);
-      input.addEventListener('change', function () { if (input.checked) setNextTemplate(t.id); });
-    });
-  }
-
-  /* Two template choices: the chips under the form pick the template for the NEXT resume (and are
-     remembered); the picker on the result page changes the resume being viewed, and becomes the
-     remembered choice too. */
+  /* There is one resume design now; these keep the preview, the Word file and saved results in step with it. */
   function setNextTemplate(id) {
     state.tpl = id;
     try { localStorage.setItem(TPL_KEY, id); } catch (e) { /* storage blocked */ }
@@ -808,10 +770,8 @@
     if (state.appId) Apps.update(state.appId, { tpl: id });
     if (!quiet) {
       setNextTemplate(id);
-      $('copyStatus').textContent = R.template(id).name + ' template selected. Downloads use it too.';
     }
   }
-  buildPicker();
 
   // Bring back the last result after a refresh in the same tab.
   try {

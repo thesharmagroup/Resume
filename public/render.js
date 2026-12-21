@@ -46,13 +46,15 @@
       out.push(b);
     }
     // Bullets keep their slot even when empty, so a bullet just added in edit mode can be typed into.
+    var H = tpl.headings || {};
+    var head = function (key, fallback) { add('heading', [{ text: H[key] || fallback }]); };
     function bullets(list, base) { list.forEach(function (t, k) { add('bullet', [{ path: base + '.' + k, text: t || '' }]); }); }
     var builders = {
-      summary: function () { if (r.summary) { add('heading', [{ text: 'Summary' }]); add('para', seg('summary', r.summary)); } },
+      summary: function () { if (r.summary) { head('summary', 'Summary'); add('para', seg('summary', r.summary)); } },
       skills: function () {
         var any = r.skills.some(function (g) { return g.items.length; });
         if (!any) return;
-        add('heading', [{ text: 'Skills' }]);
+        head('skills', 'Skills');
         r.skills.forEach(function (g, i) {
           if (!g.items.length) return;
           add('skill', seg('skills.' + i + '.items', g.items.join(', ')), {
@@ -62,34 +64,35 @@
       },
       experience: function () {
         if (!r.experience.length) return;
-        add('heading', [{ text: 'Experience' }]);
+        head('experience', 'Experience');
         r.experience.forEach(function (j, i) {
           var p = 'experience.' + i;
-          add('role', line([seg(p + '.title', j.title), seg(p + '.company', j.company)], ', '));
-          var meta = line([seg(p + '.location', j.location), line([seg(p + '.start', j.start), seg(p + '.end', j.end)], ' – ')], ' | ');
+          // Title on the left and dates on the right of one line; company (and place) in italics below.
+          add('role', seg(p + '.title', j.title || j.company), { dates: line([seg(p + '.start', j.start), seg(p + '.end', j.end)], ' – ') });
+          var meta = line([j.title ? seg(p + '.company', j.company) : [], seg(p + '.location', j.location)], ', ');
           if (meta.length) add('meta', meta);
           bullets(j.bullets, p + '.bullets');
         });
       },
       projects: function () {
         if (!r.projects.length) return;
-        add('heading', [{ text: 'Projects' }]);
+        head('projects', 'Projects');
         r.projects.forEach(function (pr, i) { add('role', seg('projects.' + i + '.name', pr.name)); bullets(pr.bullets, 'projects.' + i + '.bullets'); });
       },
       education: function () {
         if (!r.education.length) return;
-        add('heading', [{ text: 'Education' }]);
+        head('education', 'Education');
         r.education.forEach(function (e, i) {
           var p = 'education.' + i;
-          add('role', seg(p + '.credential', e.credential));
-          var meta = line([seg(p + '.school', e.school), seg(p + '.location', e.location), seg(p + '.end', e.end)], ' | ');
+          add('role', seg(p + '.credential', e.credential || e.school), { dates: seg(p + '.end', e.end) });
+          var meta = line([e.credential ? seg(p + '.school', e.school) : [], seg(p + '.location', e.location)], ', ');
           if (meta.length) add('meta', meta);
           bullets(e.details, p + '.details');
         });
       },
       certifications: function () {
         if (!r.certifications.length) return;
-        add('heading', [{ text: 'Certifications' }]);
+        head('certifications', 'Certifications');
         bullets(r.certifications, 'certifications');
       },
       extra: function () {
@@ -138,7 +141,14 @@
     var box = paper, list = null;
     resumeBlocks(r, tpl).forEach(function (b) {
       if (b.type === 'heading') { box = paper; list = null; paper.appendChild(el('h4', null, b.text)); return; }
-      if (b.type === 'role') { box = el('div', 'r-job'); list = null; paper.appendChild(box); box.appendChild(fill(el('p', 'r-role'), b.segs)); return; }
+      if (b.type === 'role') {
+        box = el('div', 'r-job'); list = null; paper.appendChild(box);
+        var rl = el('p', 'r-role');
+        fill(rl, b.segs);
+        if (b.dates && b.dates.length) rl.appendChild(fill(el('span', 'r-dates'), b.dates));
+        box.appendChild(rl);
+        return;
+      }
       if (b.type === 'bullet') {
         if (!list) { list = el('ul'); box.appendChild(list); }
         var li = el('li', 'ed', b.segs[0].text);
@@ -146,18 +156,21 @@
         list.appendChild(li);
         return;
       }
-      list = null;
-      if (b.type === 'meta') box.appendChild(fill(el('p', 'r-meta'), b.segs));
-      else if (b.type === 'skill') {
-        var p = el('p', 'r-skill');
+      if (b.type === 'skill') {
+        if (!list) { list = el('ul', 'r-skills'); box.appendChild(list); }
+        var p = el('li', 'r-skill');
         if (b.label) {
           var lab = el('b');
           fill(lab, [{ path: b.labelPath, text: b.label.replace(/: $/, '') }]);
           lab.appendChild(document.createTextNode(': '));
           p.appendChild(lab);
         }
-        box.appendChild(fill(p, b.segs));
-      } else box.appendChild(fill(el('p'), b.segs));
+        list.appendChild(fill(p, b.segs));
+        return;
+      }
+      list = null;
+      if (b.type === 'meta') box.appendChild(fill(el('p', 'r-meta'), b.segs));
+      else box.appendChild(fill(el('p'), b.segs));
     });
   }
 
