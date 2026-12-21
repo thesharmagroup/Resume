@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shortlist · ATS-ready resumes, tailored to the job</title>
 <meta name="description" content="Paste a job description and your resume. Shortlist rewrites it for that job in a clean, ATS-ready format, without inventing experience. Download as Word or PDF.">
-<meta name="theme-color" content="#eef2ee">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <meta name="turnstile-sitekey" content="0x4AAAAAAG5Hk94CYumlr0Zs">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="boot.js"></script>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -20,45 +20,37 @@
 <main id="main">
 
 <section class="section-one" id="home">
-  <div class="hero-bg" aria-hidden="true">
-    <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260831_223518_f11bfa03-4e65-47e1-a4a7-30e42a7a8c2f.png&amp;w=1920&amp;q=85">
-      <source type="video/mp4" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260831_232706_43757be4-2250-4f09-8cd7-23aebbf147ad.mp4">
-    </video>
-  </div>
   <div class="page">
     <header class="topbar">
-      <a class="logo" href="#home" aria-label="Shortlist home" data-enter="logo">
-        <svg viewBox="0 0 52 52" aria-hidden="true"><g class="rays" stroke="#141414" stroke-width="1.6" stroke-linecap="round"></g><circle cx="26" cy="26" r="7.4" fill="#141414"/><path d="M22.8 26.2l2.2 2.2 4.4-4.6" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <a class="logo" href="#home" aria-label="Shortlist home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2.5" width="21" height="27" rx="3" fill="#0A1F44"/><path d="M9 9.5h11M9 14.5h11M9 19.5h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="6.5" fill="#2350E0" stroke="#fff" stroke-width="2"/><path d="M21.2 23.7l1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="logo-word">Shortlist</span>
       </a>
       <nav aria-label="Main"><ul class="nav-links">
-        <li data-enter="nav"><a href="#how">How it works</a></li>
-        <li data-enter="nav"><a href="#ats">ATS-ready</a></li>
-        <li data-enter="nav"><a href="#privacy">Privacy</a></li>
-        <li data-enter="nav"><a href="#faq">FAQ</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#ats">ATS-ready</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul></nav>
       <div class="top-right">
-        <a class="btn-white" href="#tool" data-enter="cta">Tailor my resume</a>
-        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay" data-enter="burger"><span></span><span></span><span></span></button>
+        <a class="btn-white" href="#tool">Tailor my resume</a>
+        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay"><span></span><span></span><span></span></button>
       </div>
     </header>
 
     <div class="hero">
-      <h1>
-        <span class="hl-mask"><span class="hl-line">Tailored to the job.</span></span>
-        <span class="hl-mask"><span class="hl-line">Readable by every ATS.</span></span>
-      </h1>
-      <p class="subtitle" data-enter="sub">Paste a job posting and your resume. Get back a rewritten, <br>ATS-ready resume in about a minute, with nothing made up.</p>
+      <div class="hero-main">
+      <h1>Your resume, rewritten for the job you want.</h1>
+      <p class="subtitle">Paste a job posting and your resume. In about a minute you get an ATS-ready rewrite, in Word and PDF, built only from what you’ve really done.</p>
 
-      <form class="composer-shell" id="tool" data-enter="composer" novalidate>
+      <form class="composer-shell" id="tool" novalidate>
         <div class="composer" id="composer">
-          <div class="composer-glow" data-enter="glow" aria-hidden="true"></div>
 
           <div class="cform" id="cform">
             <label class="title-row" for="fTitle">
               <span class="sr-only">Job title you are applying for</span>
               <svg class="title-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
-              <input id="fTitle" name="title" type="text" maxlength="120" autocomplete="off" placeholder="Job title, e.g. Data Analyst" aria-describedby="eTitle" data-enter="ph">
+              <input id="fTitle" name="title" type="text" maxlength="120" autocomplete="off" placeholder="Job title, e.g. Data Analyst" aria-describedby="eTitle">
             </label>
             <p class="field-err" id="eTitle" hidden></p>
 
@@ -89,18 +81,18 @@
             </div>
 
             <div class="controls">
-              <label class="chip chip-round upload" data-enter="ctl" title="Upload resume (PDF, Word or text)">
+              <label class="chip chip-round upload" title="Upload resume (PDF, Word or text)">
                 <input type="file" id="fFile" class="sr-only" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
                 <span class="sr-only">Upload your resume as a PDF, Word or text file</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
               </label>
-              <button type="button" class="chip chip-pill" id="exampleBtn" data-enter="ctl">
+              <button type="button" class="chip chip-pill" id="exampleBtn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.2 1.1 2.2h5c0-1 .4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
                 Try an example
               </button>
               <span class="ready" id="readyText" aria-live="polite"></span>
               <span class="spacer"></span>
-              <button type="submit" class="send" id="sendBtn" aria-label="Tailor my resume" data-enter="ctl"><span class="send-inner"><svg viewBox="0 0 24 24" fill="none" stroke="#fafafa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></button>
+              <button type="submit" class="send" id="sendBtn"><span class="send-inner">Tailor my resume</span></button>
             </div>
           </div>
 
@@ -131,14 +123,38 @@
         </div>
         <p class="fine">Your text is sent to our AI provider to write the result. <a href="#privacy">We don’t store it.</a></p>
       </div>
-    </div>
 
-    <ul class="trust" aria-label="What you get">
-      <li class="brand" data-enter="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/></svg>Nothing invented</li>
-      <li class="brand" data-enter="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="1.5"/><path d="M10 8h4M10 12h4M10 16h2"/></svg>One-column, parse-safe</li>
-      <li class="brand" data-enter="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Word &amp; PDF download</li>
-      <li class="brand" data-enter="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Nothing stored</li>
-    </ul>
+      <ul class="trust" aria-label="What you get">
+        <li>Free, no sign-up</li>
+        <li>Nothing invented</li>
+        <li>One-column ATS layout</li>
+        <li>Word and PDF downloads</li>
+      </ul>
+      </div>
+
+      <figure class="hero-doc" aria-hidden="true">
+        <div class="doc">
+          <p class="doc-name">Jordan Reyes</p>
+          <p class="doc-title">Data Analyst</p>
+          <p class="doc-contact">St. John’s, NL | jordan.reyes@example.com</p>
+          <p class="doc-h">Professional summary</p>
+          <p class="doc-p">Reporting professional with 2+ years turning sales and inventory data into <span class="hit">weekly KPI reporting</span> and <span class="hit">Power BI dashboards</span> for managers.</p>
+          <p class="doc-h">Work experience</p>
+          <p class="doc-role"><b>Reporting Coordinator</b><span>Mar 2022 – Present</span></p>
+          <p class="doc-co">Northwind Supply Co.</p>
+          <ul class="doc-ul">
+            <li>Write <span class="hit">SQL queries</span> to pull sales and inventory data for weekly reporting</li>
+            <li>Automated the weekly inventory report in Excel, saving about 4 hours a week</li>
+            <li>Gather <span class="hit">reporting requirements</span> from managers across departments</li>
+          </ul>
+          <p class="doc-role"><b>Assistant Store Manager</b><span>Jun 2018 – Feb 2022</span></p>
+          <p class="doc-co">Coastal Outfitters</p>
+          <ul class="doc-ul"><li>Managed ordering and stock counts and led a team of 8 staff</li></ul>
+        </div>
+        <div class="doc-score"><span class="ds-label">Keyword match</span><span class="ds-num">46% <span class="ds-to">to</span> 83%</span></div>
+        <div class="doc-note"><span class="dn-label">Terms from the job post, now on the resume</span><span class="dn-terms"><i>SQL queries</i><i>Power BI dashboards</i><i>KPI reporting</i><i>Reporting requirements</i></span></div>
+      </figure>
+    </div>
   </div>
 
   <div class="overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="Menu">
@@ -149,7 +165,7 @@
     <ul>
       <li><a href="#how">How it works</a></li><li><a href="#ats">ATS-ready</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li>
     </ul>
-    <div class="overlay-foot"><div class="bar"></div><a class="btn-white" href="#tool">Tailor my resume</a></div>
+    <div class="overlay-foot"><a class="btn-white" href="#tool">Tailor my resume</a></div>
   </div>
 </section>
 
@@ -284,47 +300,34 @@
 
 <section class="section-two" id="how" aria-labelledby="howTitle">
   <div class="wrap">
-    <h2 id="howTitle">
-      <span class="hl-mask"><span class="hl-line">Written for recruiters.</span></span>
-      <span class="hl-mask"><span class="hl-line">Structured for the software that reads first.</span></span>
-    </h2>
-    <p class="subcopy" data-enter="sub2">Most large employers filter applications with an applicant tracking system before a person looks. <br>Shortlist makes sure yours is parsed correctly and speaks the job’s language.</p>
-    <div class="panel" data-enter="panel">
-      <div class="live" data-enter="live"><i></i><span>How a rewrite works</span></div>
-      <div class="chat" data-enter="chat">
-        <div class="msg user" data-enter="msg"><div class="bubble">Here’s the Data Analyst posting from Harbourline and my resume.</div><div class="av"><svg viewBox="0 0 28 28" fill="none" stroke="#1f3a2b" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="10" r="3.6"/><path d="M7.5 21c.6-3.4 3.3-5 6.5-5s5.9 1.6 6.5 5"/></svg></div></div>
-        <div class="msg ai" data-enter="msg"><div class="av ai" aria-hidden="true"></div><div class="bubble">I found 14 key terms in the posting. Your resume already shows 6.<span class="gap"></span>• You built Power BI dashboards, so I used the posting’s words: “data visualization”<br>• Your SQL reporting work now comes first<br>• Your retail role is cut to two bullets<span class="gap"></span>Match: 46% → 83%. Python stays off, because you don’t list it.</div></div>
-        <div class="msg user" data-enter="msg"><div class="bubble">Can you just add Python? I’ve used it a little.</div><div class="av"><svg viewBox="0 0 28 28" fill="none" stroke="#1f3a2b" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="10" r="3.6"/><path d="M7.5 21c.6-3.4 3.3-5 6.5-5s5.9 1.6 6.5 5"/></svg></div></div>
-        <div class="msg ai" data-enter="msg"><div class="av ai" aria-hidden="true"></div><div class="bubble">Only if it’s true. Add it to your resume where you used it, and I’ll word it in. I never add skills you don’t show, because interviewers will ask about them.</div></div>
-        <div class="inputbar" data-enter="input" aria-hidden="true">
-          <span class="ph">Your tailored resume is ready: Word · PDF</span>
-          <span class="s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
-        </div>
-      </div>
-    </div>
+    <h2 id="howTitle">From job post to tailored resume in three steps</h2>
+    <p class="subcopy">Most large employers screen applications with an applicant tracking system before a person reads them. Shortlist makes sure yours is read correctly and speaks the job’s language.</p>
+    <ol class="how-steps">
+      <li><h3>Paste the job and your resume</h3><p>Add the posting and your current resume as text, PDF or Word. There’s no account to create.</p></li>
+      <li><h3>Get a rewrite for that job</h3><p>Claude reworks every bullet around the job’s main duties, using only what you’ve really done. Where a number would help, it leaves [X] for you to fill in.</p></li>
+      <li><h3>Review, fix and download</h3><p>Keep or undo each change, work through the fix-it checklist, then download Word or PDF. Add a matching cover letter if you need one.</p></li>
+    </ol>
   </div>
 </section>
 
 <section class="plain" id="ats" aria-labelledby="atsTitle">
   <div class="wrap two-col">
     <div>
-      <p class="eyebrow">What “ATS-ready” means here</p>
       <h2 id="atsTitle">Plain on purpose, where it counts.</h2>
       <p class="lead">Fancy templates look great to people and terrible to parsers. Columns, text boxes, icons and tables often come out scrambled or empty. Shortlist keeps the layout plain and puts the effort into the words.</p>
     </div>
-    <ol class="numbered">
+    <ul class="principles">
       <li><strong>One column, standard headings.</strong> Summary, Skills, Experience, Education: the section names every ATS looks for.</li>
       <li><strong>The job’s own words.</strong> If the posting says “stakeholder management” and you did it, your resume says it too, spelled the same way.</li>
       <li><strong>Real text, not pictures.</strong> The Word file and the PDF are both selectable text, with your contact details in the body, not hidden in a header.</li>
       <li><strong>Most relevant first.</strong> Your matching experience leads, and unrelated roles get shorter instead of disappearing.</li>
       <li><strong>Honest gaps.</strong> Requirements you don’t meet are listed for you, never quietly added to the resume.</li>
-    </ol>
+    </ul>
   </div>
 </section>
 
 <section class="plain alt" id="privacy" aria-labelledby="privTitle">
   <div class="wrap narrow">
-    <p class="eyebrow">Privacy</p>
     <h2 id="privTitle">Your resume isn’t kept.</h2>
     <ul class="ticks big">
       <li>Your job description and resume are sent to Anthropic’s Claude AI to write the result, then shown to you. Shortlist doesn’t save them, and there are no accounts.</li>
@@ -338,11 +341,10 @@
 
 <section class="plain" id="faq" aria-labelledby="faqTitle">
   <div class="wrap narrow">
-    <p class="eyebrow">FAQ</p>
     <h2 id="faqTitle">Questions</h2>
     <div class="faq">
       <details><summary>Will this guarantee me an interview?</summary><p>No tool can. Shortlist makes sure your resume is read correctly and matches the job’s language, so a recruiter actually sees what you’ve done. Your experience still has to fit the role.</p></details>
-      <details><summary>Does it make things up?</summary><p>No. It rewords and reorganises what’s on your resume. If a number would help, it asks you to add one under “Check before you send” instead of guessing. Skills you don’t show are listed as gaps.</p></details>
+      <details><summary>Does it make things up?</summary><p>No. It rewords and reorganises what’s on your resume. If a number would help, it leaves a highlighted [X] for you to fill in instead of guessing, and your downloads wait until you do. Skills you don’t show are listed as gaps.</p></details>
       <details><summary>Which files can I upload?</summary><p>PDF, Word (.docx) or plain text, up to 5 MB. Scanned PDFs (photos of paper) may not read well. If yours doesn’t, paste the text instead.</p></details>
       <details><summary>Why isn’t my score 100%?</summary><p>Because it only counts skills your resume truthfully shows, and job ads are wish lists that almost nobody matches completely. 75% or more is a strong match, and 50–74% is good. Shortlist never adds skills you don’t have to push the number up: that would get you caught in an interview, and stuffed keywords can look like a red flag to recruiters. If you do have a skill marked “Not on your resume”, add it to your resume and run it again.</p></details>
       <details><summary>Can it write a cover letter too?</summary><p>Yes. After your resume is ready, press “Write cover letter”. It’s written from your tailored resume and the job posting, with the same rule: nothing invented, and nothing made up about the employer. You can edit it on the page and download it as Word or PDF. Each letter uses one of the day’s free rewrites.</p></details>
