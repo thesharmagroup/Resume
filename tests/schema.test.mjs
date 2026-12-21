@@ -63,7 +63,7 @@ test('a reply without the coverage report, or with a made-up strength, is reject
 
 test('before/after pairs are required in the reply, and the prompt forbids inventing a "before"', async () => {
   const { SYSTEM_PROMPT } = await import('../lib/prompt.js');
-  assert.match(SYSTEM_PROMPT, /never invent a "before"/);
+  assert.match(SYSTEM_PROMPT, /never invent a "before"/i);
   const bad = structuredClone(sampleResult().result);
   delete bad.report.rewrites;
   assert.throws(() => OutputSchema.parse(bad));

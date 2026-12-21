@@ -4,6 +4,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var R = window.ShortlistRender, X = window.ShortlistDocx, SAMPLE = window.SHORTLIST_SAMPLE;
   var H = window.ShortlistHealth, Apps = window.ShortlistApps;
+  var F = window.ShortlistFixit, I = window.ShortlistImprove;
   var MIN = { job: 200, resume: 300 };
   var MAX_PDF = 5 * 1024 * 1024;
   var STORE_KEY = 'shortlist-last';
@@ -385,6 +386,7 @@
   function showResult(data, demo, scroll, jobTitle, original, appId, tplId, extra) {
     extra = extra || {};
     state.result = data;
+    state.changes = I.pairPaths(data.resume, data.report.rewrites || []); // for "Review every change"
     state.jobText = extra.jobText || '';
     state.cover = extra.cover || null;
     state.appId = appId || null;
@@ -396,7 +398,6 @@
     setEditing(false);
     drawResume();
     R.renderReport(data, $);
-    renderBeforeAfter(data.report.rewrites || []);
     showCover();
     $('result').hidden = false;
     $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx” or “' + fileBase() + '.pdf”.';
@@ -415,34 +416,58 @@
     if (state.appId) Apps.update(state.appId, { data: state.result, tpl: state.viewTpl, cover: state.cover });
   }
 
-  /* ---------- before / after ---------- */
-  function renderBeforeAfter(pairs) {
-    var list = $('baList');
-    list.textContent = '';
-    pairs.forEach(function (p) {
-      if (!p.before || !p.after) return;
-      var li = document.createElement('li');
-      [['ba-before', 'Before', p.before.replace(/^\s*[-•*]\s*/, '')], ['ba-after', 'After', p.after]].forEach(function (x) {
-        var box = document.createElement('div');
-        box.className = x[0];
-        var tag = document.createElement('span');
-        tag.className = 'ba-tag';
-        tag.textContent = x[1];
-        var text = document.createElement('p');
-        text.textContent = x[2];
-        box.appendChild(tag); box.appendChild(text);
-        li.appendChild(box);
-      });
-      list.appendChild(li);
-    });
-    $('baBlock').hidden = !list.children.length;
+  /* ---------- review every change: keep the rewritten line or go back to the original ---------- */
+  function renderReview() {
+    var ch = state.changes || [];
+    I.renderReview($('baList'), $('baSum'), ch, state.result.resume, chooseChange);
+    $('baBlock').hidden = !ch.length;
+    var link = $('baLink');
+    link.hidden = !ch.length;
+    link.textContent = 'Review all ' + ch.length + ' changes: keep or undo each ↓';
   }
+  function chooseChange(c, which) {
+    // Remember the visitor's filled-in numbers, so going back to the rewritten line keeps them.
+    var now = I.getField(state.result.resume, c.path);
+    if (which === 'original' && I.isAfter(now, c.after)) c.filled = now;
+    R.setField(state.result.resume, c.path, which === 'new' ? (c.filled || c.after) : c.before);
+    drawResume();
+    saveSession(); updateUndo();
+  }
+
+  /* ---------- fix-it checklist and [X] number blanks ---------- */
+  function renderFixit() {
+    var items = F.check(state.result.resume, { jobTitle: state.jobTitle });
+    I.renderFixit($('fixList'), $('fixCount'), $('fixDone'), items, jumpToLine);
+    var n = F.countBlanks(state.result.resume);
+    $('blankBar').hidden = !n;
+    $('blankTitle').textContent = n === 1 ? '1 number to fill in.' : n + ' numbers to fill in.';
+  }
+  function jumpToLine(path) {
+    if (!state.editing) setEditing(true);
+    I.focusLine(paper, path);
+  }
+  function firstBlankPath() {
+    var item = F.check(state.result.resume, {}).filter(function (i) { return i.id === 'blanks'; })[0];
+    return item ? item.lines[0].path : '';
+  }
+  /** Downloads and the cover letter wait until every [X] has a real number. */
+  function blanksBlock() {
+    var n = state.result ? F.countBlanks(state.result.resume) : 0;
+    if (!n) return false;
+    $('copyStatus').textContent = 'Fill in ' + (n === 1 ? 'the [X] number' : 'the ' + n + ' [X] numbers') + ' first, so no placeholder reaches an employer.';
+    var bar = $('blankBar');
+    bar.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    bar.classList.remove('flash'); void bar.offsetWidth; bar.classList.add('flash');
+    return true;
+  }
+  $('fillBlanks').addEventListener('click', function () { var p = firstBlankPath(); if (p) jumpToLine(p); });
 
   /* ---------- edit before download ---------- */
   var paper = $('paper');
   var LIST_PATH = /^(.*\.(?:bullets|details|items)|certifications)\.(\d+)$/;
   function drawResume(focusPath, atEnd) {
     R.renderResume(paper, state.result.resume, state.viewTpl);
+    I.markBlanks(paper);
     renderHealth();
     if (state.editing) {
       paper.querySelectorAll('[data-path]').forEach(function (n) {
@@ -518,6 +543,12 @@
       }
     }, 0);
   });
+  paper.addEventListener('click', function (e) {
+    var m = e.target.closest && e.target.closest('mark.blank');
+    if (!m || !state.editing) return;
+    var sel = window.getSelection(), range = document.createRange();
+    range.selectNodeContents(m); sel.removeAllRanges(); sel.addRange(range);
+  });
   paper.addEventListener('paste', function (e) {
     if (!state.editing) return;
     e.preventDefault();
@@ -579,6 +610,8 @@
     });
     $('healthCount').textContent = sum.toFix ? sum.passed + ' of ' + sum.total + ' passed' : 'All ' + sum.total + ' passed';
     $('healthCount').className = 'h-count' + (sum.toFix ? ' some' : ' all');
+    renderFixit();
+    renderReview();
   }
 
   /* ---------- My applications (this browser only) ---------- */
@@ -704,6 +737,7 @@
   async function writeCover() {
     if (!state.result) return;
     coverError('');
+    if (blanksBlock()) return; // the letter should use the real numbers
     if (!state.jobText) {
       $('coverSec').hidden = false;
       $('coverTools').hidden = true;
@@ -750,6 +784,7 @@
   function coverFileBase() { return fileBase().replace(/ Resume$/, '') + ' Cover Letter'; }
   $('dlCover').addEventListener('click', function () {
     if (!state.cover) return;
+    if (/\[X\]/.test(JSON.stringify(state.cover))) { $('coverStatus').textContent = 'Your letter has an [X] placeholder. Click it in the letter and type the number first.'; return; }
     var blob = X.buildLetterDocx(state.result.resume, state.cover, {
       date: todayText(), to: state.result.report.employer ? 'Hiring Manager, ' + state.result.report.employer : ''
     }, R, state.viewTpl);
@@ -764,6 +799,7 @@
   });
   $('pdfCover').addEventListener('click', async function () {
     if (!state.cover) return;
+    if (/\[X\]/.test(JSON.stringify(state.cover))) { $('coverStatus').textContent = 'Your letter has an [X] placeholder. Click it in the letter and type the number first.'; return; }
     var btn = this, label = btn.textContent;
     btn.disabled = true; btn.textContent = 'Making PDF…';
     try {
@@ -785,7 +821,7 @@
     return base.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || 'Resume';
   }
   $('dlDocx').addEventListener('click', function () {
-    if (!state.result) return;
+    if (!state.result || blanksBlock()) return;
     var blob = X.buildDocx(state.result.resume, R, state.viewTpl);
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -816,7 +852,7 @@
     setTimeout(function () { document.title = old; document.body.classList.remove('print-letter'); }, 800);
   }
   $('dlPdf').addEventListener('click', async function () {
-    if (!state.result) return;
+    if (!state.result || blanksBlock()) return;
     if (state.editing) setEditing(false);
     var btn = this, label = btn.textContent;
     btn.disabled = true; btn.textContent = 'Making PDF…';

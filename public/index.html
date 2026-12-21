@@ -176,6 +176,10 @@
         <button type="button" class="btn-white sm" id="doneEdit">Done editing</button>
       </div>
     </div>
+    <div class="blank-bar" id="blankBar" hidden>
+      <p><strong id="blankTitle"></strong> Replace each highlighted <mark class="blank">[X]</mark> with your real number, or reword the line if you don’t know it. We never guess numbers for you.</p>
+      <button type="button" class="btn-white sm" id="fillBlanks">Fill them in</button>
+    </div>
     <p class="copy-status" id="copyStatus" role="status"></p>
 
     <div class="result-grid">
@@ -196,6 +200,13 @@
           <li class="s-good"><b>50–74%</b> Good. Most people who get hired look like this.</li>
           <li class="s-stretch"><b>Under 50%</b> A stretch. Read “Gaps” first.</li>
         </ul>
+        <a class="ba-link" id="baLink" href="#baBlock" hidden></a>
+        <div class="rep-block fixit" id="fixBlock">
+          <h3>Fix-it checklist <span class="h-count" id="fixCount"></span></h3>
+          <p class="rep-sub">Line by line, on your final resume. Click a line to fix it. Updates as you type.</p>
+          <ol class="fix-list" id="fixList"></ol>
+          <p class="fix-done" id="fixDone" hidden>✓ Nothing to fix. Your resume is ready to send.</p>
+        </div>
 
         <div class="rep-block warn" id="verifyBlock">
           <h3>Check before you send</h3>
@@ -252,8 +263,9 @@
     </section>
 
     <section class="ba" id="baBlock" aria-labelledby="baTitle">
-      <h2 id="baTitle">Before and after</h2>
-      <p class="rep-sub">Lines from your original resume, and how they were rewritten for this job.</p>
+      <h2 id="baTitle">Review every change</h2>
+      <p class="rep-sub">Each line we rewrote, next to your original. Keep the new version or switch back to yours, one line at a time. Your downloads use what you choose.</p>
+      <p class="ba-sum" id="baSum"></p>
       <ol class="ba-list" id="baList"></ol>
     </section>
   </div>
@@ -353,6 +365,8 @@
 <script src="sample.js"></script>
 <script src="templates.js"></script>
 <script src="health.js"></script>
+<script src="fixit.js"></script>
+<script src="improve.js"></script>
 <script src="apps.js"></script>
 <script src="docx.js"></script>
 <script src="pdfexport.js"></script>

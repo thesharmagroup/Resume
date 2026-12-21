@@ -5,7 +5,9 @@ file). Claude (Anthropic's best model, Claude Opus 5.5) rewrites the resume for 
 
 - the tailored resume, shown on the page, with **Download Word** and **Download PDF** buttons (both files are made in the browser; jsPDF 3.0.4, MIT, in `public/vendor/`);
 - **Edit resume**: click any text on the preview to change it, press Enter in a bullet to add one, empty a bullet to delete it, or **Undo my edits**; downloads include the edits;
-- **Before and after**: 4-8 of the most improved lines, original next to the rewrite;
+- **Review every change**: each rewritten line next to the original, with **Keep rewritten** / **Use my original** per line (the downloads use what the visitor picks);
+- **[X] number blanks**: where a number would help but the resume doesn't give one, Claude leaves `[X]` instead of guessing (at most 4). Blanks are highlighted, and Word/PDF downloads and the cover letter wait until every `[X]` is filled in;
+- a **Fix-it checklist**: line-by-line fixes (blanks, weak openers, repeated first words, "I/my", long bullets, bullets without numbers, job title missing from the summary). Clicking a line jumps to it in edit mode. Runs in the browser, no AI cost;
 - a **cover letter** for the same job, written from the tailored resume (nothing invented, nothing made up about the employer), editable on the page, as Word or PDF; each letter counts as one of the day's rewrites and runs at medium effort;
 - an **ATS health check** (12 instant checks run in the browser, no AI cost: contact details, weak openers, "I/my", long bullets, date formats, emoji, length...), updated live while editing;
 - **My applications**: the last 10 tailored resumes, saved only in the visitor's browser, to reopen, edit and download again for free;
@@ -195,6 +197,8 @@ built-in Jordan Reyes example, clearly labelled as a sample.
 | `public/app.js` | Form, tabs, file upload, calling the API, result buttons |
 | `public/docx.js` | Reads uploaded `.docx` files and writes the Word download (no library) |
 | `public/health.js` | The ATS health check rules (run in the browser) |
+| `public/fixit.js` | The Fix-it checklist rules and the `[X]` blank counter (run in the browser) |
+| `public/improve.js` | Blank highlights, the checklist list, and Review every change (keep/undo per line) |
 | `public/apps.js` | "My applications": saved resumes in the browser's localStorage only |
 | `public/templates.js` | The standard design: font, accent colour, margins, section order and names |
 | `public/render.js` | Draws the resume and the match report (text only, never HTML) |

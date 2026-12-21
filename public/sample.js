@@ -91,7 +91,7 @@ window.SHORTLIST_SAMPLE = {
           end: 'Present',
           bullets: [
             'Write SQL queries to pull sales and inventory data from the company database for weekly reporting',
-            'Build and maintain Power BI dashboards (data visualization) used by the sales team to track performance',
+            'Build and maintain [X] Power BI dashboards (data visualization) used by the sales team to track performance',
             'Produce weekly sales and inventory KPI reports for department managers',
             'Automated the weekly inventory report with an Excel macro, removing manual copying and saving about 4 hours a week',
             'Gather reporting requirements from managers across departments and turn them into reports they use'
@@ -146,7 +146,7 @@ window.SHORTLIST_SAMPLE = {
       rewrites: [
         { before: 'Hard-working professional looking for a new opportunity to grow my skills.', after: 'Reporting and data professional with 2+ years turning sales and inventory data into weekly KPI reporting and Power BI dashboards. Writes SQL to pull data from operational databases, automates recurring reports in Excel, and works directly with managers across departments to define what they need. Brings four years of retail operations experience in inventory, ordering and team leadership.' },
         { before: '- Used SQL to get data from the company database', after: 'Write SQL queries to pull sales and inventory data from the company database for weekly reporting' },
-        { before: '- Made dashboards in Power BI for the sales team', after: 'Build and maintain Power BI dashboards (data visualization) used by the sales team to track performance' },
+        { before: '- Made dashboards in Power BI for the sales team', after: 'Build and maintain [X] Power BI dashboards (data visualization) used by the sales team to track performance' },
         { before: '- Set up an Excel macro so the inventory report did not need to be copied by hand anymore, saved about 4 hours a week', after: 'Automated the weekly inventory report with an Excel macro, removing manual copying and saving about 4 hours a week' },
         { before: '- Worked with managers in different departments to understand what reports they needed', after: 'Gather reporting requirements from managers across departments and turn them into reports they use' },
         { before: '- Did the weekly sales numbers in Excel and sent them to the district manager', after: 'Compiled weekly sales figures in Excel and reported them to the district manager' }
@@ -161,7 +161,7 @@ window.SHORTLIST_SAMPLE = {
       verify: [
         '"Advanced Excel" is based on your pivot tables, VLOOKUP and macros. Make sure you\'re comfortable being tested on it.',
         '"KPI reports" describes your weekly sales and inventory reports. Check that this matches what they tracked.',
-        'If you know how many people use your Power BI dashboards, or how many you built, add the number to that bullet.'
+        'Fill in [X] in the Power BI bullet: how many dashboards you build and maintain.'
       ],
       gaps: [
         'Power Query is listed as required. If you have used it, add it to your skills. If not, a short free course before applying would help.',
