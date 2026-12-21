@@ -272,7 +272,32 @@
     return pump();
   }
 
+  /* Usage bar: how many free rewrites this visitor and the whole site have left today. */
+  function drawUsageRow(bar, num, u) {
+    var pct = u.limit ? Math.min(100, Math.round(u.used / u.limit * 100)) : 100;
+    bar.style.width = pct + '%';
+    bar.className = u.left <= 0 ? 'full' : pct >= 60 ? 'warn' : '';
+    num.textContent = u.used + ' of ' + u.limit + ' used';
+  }
+  async function refreshUsage() {
+    var box = $('usage');
+    try {
+      var res = await fetch('/api/usage', { cache: 'no-store' });
+      var type = res.headers.get('content-type') || '';
+      if (!res.ok || type.indexOf('application/json') < 0) { box.hidden = true; return; }
+      var u = await res.json();
+      if (!u.you || !u.site) { box.hidden = true; return; }
+      drawUsageRow($('uYouBar'), $('uYou'), u.you);
+      drawUsageRow($('uSiteBar'), $('uSite'), u.site);
+      box.hidden = false;
+    } catch (e) { box.hidden = true; } // offline or a static preview: no bar, the form still works
+  }
+  refreshUsage();
+
   async function callApi(body, path) {
+    try { return await sendToApi(body, path); } finally { refreshUsage(); }
+  }
+  async function sendToApi(body, path) {
     var res = await fetch(path || '/api/tailor', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },

@@ -17,8 +17,8 @@ binding = "SHORTLIST_KV"
 id = "fad2a63198e44d6690b0f7e143d194f4"
 
 [vars]
-DAILY_PER_IP = "10"
-DAILY_TOTAL = "10"
+DAILY_PER_IP = "5"
+DAILY_TOTAL = "30"
 REQUIRE_TURNSTILE = "true"
 
 # Secrets: add these in the dashboard (Settings > Variables and Secrets, type Secret), never in this file:

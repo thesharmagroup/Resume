@@ -118,7 +118,7 @@ test('checks that run before Claude is called: origin, honeypot, fields, setup, 
   const capped = { ...env, DAILY_PER_IP: '0' };
   const lim = await onRequestPost({ request: post(body), env: capped });
   assert.equal(lim.status, 429);
-  assert.match((await lim.json()).error, /come back tomorrow/);
+  assert.match((await lim.json()).error, /reset at 12 am Newfoundland time/);
 });
 
 test('a missing API key does not use up a visitor\'s daily rewrites', async () => {
