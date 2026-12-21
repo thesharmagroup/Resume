@@ -374,7 +374,7 @@
     renderBeforeAfter(data.report.rewrites || []);
     showCover();
     $('result').hidden = false;
-    $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx”. Use Save as PDF for a PDF copy.';
+    $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx” or “' + fileBase() + '.pdf”.';
     $('copyStatus').textContent = '';
     saveSession();
     if (scroll) {
@@ -513,14 +513,14 @@
   });
   $('doneEdit').addEventListener('click', function () {
     setEditing(false);
-    $('copyStatus').textContent = edited() ? 'Edits saved. Download Word or Save as PDF to get your updated resume.' : '';
+    $('copyStatus').textContent = edited() ? 'Edits saved. Download Word or PDF to get your updated resume.' : '';
     $('editBtn').focus();
   });
   $('undoEdits').addEventListener('click', function () {
     state.result.resume = JSON.parse(JSON.stringify(state.original));
     drawResume();
     saveSession(); updateUndo();
-    $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx”. Use Save as PDF for a PDF copy.';
+    $('fileHint').textContent = 'Downloads as “' + fileBase() + '.docx” or “' + fileBase() + '.pdf”.';
     $('copyStatus').textContent = 'Your edits were undone.';
   });
 
@@ -737,12 +737,19 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     $('coverStatus').textContent = 'Downloaded “' + coverFileBase() + '.docx”.';
   });
-  $('pdfCover').addEventListener('click', function () {
-    var old = document.title;
-    document.title = coverFileBase();
-    document.body.classList.add('print-letter');
-    window.print();
-    setTimeout(function () { document.title = old; document.body.classList.remove('print-letter'); }, 800);
+  $('pdfCover').addEventListener('click', async function () {
+    if (!state.cover) return;
+    var btn = this, label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Making PDF…';
+    try {
+      var blob = await window.ShortlistPdf.letter(state.result.resume, state.cover, {
+        date: todayText(), to: state.result.report.employer ? 'Hiring Manager, ' + state.result.report.employer : ''
+      }, R, coverFileBase());
+      saveBlob(blob, coverFileBase() + '.pdf');
+      $('coverStatus').textContent = 'Downloaded “' + coverFileBase() + '.pdf”.';
+    } catch (e) {
+      printFallback(coverFileBase(), true);
+    } finally { btn.disabled = false; btn.textContent = label; }
   });
 
   /** "Jordan Reyes - Data Analyst Resume": the person's name and the job title they applied with. */
@@ -765,13 +772,36 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     $('copyStatus').textContent = 'Downloaded “' + fileBase() + '.docx”. Check your Downloads folder.';
   });
-  $('dlPdf').addEventListener('click', function () {
-    document.body.classList.remove('print-letter');
-    if (state.editing) setEditing(false);
+  /** Save a file the visitor made (Word or PDF) with a given name. */
+  function saveBlob(blob, name) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.textContent = 'Download'; a.hidden = true;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+  /** The print window, only if the PDF tool could not load (offline, blocked). */
+  function printFallback(title, letterOnly) {
     var old = document.title;
-    document.title = fileBase();
+    document.title = title;
+    document.body.classList.toggle('print-letter', !!letterOnly);
     window.print();
-    setTimeout(function () { document.title = old; }, 500);
+    setTimeout(function () { document.title = old; document.body.classList.remove('print-letter'); }, 800);
+  }
+  $('dlPdf').addEventListener('click', async function () {
+    if (!state.result) return;
+    if (state.editing) setEditing(false);
+    var btn = this, label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Making PDF…';
+    try {
+      var blob = await window.ShortlistPdf.resume(state.result.resume, R, state.viewTpl, fileBase());
+      saveBlob(blob, fileBase() + '.pdf');
+      $('copyStatus').textContent = 'Downloaded “' + fileBase() + '.pdf”. Check your Downloads folder.';
+    } catch (e) {
+      printFallback(fileBase(), false);
+    } finally { btn.disabled = false; btn.textContent = label; }
   });
   $('again').addEventListener('click', function () {
     job.value = '';

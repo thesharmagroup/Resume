@@ -3,7 +3,7 @@
 A visitor pastes a **job title**, the **job description** and their **current resume** (or uploads a PDF or Word
 file). Claude (Anthropic's best model, Claude Opus 5.5) rewrites the resume for that job and the visitor gets:
 
-- the tailored resume, shown on the page, with **Download Word** and **Save as PDF** buttons;
+- the tailored resume, shown on the page, with **Download Word** and **Download PDF** buttons (both files are made in the browser; jsPDF 3.0.4, MIT, in `public/vendor/`);
 - **Edit resume**: click any text on the preview to change it, press Enter in a bullet to add one, empty a bullet to delete it, or **Undo my edits**; downloads include the edits;
 - **Before and after**: 4-8 of the most improved lines, original next to the rewrite;
 - a **cover letter** for the same job, written from the tailored resume (nothing invented, nothing made up about the employer), editable on the page, as Word or PDF; each letter counts as one of the day's rewrites and runs at medium effort;
