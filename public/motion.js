@@ -9,6 +9,7 @@
   'use strict';
   var root = document.documentElement;
   var MOTION = root.classList.contains('motion-on');
+  var L = window.ShortlistLanding;
   var T = { fast: 160, base: 320, slow: 620, word: 55, hold: 3200, gap: 700 };
   var EASE = 'cubic-bezier(.16,1,.3,1)';
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
@@ -53,6 +54,62 @@
     });
   });
 
+  /* ---------- nav turns frosted once the page scrolls ---------- */
+  var topbar = document.getElementById('topbar');
+  if (topbar) {
+    var ticking = false;
+    var onScroll = function () { topbar.classList.toggle('scrolled', window.scrollY > 20); ticking = false; };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- split headings into words (each rises out of its own line mask) ---------- */
+  document.querySelectorAll('[data-split]').forEach(function (el) {
+    var i = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          L.splitWords(n.textContent).forEach(function (part) {
+            if (part === ' ') { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'), t = document.createElement('span');
+            w.className = 'w'; t.textContent = part; t.style.setProperty('--i', i++);
+            w.appendChild(t); frag.appendChild(w);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+      });
+    })(el);
+    el.classList.add('split');
+  });
+
+  /* ---------- background videos: only with motion on and no data saver; the still fades once one plays ---------- */
+  if (L.shouldPlayVideo({ motion: MOTION, saveData: !!(navigator.connection && navigator.connection.saveData) })) {
+    var startVideo = function (v) {
+      if (v.dataset.on) return;
+      v.dataset.on = '1';
+      var src = L.videoSrc(v.id);
+      if (!src) return;
+      v.src = src;
+      var still = document.querySelector('[data-fallback="' + v.id + '"]');
+      v.addEventListener('playing', function () {
+        if (still) { still.style.transition = 'opacity 1.2s'; still.style.opacity = '0'; }
+      }, { once: true });
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    };
+    var vids = document.querySelectorAll('video.media');
+    if ('IntersectionObserver' in window) {
+      var vo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) startVideo(e.target);
+          else if (e.target.dataset.on) e.target.pause();
+          if (e.isIntersecting && e.target.dataset.on && e.target.paused) { var q = e.target.play(); if (q && q.catch) q.catch(function () {}); }
+        });
+      }, { rootMargin: '200px 0px' });
+      vids.forEach(function (v) { vo.observe(v); });
+    }
+  }
+
   if (!MOTION || !Element.prototype.animate) return;
 
   /* ---------- magnetic primary buttons (fine pointers only) ---------- */
@@ -72,44 +129,48 @@
   /* ---------- appear: fade in while rising, one after another (on load for the hero, on scroll below) ----------
      Distances and timing follow the reference the owner chose: 30px over ~0.8s for text and cards, a longer
      rise for the hero card, and the small tags tilting into place with a little overshoot. */
-  var STAGGER = 80, HERO_START = 120;
   function mark(el, kind, delay) {
     if (!el || el.hasAttribute('data-appear')) return;
     el.setAttribute('data-appear', kind || '');
     el.style.setProperty('--appear-delay', (delay || 0) + 'ms');
   }
   // Hero, in reading order.
-  var heroSeq = ['.hero h1', '.hero .subtitle', '.composer-shell', '.below-tool', '.trust'];
-  heroSeq.forEach(function (sel, i) { mark(document.querySelector(sel), '', HERO_START + i * STAGGER); });
-  mark(document.querySelector('.machine'), 'lift', HERO_START + 160);
-  mark(document.querySelector('.m-score'), 'pop', HERO_START + 620);
-  mark(document.querySelector('.m-pill-a'), 'tag', HERO_START + 760);
-  mark(document.querySelector('.m-pill-b'), 'tag', HERO_START + 860);
+  var h1 = document.querySelector('.hero h1');
+  if (h1) h1.style.setProperty('--base', '150ms');
+  mark(document.querySelector('.hero .eyebrow'), '', 60);
+  mark(document.querySelector('.hero .subtitle'), '', 700);
+  mark(document.querySelector('.hero-card'), 'lift', 850);
+  mark(document.querySelector('.hero-under'), '', 1000);
+  mark(document.querySelector('.m-score'), 'pop', 1350);
+  mark(document.querySelector('.m-pill-a'), 'tag', 1500);
+  mark(document.querySelector('.m-pill-b'), 'tag', 1600);
   // Let the hidden starting state paint first (and the fonts arrive), then play the sequence.
   void document.body.offsetHeight;
   var heroFonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   Promise.race([heroFonts, sleep(450)]).then(function () {
     requestAnimationFrame(function () { requestAnimationFrame(function () {
       document.querySelectorAll('.section-one [data-appear]').forEach(function (el) { el.classList.add('in'); });
+      if (h1) h1.classList.add('in');
     }); });
   });
   // Sections below the fold: each group's children appear in turn as the group scrolls in.
   var groups = [
-    ['.section-two .story-text', 'h2, .subcopy, .step'], ['.section-two .story', '.story-stage'],
-    ['#ats', 'h2, .lead, .principles li'], ['#privacy', 'h2, .ticks li'], ['#faq', 'h2, details'], ['.foot', '.foot-in']
+    ['.section-two .story-text', '.eyebrow, .subcopy, .step'], ['.section-two .story', '.story-stage'],
+    ['#ats', '.eyebrow, .lead, .principles li'], ['#privacy', '.eyebrow, .ticks li'], ['#faq', '.eyebrow, details'],
+    ['.s-cta', '.cta p, .cta-btn'], ['.foot', '.foot-grid > div, .legal']
   ];
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        e.target.querySelectorAll('[data-appear]').forEach(function (el) { el.classList.add('in'); });
+        e.target.querySelectorAll('[data-appear], .split').forEach(function (el) { el.classList.add('in'); });
         io.unobserve(e.target);
       });
     }, { rootMargin: '0px 0px -12% 0px' });
     groups.forEach(function (g) {
       var box = document.querySelector(g[0]);
       if (!box) return;
-      box.querySelectorAll(g[1]).forEach(function (el, i) { mark(el, '', Math.min(i, 6) * STAGGER); });
+      box.querySelectorAll(g[1]).forEach(function (el, i) { mark(el, '', Math.min(i, 6) * 90); });
       io.observe(box);
     });
   }

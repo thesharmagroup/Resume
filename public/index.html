@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shortlist · ATS-ready resumes, tailored to the job</title>
 <meta name="description" content="Paste a job description and your resume. Shortlist rewrites it for that job in a clean, ATS-ready format, without inventing experience. Download as Word or PDF.">
-<meta name="theme-color" content="#e9ecf3">
+<meta name="theme-color" content="#f6f0e7">
 <meta name="color-scheme" content="light">
 <meta name="turnstile-sitekey" content="0x4AAAAAAG5Hk94CYumlr0Zs">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..700;1,300..500&display=swap" rel="stylesheet">
 <script src="boot.js"></script>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="velia.css">
 </head>
 <body>
 <a class="skip" href="#tool">Skip to the resume tool</a>
@@ -21,27 +22,38 @@
 
 <section class="section-one" id="home">
   <div class="page">
-    <header class="topbar">
-      <a class="logo" href="#home" aria-label="Shortlist home">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2.5" width="21" height="27" rx="3" fill="#0B0B0F"/><path d="M9 9.5h11M9 14.5h11M9 19.5h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="6.5" fill="#2D5BFF" stroke="#fff" stroke-width="2"/><path d="M21.2 23.7l1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="logo-word">Shortlist</span>
-      </a>
-      <nav aria-label="Main"><ul class="nav-links">
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#ats">ATS-ready</a></li>
-        <li><a href="#privacy">Privacy</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul></nav>
-      <div class="top-right">
-        <a class="btn-white" href="#tool">Tailor my resume</a>
-        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay"><span></span><span></span><span></span></button>
+    <header class="topbar" id="topbar">
+      <div class="topbar-in">
+        <nav class="nav-l" aria-label="Main"><ul class="nav-links">
+          <li><a class="pill" href="#how">How it works</a></li>
+          <li><a class="pill" href="#ats">ATS-ready</a></li>
+          <li><a class="pill" href="#faq">Questions</a></li>
+        </ul></nav>
+        <a class="logo" href="#home" aria-label="Shortlist home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2.5" width="21" height="27" rx="3" fill="#2a1a12"/><path d="M9 9.5h11M9 14.5h11M9 19.5h6" stroke="#f6f0e7" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="6.5" fill="#c2622f" stroke="#f6f0e7" stroke-width="2"/><path d="M21.2 23.7l1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="logo-word">Shortlist</span>
+        </a>
+        <div class="top-right">
+          <a class="btn-white btn-top" href="#tool">Tailor my resume</a>
+          <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay"><span></span><span></span><span></span></button>
+        </div>
       </div>
     </header>
 
     <div class="hero">
-      <div class="hero-main">
-      <h1>Your resume<span class="pn">,</span> rewritten for the job you want<span class="pn">.</span></h1>
-      <p class="subtitle">Paste a job posting and your resume. In about a minute you get an ATS-ready rewrite, in Word and PDF, built only from what you’ve really done.</p>
+      <div class="hero-head">
+        <span class="eyebrow">Free ATS resume tailor</span>
+        <h1 class="h-display" data-split>Your resume,<br>rewritten for the job</h1>
+        <p class="subtitle">Paste a job posting and your resume. In about a minute you get an ATS-ready rewrite in Word and PDF, built only from what you’ve really done.</p>
+      </div>
+
+      <div class="hero-card">
+        <video class="media" id="vHero" muted loop playsinline preload="none" poster="media/hero-bg.jpg" aria-hidden="true"></video>
+        <img class="media kb" data-fallback="vHero" src="media/hero-bg.jpg" alt="" fetchpriority="high">
+        <div class="shade" aria-hidden="true"></div>
+        <div class="studio">
+        <div class="studio-l">
+          <p class="studio-top"><span class="studio-dot" aria-hidden="true"></span>New application</p>
 
       <form class="composer-shell" id="tool" novalidate>
         <div class="composer" id="composer">
@@ -109,29 +121,9 @@
         </div>
       </form>
 
-      <div class="below-tool">
-        <div class="ts-box" id="tsBox" hidden></div>
-        <p class="form-err" id="formErr" role="alert" hidden></p>
-        <p class="apps-link" id="appsLink" hidden><a href="#apps" id="appsLinkA"></a></p>
-        <div class="usage" id="usage" hidden>
-          <svg class="usage-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5a8 8 0 1 1 15 0"/><path d="M12 12l3.5-3.5"/><circle cx="12" cy="12" r="1.2"/></svg>
-          <div class="usage-rows">
-          <div class="usage-item"><span class="usage-lbl">Your free rewrites today</span><span class="usage-bar" aria-hidden="true"><i id="uYouBar"></i></span><b id="uYou" class="usage-num"></b></div>
-          <div class="usage-item"><span class="usage-lbl">Whole site today</span><span class="usage-bar" aria-hidden="true"><i id="uSiteBar"></i></span><b id="uSite" class="usage-num"></b></div>
-          <span class="usage-reset">Resets at 12 am Newfoundland time. A resume or a cover letter uses 1.</span>
-          </div>
         </div>
-        <p class="fine">Your text is sent to our AI provider to write the result. <a href="#privacy">We don’t store it.</a></p>
-      </div>
-
-      <ul class="trust" aria-label="What you get">
-        <li>Free, no sign-up</li>
-        <li>Nothing invented</li>
-        <li>One-column ATS layout</li>
-        <li>Word and PDF downloads</li>
-      </ul>
-      </div>
-
+        <div class="studio-r">
+          <p class="studio-top">Live preview</p>
       <figure class="machine" id="machine" aria-label="Example: a resume line rewritten for a Data Analyst job raises the keyword match from 46% to 83%.">
         <div class="m-card">
           <div class="m-head"><span class="m-live" aria-hidden="true"></span><span>Tailoring for <b id="mTitle">Data Analyst</b><span id="mAt"> at Harbourline</span></span></div>
@@ -160,6 +152,34 @@
           <span class="m-lbl">Keyword match</span>
         </div>
       </figure>
+        </div>
+        </div>
+      </div>
+
+      <div class="hero-under">
+      <div class="below-tool">
+        <div class="ts-box" id="tsBox" hidden></div>
+        <p class="form-err" id="formErr" role="alert" hidden></p>
+        <p class="apps-link" id="appsLink" hidden><a href="#apps" id="appsLinkA"></a></p>
+        <div class="usage" id="usage" hidden>
+          <svg class="usage-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5a8 8 0 1 1 15 0"/><path d="M12 12l3.5-3.5"/><circle cx="12" cy="12" r="1.2"/></svg>
+          <div class="usage-rows">
+          <div class="usage-item"><span class="usage-lbl">Your free rewrites today</span><span class="usage-bar" aria-hidden="true"><i id="uYouBar"></i></span><b id="uYou" class="usage-num"></b></div>
+          <div class="usage-item"><span class="usage-lbl">Whole site today</span><span class="usage-bar" aria-hidden="true"><i id="uSiteBar"></i></span><b id="uSite" class="usage-num"></b></div>
+          <span class="usage-reset">Resets at 12 am Newfoundland time. A resume or a cover letter uses 1.</span>
+          </div>
+        </div>
+        <p class="fine">Your text is sent to our AI provider to write the result. <a href="#privacy">We don’t store it.</a></p>
+      </div>
+
+      <ul class="trust" aria-label="What you get">
+        <li>Free, no sign-up</li>
+        <li>Nothing invented</li>
+        <li>One-column ATS layout</li>
+        <li>Word and PDF downloads</li>
+      </ul>
+      </div>
+
     </div>
   </div>
 
@@ -313,9 +333,13 @@
 </section>
 
 <section class="section-two" id="how" aria-labelledby="howTitle">
-  <div class="wrap story">
+  <div class="wrap shell">
+    <video class="media" id="vHow" muted loop playsinline preload="none" poster="media/bento-bg.jpg" aria-hidden="true"></video>
+    <img class="media kb" data-fallback="vHow" src="media/bento-bg.jpg" alt="" loading="lazy">
+  <div class="story">
     <div class="story-text">
-      <h2 id="howTitle">From job post to tailored resume in three steps</h2>
+      <span class="eyebrow">How it works</span>
+      <h2 id="howTitle" data-split>From job post to<br><span class="lt">tailored resume</span></h2>
       <p class="subcopy">Most large employers screen applications with an applicant tracking system before a person reads them. Shortlist makes sure yours is read correctly and speaks the job’s language.</p>
       <ol class="story-steps">
         <li class="step" data-step="0"><h3>Paste the job and your resume</h3><p>Add the posting and your current resume as text, PDF or Word. There’s no account to create.</p></li>
@@ -343,12 +367,14 @@
       </div>
     </div>
   </div>
+  </div>
 </section>
 
 <section class="plain" id="ats" aria-labelledby="atsTitle">
-  <div class="wrap two-col">
+  <div class="wrap prod-shell two-col">
     <div>
-      <h2 id="atsTitle">Plain on purpose<span class="pn">,</span> where it counts<span class="pn">.</span></h2>
+      <span class="eyebrow">ATS-ready</span>
+      <h2 id="atsTitle" data-split>Plain on purpose,<br><span class="lt">where it counts</span></h2>
       <p class="lead">Fancy templates look great to people and terrible to parsers. Columns, text boxes, icons and tables often come out scrambled or empty. Shortlist keeps the layout plain and puts the effort into the words.</p>
     </div>
     <ul class="principles">
@@ -363,7 +389,8 @@
 
 <section class="plain alt" id="privacy" aria-labelledby="privTitle">
   <div class="wrap narrow">
-    <h2 id="privTitle">Your resume isn<span class="pn">’</span>t kept<span class="pn">.</span></h2>
+    <span class="eyebrow">Privacy</span>
+    <h2 id="privTitle" data-split>Your resume<br><span class="lt">isn’t kept</span></h2>
     <ul class="ticks big">
       <li>Your job description and resume are sent to Anthropic’s Claude AI to write the result, then shown to you. Shortlist doesn’t save them, and there are no accounts.</li>
       <li>Anthropic handles that data under its commercial terms, which say it isn’t used to train its models.</li>
@@ -376,7 +403,8 @@
 
 <section class="plain" id="faq" aria-labelledby="faqTitle">
   <div class="wrap narrow">
-    <h2 id="faqTitle">Questions</h2>
+    <span class="eyebrow">FAQ</span>
+    <h2 id="faqTitle" data-split>Questions,<br><span class="lt">answered</span></h2>
     <div class="faq">
       <details><summary>Will this guarantee me an interview?</summary><p>No tool can. Shortlist makes sure your resume is read correctly and matches the job’s language, so a recruiter actually sees what you’ve done. Your experience still has to fit the role.</p></details>
       <details><summary>Does it make things up?</summary><p>No. It rewords and reorganises what’s on your resume. If a number would help, it leaves a highlighted [X] for you to fill in instead of guessing, and your downloads wait until you do. Skills you don’t show are listed as gaps.</p></details>
@@ -390,12 +418,36 @@
   </div>
 </section>
 
+<section class="s-cta" aria-labelledby="ctaTitle">
+  <div class="wrap">
+    <div class="cta">
+      <video class="media" id="vCta" muted loop playsinline preload="none" poster="media/cta-bg.jpg" aria-hidden="true"></video>
+      <img class="media kb" data-fallback="vCta" src="media/cta-bg.jpg" alt="" loading="lazy">
+      <h2 id="ctaTitle" data-split>Get<br>shortlisted</h2>
+      <p>Paste the job, add your resume, and get a version written for that role in about a minute. Free, with nothing invented.</p>
+      <a class="btn-white cta-btn" href="#tool">Tailor my resume</a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <span class="logo-word">Shortlist</span>
-    <p>A Sharma Group project, made in St. John’s, NL. Rewrites by Claude, Anthropic’s AI. Always read your resume before you send it. <a href="mailto:hello@sharmagroup.dev">hello@sharmagroup.dev</a></p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="about">
+        <span class="logo-word">Shortlist</span>
+        <p>ATS-ready resumes and cover letters, tailored to each job and built only from what you’ve really done.</p>
+      </div>
+      <div><h3>Tool</h3><ul><li><a href="#tool">Tailor my resume</a></li><li><a href="#tool">Write a cover letter</a></li><li><a href="#how">How it works</a></li></ul></div>
+      <div><h3>Learn</h3><ul><li><a href="#ats">Why plain wins</a></li><li><a href="#faq">Questions</a></li><li><a href="#privacy">Privacy</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="mailto:hello@sharmagroup.dev">hello@sharmagroup.dev</a></li><li><a href="https://sharmagroup.dev">Sharma Group</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>A Sharma Group project, made in St. John’s, NL</span>
+      <span>Rewrites by Claude, Anthropic’s AI</span>
+      <span>Always read your resume before you send it</span>
+    </div>
   </div>
 </footer>
 
@@ -409,6 +461,7 @@
 <script src="docx.js"></script>
 <script src="pdfexport.js"></script>
 <script src="render.js"></script>
+<script src="landing.js"></script>
 <script src="motion.js"></script>
 <script src="preview.js"></script>
 <script src="app.js"></script>
