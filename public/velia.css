@@ -379,3 +379,31 @@ html.appear-all [data-appear],html.appear-all .split .w>span{opacity:1!important
 }
 .score-edits{margin:-.1em 0 .45em;padding:.35em .6em;border-radius:6px;background:var(--ok-wash);color:var(--ok);font-size:.8rem;font-weight:600;line-height:1.4}
 .chips li.by-you{box-shadow:inset 0 0 0 1.5px var(--ok)}
+
+/* ---------- guide pages ---------- */
+.foot-grid{grid-template-columns:1.4fr repeat(4,1fr)}
+@media (max-width:1024px){.foot-grid{grid-template-columns:repeat(2,1fr)}}
+.guide-page{background:var(--canvas)}
+.guide-top{position:sticky;top:0;z-index:10;background:rgba(246,240,231,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--rule)}
+.guide-top-in{max-width:1100px;margin:0 auto;padding:10px clamp(16px,3vw,24px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.guide{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(16px,3vw,24px) 24px}
+.guide-crumbs{font-size:.86rem;color:var(--muted)}
+.guide-crumbs a{color:var(--muted)}
+.guide h1{margin:.6rem 0 0;font-size:clamp(2rem,4.6vw,3rem);line-height:1.05;letter-spacing:-.035em;font-weight:500}
+.guide-meta{margin:.8rem 0 0;color:var(--muted);font-size:.9rem}
+.guide article>p,.guide article>ul,.guide article>ol{font-size:1.06rem;line-height:1.7;color:var(--text)}
+.guide-lead{font-size:1.18rem!important;color:var(--ink)!important;margin-top:1.4rem}
+.guide article h2{margin:2.2rem 0 .4rem;font-size:1.45rem;letter-spacing:-.02em;font-weight:500}
+.guide-list{padding-left:1.3em;display:grid;gap:.45em}
+ul.guide-list{list-style:disc}
+ol.guide-list{list-style:decimal}
+.guide-list strong{color:var(--ink);font-weight:600}
+.guide a{color:var(--blue-deep)}
+.guide-cta{margin:2.6rem 0 0;padding:22px 24px;border-radius:22px;background:#fffdf9;box-shadow:inset 0 0 0 1px var(--rule),0 20px 40px -30px rgba(59,33,22,.35)}
+.guide-cta h2{margin:0!important;font-size:1.3rem!important}
+.guide-cta p{margin:.5rem 0 0;color:var(--text)}
+.guide-cta .cta-btn{color:#f6ede2;text-decoration:none}
+.guide-more{margin-top:2.4rem}
+.guide-more h2{font-size:1.1rem;font-weight:600;margin:0 0 .6rem}
+.guide-more ul{display:grid;gap:.4rem;padding-left:1.2em;list-style:disc}
+.guide-page .btn-white{color:#f6ede2;text-decoration:none}

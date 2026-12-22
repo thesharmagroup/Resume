@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /no-js
+
+Sitemap: https://resume.sharmagroup.dev/sitemap.xml
