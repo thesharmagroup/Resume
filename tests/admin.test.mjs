@@ -99,3 +99,13 @@ test('the owner has no daily limit, does not use up the site total, and is count
   const usage = await (await call(env, '/api/usage', { cookie })).json();
   assert.equal(usage.you.unlimited, true);
 });
+
+test('POST /no-js answers with a plain page asking for JavaScript, without echoing what was sent', async () => {
+  const env = await makeEnv();
+  const res = await worker.fetch(new Request(ORIGIN + '/no-js', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'title=Secret+Title&resume=my+private+resume' }), env, { waitUntil() {} });
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /text\/html/);
+  const text = await res.text();
+  assert.match(text, /JavaScript/);
+  assert.doesNotMatch(text, /Secret Title|private resume/);
+});

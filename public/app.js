@@ -132,6 +132,8 @@
     try {
       if (file.size > MAX_PDF) throw new Error('That file is over 5 MB. Save a smaller copy, or paste the text.');
       if (name.endsWith('.pdf') || file.type === 'application/pdf') {
+        var head = new Uint8Array(await file.slice(0, 32).arrayBuffer());
+        if (!window.ShortlistLanding.looksLikePdf(head)) throw new Error('That file isn’t a real PDF. Save your resume again as a PDF or Word file, or paste the text.');
         // Read the PDF's text right here in the browser (most resumes are real text). It's sent like a
         // pasted resume: more reliable and cheaper than sending the file. Scanned PDFs (pictures of
         // paper, no text inside) still go to Claude as the file itself.
@@ -271,10 +273,11 @@
   }
 
   /* ---------- the request ---------- */
-  function readLines(res, onLine) {
+  function readLines(res, onLine, onChunk) {
     var reader = res.body.getReader(), dec = new TextDecoder(), buf = '';
     function pump() {
       return reader.read().then(function (r) {
+        if (onChunk) onChunk();
         if (r.done) { if (buf.trim()) onLine(buf); return; }
         buf += dec.decode(r.value, { stream: true });
         var idx;
@@ -314,20 +317,41 @@
   async function callApi(body, path) {
     try { return await sendToApi(body, path); } finally { refreshUsage(); }
   }
+  // Waiting limits: the server sends a small "still working" line every few seconds, so a long silence means
+  // the connection is stuck; the total cap stops the working screen from ever running forever.
+  var IDLE_MS = 75000, TOTAL_MS = 300000;
+  var NETWORK_ERR = { message: 'We couldn’t reach Shortlist. Check your internet connection, then try again.' };
+  var TIMEOUT_ERR = { message: 'This is taking much longer than usual, so we stopped waiting. Please try again in a minute.' };
   async function sendToApi(body, path) {
-    var res = await fetch(path || '/api/tailor', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(body)
-    });
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null, why = '', idle = null;
+    var total = ctrl ? setTimeout(function () { why = 'total'; ctrl.abort(); }, TOTAL_MS) : null;
+    function poke() { if (!ctrl) return; clearTimeout(idle); idle = setTimeout(function () { why = 'idle'; ctrl.abort(); }, IDLE_MS); }
+    try {
+      poke();
+      return await readAnswer(body, path, ctrl, poke, function () { return why; });
+    } finally { clearTimeout(total); clearTimeout(idle); }
+  }
+  async function readAnswer(body, path, ctrl, poke, why) {
+    var res;
+    try {
+      res = await fetch(path || '/api/tailor', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+    } catch (e) { throw why() ? TIMEOUT_ERR : NETWORK_ERR; }
+    poke();
     var type = res.headers.get('content-type') || '';
     if (type.indexOf('application/x-ndjson') >= 0) {
       var final = null;
-      await readLines(res, function (line) {
-        var msg;
-        try { msg = JSON.parse(line); } catch (e) { return; }
-        if (msg.t === 'done' || msg.t === 'error') final = msg;
-      });
+      try {
+        await readLines(res, function (line) {
+          var msg;
+          try { msg = JSON.parse(line); } catch (e) { return; }
+          if (msg.t === 'done' || msg.t === 'error') final = msg;
+        }, poke);
+      } catch (e) { if (why()) throw TIMEOUT_ERR; }
       if (!final) throw { message: 'The connection dropped before your resume was ready. Please try again.' };
       if (final.t === 'error') throw { message: final.error + (final.detail ? '\nDetails: ' + final.detail : ''), fields: final.fields };
       return final.data;
@@ -336,8 +360,7 @@
       var data = await res.json();
       throw { message: data.error || 'Something went wrong. Please try again.', fields: data.fields, status: res.status };
     }
-    // No API here at all (static preview): fall back to the demo.
-    if (res.status === 404 || res.status === 405 || res.ok) throw { demo: true };
+    // Anything else (an HTML error page, a missing route) is a server problem: say so, never show the demo.
     throw { message: 'The service is not responding. Please try again in a minute.' };
   }
 

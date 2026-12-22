@@ -60,3 +60,42 @@ test('the security policy lets the page load its own videos and nothing from oth
   assert.doesNotMatch(csp, /\*/);
   assert.match(csp, /default-src 'self'/);
 });
+
+test('videos also stay off on slow connections (2G and 3G)', () => {
+  const L = load();
+  for (const t of ['slow-2g', '2g', '3g']) assert.equal(L.shouldPlayVideo({ motion: true, saveData: false, effectiveType: t }), false, t);
+  assert.equal(L.shouldPlayVideo({ motion: true, saveData: false, effectiveType: '4g' }), true);
+  assert.equal(L.shouldPlayVideo({ motion: true, saveData: false }), true, 'unknown speed: play');
+});
+
+test('looksLikePdf accepts only files that start with %PDF-', () => {
+  const L = load();
+  const bytes = (s) => new Uint8Array([...s].map((c) => c.charCodeAt(0)));
+  assert.equal(L.looksLikePdf(bytes('%PDF-1.7\n...')), true);
+  assert.equal(L.looksLikePdf(bytes('\n%PDF-1.4')), true, 'a little leading whitespace is allowed');
+  assert.equal(L.looksLikePdf(bytes('PK\u0003\u0004word')), false);
+  assert.equal(L.looksLikePdf(new Uint8Array([0x9c, 0x11, 0x00, 0xfe, 0x20])), false);
+  assert.equal(L.looksLikePdf(new Uint8Array([])), false);
+});
+
+test('the policy allows Cloudflare Web Analytics and still nothing else from outside', () => {
+  const headers = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
+  const csp = headers.match(/Content-Security-Policy: (.+)/)[1];
+  assert.match(csp, /script-src [^;]*https:\/\/static\.cloudflareinsights\.com/);
+  assert.match(csp, /connect-src [^;]*https:\/\/cloudflareinsights\.com/);
+  assert.doesNotMatch(csp, /unsafe-inline'[^;]*;?\s*$|script-src[^;]*unsafe-inline/);
+});
+
+test('without JavaScript the form posts to /no-js (text stays out of the address bar) and says why', () => {
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(html, /<form class="composer-shell" id="tool" method="post" action="\/no-js"/);
+  assert.match(html, /<noscript>[^]*JavaScript[^]*<\/noscript>/);
+});
+
+test('every How it works step has a matching picture to show inside it on small screens', () => {
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  for (const n of [0, 1, 2]) {
+    assert.match(html, new RegExp('class="step" data-step="' + n + '"'));
+    assert.match(html, new RegExp('class="stage" data-stage="' + n + '"'));
+  }
+});

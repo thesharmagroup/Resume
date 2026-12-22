@@ -16,6 +16,7 @@ export default {
     if (pathname === '/api/usage') {
       return request.method === 'GET' ? usage.onRequestGet({ request, env }) : new Response('Method not allowed', { status: 405, headers: { allow: 'GET' } });
     }
+    if (pathname === '/no-js') return noJsPage();
     const route = ROUTES[pathname];
     if (route) {
       const context = { request, env, waitUntil: (p) => ctx.waitUntil(p) };
@@ -24,3 +25,14 @@ export default {
     return env.ASSETS.fetch(request);
   }
 };
+
+/* The form posts here only when JavaScript is off. The text is never read or shown back. */
+function noJsPage() {
+  const html = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+    + '<title>Shortlist needs JavaScript</title><meta name="robots" content="noindex"></head>'
+    + '<body style="font-family:system-ui,sans-serif;max-width:36rem;margin:12vh auto;padding:0 20px;line-height:1.6;color:#2a1a12;background:#f6f0e7">'
+    + '<h1 style="font-weight:500">Please turn on JavaScript</h1>'
+    + '<p>Shortlist reads your resume and writes the tailored version in your browser, so it needs JavaScript. Nothing you typed was saved or sent anywhere.</p>'
+    + '<p><a href="/" style="color:#8a3a18">Back to Shortlist</a></p></body></html>';
+  return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+}

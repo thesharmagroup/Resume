@@ -83,8 +83,20 @@
     el.classList.add('split');
   });
 
+  /* ---------- How it works: on phones and tablets each step carries its own picture ---------- */
+  document.querySelectorAll('.story .step').forEach(function (step) {
+    var stage = document.querySelector('.story .stage[data-stage="' + step.dataset.step + '"]');
+    if (!stage || step.querySelector('.step-pic')) return;
+    var pic = document.createElement('div');
+    pic.className = 'step-pic';
+    pic.setAttribute('aria-hidden', 'true');
+    Array.prototype.forEach.call(stage.children, function (c) { pic.appendChild(c.cloneNode(true)); });
+    step.appendChild(pic);
+  });
+
   /* ---------- background videos: only with motion on and no data saver; the still fades once one plays ---------- */
-  if (L.shouldPlayVideo({ motion: MOTION, saveData: !!(navigator.connection && navigator.connection.saveData) })) {
+  var conn = navigator.connection || {};
+  if (L.shouldPlayVideo({ motion: MOTION, saveData: !!conn.saveData, effectiveType: conn.effectiveType })) {
     var startVideo = function (v) {
       if (v.dataset.on) return;
       v.dataset.on = '1';
@@ -187,7 +199,7 @@
     show(0);
     var so = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) show(Number(e.target.dataset.step)); });
-    }, { rootMargin: '-45% 0px -45% 0px' });
+    }, { rootMargin: '-30% 0px -50% 0px' });
     steps.forEach(function (s) { so.observe(s); });
   }
 

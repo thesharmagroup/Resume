@@ -1,7 +1,8 @@
 /* Small pure helpers for the landing page, kept apart from motion.js so they can be unit tested:
    - splitWords: the pieces a heading is split into (words, with each run of spaces kept as one space),
    - videoSrc: the local file for each background video player (only these three, nothing else),
-   - shouldPlayVideo: videos play only when motion is allowed and the visitor isn't saving data. */
+   - shouldPlayVideo: videos play only when motion is allowed, the visitor isn't saving data and isn't on 2G/3G,
+   - looksLikePdf: a quick check that an uploaded ".pdf" really is one, before anything is sent. */
 (function (window) {
   'use strict';
   var VIDEOS = { vHero: 'media/hero.mp4', vHow: 'media/bento.mp4', vCta: 'media/cta.mp4' };
@@ -14,8 +15,18 @@
   function videoSrc(id) {
     return Object.prototype.hasOwnProperty.call(VIDEOS, id) ? VIDEOS[id] : null;
   }
+  var SLOW = { 'slow-2g': 1, '2g': 1, '3g': 1 };
   function shouldPlayVideo(env) {
-    return !!(env && env.motion === true && !env.saveData);
+    return !!(env && env.motion === true && !env.saveData && !SLOW[env.effectiveType]);
   }
-  window.ShortlistLanding = { splitWords: splitWords, videoSrc: videoSrc, shouldPlayVideo: shouldPlayVideo };
+  /** Is this file really a PDF? Real PDFs start with "%PDF-" (a little whitespace before it is allowed). */
+  function looksLikePdf(bytes) {
+    if (!bytes || !bytes.length) return false;
+    var i = 0;
+    while (i < bytes.length && i < 16 && (bytes[i] === 0x20 || bytes[i] === 0x0a || bytes[i] === 0x0d || bytes[i] === 0x09)) i++;
+    var sig = [0x25, 0x50, 0x44, 0x46, 0x2d]; // %PDF-
+    for (var k = 0; k < sig.length; k++) if (bytes[i + k] !== sig[k]) return false;
+    return true;
+  }
+  window.ShortlistLanding = { splitWords: splitWords, videoSrc: videoSrc, shouldPlayVideo: shouldPlayVideo, looksLikePdf: looksLikePdf };
 })(window);
