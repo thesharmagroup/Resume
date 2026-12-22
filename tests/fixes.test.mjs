@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { onRequestPost } from '../functions/api/fixes.js';
 import { FIX_PROMPT, FixSchema, validateFixes, buildFixContent, mapFixes } from '../lib/fixes.js';
-import { memoryKV, mockClaude, sampleResult } from './helpers.mjs';
+import { memoryKV, memoryLimiter, mockClaude, sampleResult } from './helpers.mjs';
 
 const S = sampleResult();
 const ORIGIN = 'https://shortlist.example';
@@ -65,8 +65,8 @@ test('full request: one run, medium effort, suggestions mapped back by path', as
   assert.doesNotThrow(() => FixSchema.parse(reply));
   const mock = await mockClaude({ reply: JSON.stringify(reply) });
   try {
-    const kv = memoryKV();
-    const res = await onRequestPost({ request: post(body), env: { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: kv } });
+    const kv = memoryKV(), lim = await memoryLimiter();
+    const res = await onRequestPost({ request: post(body), env: { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: kv, LIMITER: lim } });
     const done = (await lines(res)).at(-1);
     assert.equal(done.t, 'done');
     assert.equal(done.data.lines[0].path, 'experience.0.bullets.2');
@@ -80,8 +80,8 @@ test('full request: one run, medium effort, suggestions mapped back by path', as
 });
 
 test('nothing to fix is refused before Claude is called, and uses no rewrite', async () => {
-  const kv = memoryKV();
-  const res = await onRequestPost({ request: post({ ...body, lines: [], coverage: [] }), env: { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: 'http://127.0.0.1:9', SHORTLIST_KV: kv } });
+  const kv = memoryKV(), lim = await memoryLimiter();
+  const res = await onRequestPost({ request: post({ ...body, lines: [], coverage: [] }), env: { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: 'http://127.0.0.1:9', SHORTLIST_KV: kv, LIMITER: lim } });
   assert.equal(res.status, 400);
-  assert.equal(kv.store.size, 0);
+  assert.equal(lim.store.size, 0);
 });

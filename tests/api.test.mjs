@@ -4,7 +4,7 @@ import { onRequestPost } from '../functions/api/tailor.js';
 import { SYSTEM_PROMPT, JSON_RULES } from '../lib/prompt.js';
 import { readJson } from '../lib/claude.js';
 import { OutputSchema } from '../lib/schema.js';
-import { memoryKV, mockClaude, sampleResult } from './helpers.mjs';
+import { memoryKV, memoryLimiter, mockClaude, sampleResult } from './helpers.mjs';
 
 const S = sampleResult();
 const ORIGIN = 'https://shortlist.example';
@@ -25,7 +25,7 @@ async function lines(res) {
 test('full rewrite: the SDK request is well-formed and the visitor gets the checked result', async () => {
   const mock = await mockClaude({ reply: JSON.stringify(S.result) });
   try {
-    const env = { ANTHROPIC_API_KEY: 'test-key', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: memoryKV() };
+    const env = { ANTHROPIC_API_KEY: 'test-key', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: memoryKV(), LIMITER: await memoryLimiter() };
     const res = await onRequestPost({ request: post(body), env });
     assert.equal(res.status, 200);
     assert.match(res.headers.get('content-type'), /ndjson/);
@@ -60,7 +60,7 @@ test('a PDF resume is sent to Claude as a document block', async () => {
   const mock = await mockClaude({ reply: JSON.stringify(S.result) });
   try {
     const pdf = Buffer.from('%PDF-1.7 test').toString('base64');
-    const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: memoryKV() };
+    const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: memoryKV(), LIMITER: await memoryLimiter() };
     await (await onRequestPost({ request: post({ ...body, resumeText: '', resumePdf: pdf }), env })).text();
     const doc = mock.seen[0].body.messages[0].content.find((c) => c.type === 'document');
     assert.equal(doc.source.media_type, 'application/pdf');
@@ -72,7 +72,7 @@ test('Claude flagging bad input reaches the visitor as a plain message', async (
   const empty = { ...structuredClone(S.result), input_problem: 'The resume box contains a cover letter, not a resume.' };
   const mock = await mockClaude({ reply: JSON.stringify(empty) });
   try {
-    const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: memoryKV() };
+    const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: memoryKV(), LIMITER: await memoryLimiter() };
     const last = (await lines(await onRequestPost({ request: post(body), env }))).at(-1);
     assert.deepEqual([last.t, last.status, last.error], ['error', 422, empty.input_problem]);
   } finally { await mock.close(); }
@@ -86,7 +86,7 @@ test('a refusal, a cut-off answer and a malformed answer each give a safe error'
   ]) {
     const mock = await mockClaude(opts);
     try {
-      const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: memoryKV() };
+      const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: memoryKV(), LIMITER: await memoryLimiter() };
       const last = (await lines(await onRequestPost({ request: post(body), env }))).at(-1);
       assert.equal(last.t, 'error');
       assert.equal(last.status, status);
@@ -99,7 +99,7 @@ test('a bad API key is logged for us but shown to the visitor as "not available"
   const mock = await mockClaude({ status: 401 });
   const origError = console.error; console.error = () => {};
   try {
-    const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: memoryKV() };
+    const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: memoryKV(), LIMITER: await memoryLimiter() };
     const last = (await lines(await onRequestPost({ request: post(body), env }))).at(-1);
     assert.equal(last.status, 503);
     assert.doesNotMatch(last.error, /key|401|auth/i);
@@ -107,13 +107,13 @@ test('a bad API key is logged for us but shown to the visitor as "not available"
 });
 
 test('checks that run before Claude is called: origin, honeypot, fields, setup, daily limit', async () => {
-  const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: 'http://127.0.0.1:9', SHORTLIST_KV: memoryKV() };
+  const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: 'http://127.0.0.1:9', SHORTLIST_KV: memoryKV(), LIMITER: await memoryLimiter() };
   assert.equal((await onRequestPost({ request: post(body, { origin: 'https://evil.example' }), env })).status, 403);
   assert.equal((await onRequestPost({ request: post({ ...body, website: 'spam.biz' }), env })).status, 400);
   const fieldsRes = await onRequestPost({ request: post({ title: '', job: 'x', resumeText: '' }), env });
   assert.equal(fieldsRes.status, 400);
   assert.ok((await fieldsRes.json()).fields.title);
-  assert.equal((await onRequestPost({ request: post(body), env: { SHORTLIST_KV: memoryKV() } })).status, 503);
+  assert.equal((await onRequestPost({ request: post(body), env: { SHORTLIST_KV: memoryKV(), LIMITER: await memoryLimiter() } })).status, 503);
   assert.equal((await onRequestPost({ request: post(body), env: { ...env, REQUIRE_TURNSTILE: 'true' } })).status, 403);
   const capped = { ...env, DAILY_PER_IP: '0' };
   const lim = await onRequestPost({ request: post(body), env: capped });
@@ -122,13 +122,13 @@ test('checks that run before Claude is called: origin, honeypot, fields, setup, 
 });
 
 test('a missing API key does not use up a visitor\'s daily rewrites', async () => {
-  const kv = memoryKV();
-  await onRequestPost({ request: post(body), env: { SHORTLIST_KV: kv } });
-  assert.equal(kv.store.size, 0);
+  const kv = memoryKV(), lim = await memoryLimiter();
+  await onRequestPost({ request: post(body), env: { SHORTLIST_KV: kv, LIMITER: lim } });
+  assert.equal(lim.store.size, 0);
 });
 
 test('an oversized upload is refused from its declared size, before the body is read', async () => {
-  const env = { ANTHROPIC_API_KEY: 'k', SHORTLIST_KV: memoryKV() };
+  const env = { ANTHROPIC_API_KEY: 'k', SHORTLIST_KV: memoryKV(), LIMITER: await memoryLimiter() };
   const res = await onRequestPost({ request: post(body, { 'content-length': String(9 * 1024 * 1024) }), env });
   assert.equal(res.status, 413);
 });
@@ -144,13 +144,13 @@ test('when the API rejects a request, the visitor sees its reason and keeps the 
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const origError = console.error; console.error = () => {};
   try {
-    const kv = memoryKV();
-    const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: `http://127.0.0.1:${server.address().port}`, SHORTLIST_KV: kv };
+    const kv = memoryKV(), lim = await memoryLimiter();
+    const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: `http://127.0.0.1:${server.address().port}`, SHORTLIST_KV: kv, LIMITER: lim };
     const last = (await lines(await onRequestPost({ request: post(body), env }))).at(-1);
     assert.equal(last.status, 422);
     assert.equal(last.detail, 'output_config.format.schema: too complex');
     assert.equal(last.refund, undefined);
-    assert.deepEqual([...kv.store.values()], ['0', '0']);
+    assert.equal(lim.store.size, 0); // the reservation was given back
   } finally { console.error = origError; await new Promise((r) => server.close(r)); }
 });
 
@@ -158,7 +158,7 @@ test('a malformed answer gets exactly one correction round before failing', asyn
   const mock = await mockClaude({ reply: '{"resume": 1}' });
   const origError = console.error; console.error = () => {};
   try {
-    const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: memoryKV() };
+    const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: memoryKV(), LIMITER: await memoryLimiter() };
     const last = (await lines(await onRequestPost({ request: post(body), env }))).at(-1);
     assert.equal(last.status, 503);
     assert.equal(mock.seen.length, 2);

@@ -13,6 +13,38 @@ export function memoryKV() {
   };
 }
 
+/** In-memory stand-in for Durable Object storage (get, put, delete, list by prefix, alarms). */
+export function memoryStorage({ delay = 0 } = {}) {
+  const m = new Map();
+  let alarm = null;
+  const wait = () => (delay ? new Promise((r) => setTimeout(r, 1 + Math.random() * delay)) : null);
+  return {
+    store: m,
+    get: async (k) => { await wait(); return m.get(k); },
+    put: async (k, v) => { await wait(); m.set(k, v); },
+    delete: async (k) => { const ks = Array.isArray(k) ? k : [k]; let n = 0; for (const x of ks) if (m.delete(x)) n++; return Array.isArray(k) ? n : n > 0; },
+    list: async ({ prefix = '' } = {}) => new Map([...m.entries()].filter(([k]) => k.startsWith(prefix)).sort(([a], [b]) => (a < b ? -1 : 1))),
+    getAlarm: async () => alarm,
+    setAlarm: async (t) => { alarm = t; }
+  };
+}
+
+/** A LIMITER Durable Object namespace for tests: one real Limiter object over memory storage. Calls are
+ *  handled one at a time, the way Cloudflare delivers requests to a Durable Object. */
+export async function memoryLimiter(opts) {
+  const { Limiter } = await import('../src/limiter.js');
+  const storage = memoryStorage(opts);
+  const obj = new Limiter({ storage }, {});
+  let queue = Promise.resolve();
+  const stub = { fetch: (url, init) => { const run = queue.then(() => obj.fetch(new Request(url, init))); queue = run.catch(() => {}); return run; } };
+  return { store: storage.store, storage, obj, idFromName: (n) => n, get: () => stub };
+}
+
+/** Both stores the API needs: KV for settings, the LIMITER for counters. */
+export async function memoryStores() {
+  return { SHORTLIST_KV: memoryKV(), LIMITER: await memoryLimiter() };
+}
+
 /** The sample result from public/sample.js, loaded without a browser. */
 export function sampleResult() {
   const src = readFileSync(new URL('../public/sample.js', import.meta.url), 'utf8');

@@ -11,10 +11,20 @@ enabled = true
 directory = "./public"
 binding = "ASSETS"
 
-# Counts rewrites per visitor per day.
+# The admin page's saved limits.
 [[kv_namespaces]]
 binding = "SHORTLIST_KV"
 id = "fad2a63198e44d6690b0f7e143d194f4"
+
+# Counts rewrites per visitor per day, the site total and admin sign-in tries, one request at a time so a
+# burst of requests can't get past the limits (lib/counter.js, src/limiter.js). Free on the Workers free plan.
+[[durable_objects.bindings]]
+name = "LIMITER"
+class_name = "Limiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Limiter"]
 
 [vars]
 DAILY_PER_IP = "5"

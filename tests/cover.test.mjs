@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { onRequestPost } from '../functions/api/cover.js';
 import { COVER_PROMPT, CoverSchema, validateCover, resumeText } from '../lib/cover.js';
-import { memoryKV, mockClaude, sampleResult } from './helpers.mjs';
+import { memoryKV, memoryLimiter, mockClaude, sampleResult } from './helpers.mjs';
 
 const S = sampleResult();
 const ORIGIN = 'https://shortlist.example';
@@ -35,8 +35,8 @@ test('the resume is given to Claude as readable text', () => {
 test('full letter: medium effort, the resume and job in the request, the checked letter back', async () => {
   const mock = await mockClaude({ reply: JSON.stringify(S.cover) });
   try {
-    const kv = memoryKV();
-    const res = await onRequestPost({ request: post(body), env: { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: kv } });
+    const kv = memoryKV(), lim = await memoryLimiter();
+    const res = await onRequestPost({ request: post(body), env: { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: mock.url, SHORTLIST_KV: kv, LIMITER: lim } });
     const done = (await lines(res)).at(-1);
     assert.equal(done.t, 'done');
     assert.equal(done.data.signature, 'Jordan Reyes');
@@ -54,11 +54,11 @@ test('full letter: medium effort, the resume and job in the request, the checked
 });
 
 test('a broken request is refused before Claude is called, and uses no rewrite', async () => {
-  const kv = memoryKV();
-  const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: 'http://127.0.0.1:9', SHORTLIST_KV: kv };
+  const kv = memoryKV(), lim = await memoryLimiter();
+  const env = { ANTHROPIC_API_KEY: 'k', ANTHROPIC_BASE_URL: 'http://127.0.0.1:9', SHORTLIST_KV: kv, LIMITER: lim };
   const res = await onRequestPost({ request: post({ ...body, resume: null }), env });
   assert.equal(res.status, 400);
   assert.match((await res.json()).error, /resume is missing/);
   assert.equal((await onRequestPost({ request: post(body, { origin: 'https://evil.example' }), env })).status, 403);
-  assert.equal(kv.store.size, 0);
+  assert.equal(lim.store.size, 0);
 });

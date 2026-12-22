@@ -32,7 +32,7 @@ Want to do the same thing by hand in Gemini or ChatGPT? Use [`resume-prompt.md`]
 
 | Item | Cost |
 |---|---|
-| Cloudflare Workers + static assets + KV | Free at this size |
+| Cloudflare Workers + static assets + KV + one Durable Object | Free at this size |
 | Claude Opus 5.5 | About **10–20 cents per resume** (estimate: a long resume or job posting costs more). Check the real number on the Anthropic Console's Usage page after your first few runs. |
 
 Built-in limits so the bill can't run away:
@@ -142,7 +142,7 @@ Cloudflare dashboard → Workers & Pages → `resume` → **Settings → Domains
 
 This project is a **Cloudflare Worker** (named `resume`) that serves the `public/` folder and the `/api/tailor` endpoint.
 
-1. The KV store `SHORTLIST_KV` already exists and its ID is in `wrangler.toml`.
+1. The KV store `SHORTLIST_KV` already exists and its ID is in `wrangler.toml`. The `LIMITER` Durable Object is created by the `[[migrations]]` block on the first deploy; nothing to set up.
 2. **Workers & Pages → Create → Import a repository** → choose `thesharmagroup/Resume`.
    - Project name: `resume` (must match `name` in `wrangler.toml`)
    - Build command: leave empty
@@ -230,14 +230,14 @@ built-in Jordan Reyes example, clearly labelled as a sample.
 - PDFs go to Claude as a document, so it reads the layout itself. Word and text files are turned into text in the browser.
 - While Claude writes (30–90 seconds), the server sends a small "still working" line every 5 seconds so the
   connection stays open. Then it sends the result.
-- Nothing the visitor sends is stored. KV only holds daily counters keyed by a salted hash of the IP, deleted after 2 days.
+- Nothing the visitor sends is stored. The Limiter Durable Object only holds daily counters keyed by a salted hash of the IP, deleted after 2 days (KV holds only the admin page's saved limits).
 - The score is worked out by our code from Claude's keyword list (required terms count double), so the number always matches the list.
 
 ## Known limits
 
 - Scanned PDFs (photos of paper) may not read well. Visitors can paste the text instead.
 - Old `.doc` files aren't supported. The page asks visitors to save as `.docx` or PDF.
-- The daily counters can overshoot by a few under a burst of simultaneous requests. The Anthropic spend limit is the hard cap.
+- The daily counters and the admin sign-in lockout live in one Durable Object (`src/limiter.js`), which handles one request at a time, so a burst of simultaneous requests can't get past them (tested with 1000 at once). Keep the Anthropic spend limit set as a second safety net.
 - **Not yet tested against the real Claude API**: there's no API key in this environment. Everything else (the SDK
   request, streaming, the Cloudflare runtime, the browser flow, the Word file) was tested against a fake Claude server.
   Do one real run after setup and read the result carefully.

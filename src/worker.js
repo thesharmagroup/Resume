@@ -4,6 +4,7 @@ import * as cover from '../functions/api/cover.js';
 import * as fixes from '../functions/api/fixes.js';
 import * as usage from '../functions/api/usage.js';
 import { adminRequest } from '../functions/api/admin.js';
+export { Limiter } from './limiter.js';
 
 const ROUTES = { '/api/tailor': tailor, '/api/cover': cover, '/api/fixes': fixes };
 

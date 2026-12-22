@@ -1,12 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/worker.js';
-import { memoryKV } from './helpers.mjs';
+import { memoryKV, memoryLimiter } from './helpers.mjs';
 import { reserveRun, readUsage, currentLimits, dayKey } from '../lib/limits.js';
 import { isOwner } from '../lib/admin.js';
 
 const ORIGIN = 'https://resume.sharmagroup.dev';
-const makeEnv = (extra = {}) => ({ SHORTLIST_KV: memoryKV(), ADMIN_PASSWORD: 'correct horse battery', IP_SALT: 's', DAILY_PER_IP: '5', DAILY_TOTAL: '30', ...extra });
+const makeEnv = async (extra = {}) => ({ SHORTLIST_KV: memoryKV(), LIMITER: await memoryLimiter(), ADMIN_PASSWORD: 'correct horse battery', IP_SALT: 's', DAILY_PER_IP: '5', DAILY_TOTAL: '30', ...extra });
 const call = (env, path, { method = 'GET', body, cookie = '', ip = '203.0.113.7', origin = ORIGIN } = {}) =>
   worker.fetch(new Request(ORIGIN + path, {
     method,
@@ -16,7 +16,7 @@ const call = (env, path, { method = 'GET', body, cookie = '', ip = '203.0.113.7'
 const cookieOf = (res) => (res.headers.get('set-cookie') || '').split(';')[0];
 
 test('signing in sets a secure, HttpOnly cookie that makes the browser the owner', async () => {
-  const env = makeEnv();
+  const env = await makeEnv();
   assert.deepEqual(await (await call(env, '/api/admin/me')).json(), { configured: true, owner: false });
   const res = await call(env, '/api/admin/login', { method: 'POST', body: { password: 'correct horse battery' } });
   assert.equal(res.status, 200);
@@ -27,7 +27,7 @@ test('signing in sets a secure, HttpOnly cookie that makes the browser the owner
 });
 
 test('wrong passwords lock that connection out after 5 tries, even for the right password', async () => {
-  const env = makeEnv();
+  const env = await makeEnv();
   for (let i = 0; i < 5; i++) assert.equal((await call(env, '/api/admin/login', { method: 'POST', body: { password: 'nope' } })).status, 401);
   const locked = await call(env, '/api/admin/login', { method: 'POST', body: { password: 'correct horse battery' } });
   assert.equal(locked.status, 429);
@@ -36,7 +36,7 @@ test('wrong passwords lock that connection out after 5 tries, even for the right
 });
 
 test('a forged, tampered or expired cookie is not the owner, and changing the password signs everyone out', async () => {
-  const env = makeEnv();
+  const env = await makeEnv();
   const good = cookieOf(await call(env, '/api/admin/login', { method: 'POST', body: { password: 'correct horse battery' } }));
   const req = (cookie) => new Request(ORIGIN, { headers: { cookie } });
   assert.equal(await isOwner(req(good), env), true);
@@ -47,13 +47,13 @@ test('a forged, tampered or expired cookie is not the owner, and changing the pa
 });
 
 test('without ADMIN_PASSWORD the admin page is off and nobody is the owner', async () => {
-  const env = makeEnv({ ADMIN_PASSWORD: undefined });
+  const env = await makeEnv({ ADMIN_PASSWORD: undefined });
   assert.equal((await call(env, '/api/admin/login', { method: 'POST', body: { password: 'x' } })).status, 503);
   assert.deepEqual(await (await call(env, '/api/admin/me')).json(), { configured: false, owner: false });
 });
 
 test('stats, limits and reset need the owner, and POSTs from another site are blocked', async () => {
-  const env = makeEnv();
+  const env = await makeEnv();
   for (const [path, method] of [['/api/admin/stats', 'GET'], ['/api/admin/limits', 'POST'], ['/api/admin/reset', 'POST']]) {
     assert.equal((await call(env, path, { method, body: method === 'POST' ? { perIp: 1, total: 1 } : undefined })).status, 401, path);
   }
@@ -63,7 +63,7 @@ test('stats, limits and reset need the owner, and POSTs from another site are bl
 });
 
 test('the owner changes the limits without a redeploy, sees today and 7 days, and can reset today', async () => {
-  const env = makeEnv();
+  const env = await makeEnv();
   const now = new Date();
   await reserveRun(env, '198.51.100.2', now);
   await reserveRun(env, '198.51.100.2', now);
@@ -87,7 +87,7 @@ test('the owner changes the limits without a redeploy, sees today and 7 days, an
 });
 
 test('the owner has no daily limit, does not use up the site total, and is counted apart', async () => {
-  const env = makeEnv({ DAILY_PER_IP: '1', DAILY_TOTAL: '1' });
+  const env = await makeEnv({ DAILY_PER_IP: '1', DAILY_TOTAL: '1' });
   for (let i = 0; i < 4; i++) assert.ok((await reserveRun(env, '203.0.113.7', undefined, { owner: true })).owner);
   await reserveRun(env, '198.51.100.2'); // a visitor still gets the site's one run
   await assert.rejects(reserveRun(env, '192.0.2.9'), (e) => e.extra.code === 'daily_total');
