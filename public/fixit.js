@@ -76,6 +76,20 @@
     });
 
     var fp = (r.summary ? [{ path: 'summary', text: r.summary }] : []).concat(bullets).filter(function (l) { return FIRST_PERSON.test(l.text); });
+    var AI = window.ShortlistAiTells;
+    if (AI) {
+      var found = [], aiLines = allLines(r).filter(function (l) { var m = AI.scan(l.text); if (m.length) found = found.concat(m); return m.length; });
+      if (aiLines.length) {
+        var shown = [], tips = [];
+        found.forEach(function (m) {
+          var w = m.id === 'dash' ? '—' : m.word;
+          if (shown.indexOf(w) < 0 && shown.length < 3) shown.push(w);
+          if (tips.indexOf(m.tip) < 0 && tips.length < 2) tips.push(m.tip);
+        });
+        items.push({ id: 'ai-tells', level: 'should', title: plural(aiLines.length, 'line sounds', 'lines sound') + ' AI-written: ' + shown.map(function (w) { return '“' + w + '”'; }).join(', '),
+          tip: 'These are common signs of AI writing (from Wikipedia’s list). They’re signals, not proof, but recruiters notice them. ' + tips.join(' '), lines: aiLines });
+      }
+    }
     if (fp.length) items.push({ id: 'first-person', level: 'should', title: 'Remove “I” and “my”',
       tip: 'Resumes are written without them: “I built dashboards” becomes “Built dashboards”.', lines: fp });
 
