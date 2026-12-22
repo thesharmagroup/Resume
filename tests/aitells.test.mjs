@@ -99,3 +99,17 @@ test('the resume, cover letter and fix prompts all carry the human-writing rules
     assert.match(p, /em dash/i, name);
   }
 });
+
+test('the site\'s own words pass the same check: page text and on-screen messages in the scripts', () => {
+  const read = (f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8');
+  const html = read('index.html').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, '\n');
+  const lines = html.split('\n').map((s) => s.trim()).filter((s) => s.length > 3);
+  for (const f of ['app.js', 'render.js', 'recruiter.js', 'suggest.js', 'improve.js', 'fixit.js', 'health.js', 'apps.js', 'preview.js', 'rescore.js', 'sample.js']) {
+    for (const s of read(f).match(/'(?:[^'\\\n]|\\.){12,}'|"(?:[^"\\\n]|\\.){12,}"/g) || []) {
+      const t = s.slice(1, -1);
+      if (/[a-z] [a-z]/i.test(t)) lines.push(t);
+    }
+  }
+  const flagged = lines.map((l) => [l, A.scan(l)]).filter(([, m]) => m.length).map(([l, m]) => m.map((x) => x.word).join(',') + ' | ' + l.slice(0, 90));
+  assert.deepEqual(flagged, []);
+});

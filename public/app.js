@@ -662,6 +662,7 @@
     $('healthCount').className = 'h-count' + (sum.toFix ? ' some' : ' all');
     renderFixit();
     renderReview();
+    R.renderScore(state.result, $, false);
     S.refresh();
   }
 

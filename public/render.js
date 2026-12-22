@@ -193,37 +193,73 @@
     block.hidden = !items.length;
   }
 
-  function renderReport(data, $) {
-    var after = data.scores.after, before = data.scores.before;
+  /* The live score: Claude's keyword list, re-checked against the resume as it is now (rescore.js), so
+     edits and applied suggestions move the number. "kw_seen" remembers which counted keywords were written
+     word-for-word in the resume as first shown; it's saved with the result. */
+  function liveScore(data) {
+    var S = window.ShortlistRescore;
+    if (!S) return { keywords: data.report.keywords, scores: data.scores, upgraded: [], removed: [] };
+    if (!Array.isArray(data.report.kw_seen)) data.report.kw_seen = S.seen(data.report.keywords, data.resume);
+    return S.rescore(data.report.keywords, data.resume, data.report.kw_seen);
+  }
+
+  function editNote(live, claudeAfter) {
+    var diff = live.scores.after - claudeAfter, parts = [];
+    var names = function (list) { return list.map(function (t) { return '“' + t + '”'; }).join(', '); };
+    if (live.upgraded.length) parts.push('Now on your resume: ' + names(live.upgraded) + '.');
+    if (live.removed.length) parts.push('No longer on your resume: ' + names(live.removed) + '.');
+    if (!parts.length) return '';
+    var lead = diff > 0 ? 'Up ' + diff + (diff === 1 ? ' point' : ' points') + ' from your edits.' : diff < 0 ? 'Down ' + (-diff) + (-diff === 1 ? ' point' : ' points') + ' since your edits.' : 'Your edits haven’t changed the score.';
+    return lead + ' ' + parts.join(' ');
+  }
+
+  /** The score ring, verdict, keyword chips and the edits note. first = animate the ring from zero. */
+  function renderScore(data, $, first) {
+    var live = liveScore(data);
+    var after = live.scores.after, before = data.scores.before;
     var circ = 2 * Math.PI * 52;
     var fg = $('ringFg');
     fg.style.strokeDasharray = String(circ);
-    fg.style.strokeDashoffset = String(circ);
     fg.style.stroke = after >= 75 ? '#2e9e5b' : after >= 50 ? '#e0a800' : '#e0533d';
-    requestAnimationFrame(function () { requestAnimationFrame(function () { fg.style.strokeDashoffset = String(circ * (1 - after / 100)); }); });
+    if (first) {
+      fg.style.strokeDashoffset = String(circ);
+      requestAnimationFrame(function () { requestAnimationFrame(function () { fg.style.strokeDashoffset = String(circ * (1 - after / 100)); }); });
+    } else {
+      fg.style.strokeDashoffset = String(circ * (1 - after / 100));
+    }
     $('ringNum').textContent = String(after);
     $('ring').setAttribute('aria-label', 'Keyword match ' + after + ' percent, up from ' + before + ' percent');
     $('scoreDelta').textContent = before + '% → ' + after + '%';
+    var note = $('scoreEdits');
+    if (note) { var t = editNote(live, data.scores.after); if (note.textContent !== t) note.textContent = t; note.hidden = !t; }
     var level = after >= 75 ? 'strong' : after >= 50 ? 'good' : 'stretch';
     var verdict = $('scoreVerdict');
     verdict.textContent = { strong: 'Strong match', good: 'Good match', stretch: 'A stretch for this job' }[level];
     verdict.className = 'score-verdict v-' + level;
     var scale = document.querySelectorAll('.score-scale li');
     for (var i = 0; i < scale.length; i++) scale[i].classList.toggle('on', scale[i].className.indexOf('s-' + level) >= 0);
+    var rrAfter = $('rrAfter');
+    if (rrAfter && rrAfter.textContent) rrAfter.textContent = 'Your tailored resume: ' + after + '/100';
 
     var kw = $('kwList');
     kw.textContent = '';
-    data.report.keywords.slice().sort(function (a, b) {
+    live.keywords.slice().sort(function (a, b) {
       return ORDER[a.status] - ORDER[b.status] || (a.importance === b.importance ? 0 : a.importance === 'required' ? -1 : 1);
     }).forEach(function (k) {
-      var li = el('li', (k.importance === 'required' ? 'req ' : '') + k.status);
+      var li = el('li', (k.importance === 'required' ? 'req ' : '') + k.status + (k.byEdit ? ' by-you' : ''));
       var dot = el('i', STATUS_CLASS[k.status]);
       dot.setAttribute('aria-hidden', 'true');
       li.appendChild(dot);
       li.appendChild(document.createTextNode(k.term));
-      li.appendChild(el('span', 'sr-only', ', ' + k.importance + ', ' + STATUS_LABEL[k.status]));
+      if (k.byEdit === 'added') li.title = 'Counts now: you added it to your resume';
+      if (k.byEdit === 'removed') li.title = 'No longer on your resume after your edits';
+      li.appendChild(el('span', 'sr-only', ', ' + k.importance + ', ' + (k.byEdit === 'added' ? 'added by your edits' : k.byEdit === 'removed' ? 'removed by your edits' : STATUS_LABEL[k.status])));
       kw.appendChild(li);
     });
+    return live;
+  }
+
+  function renderReport(data, $) {
 
     var cover = $('coverList'), items = data.report.coverage || [];
     cover.textContent = '';
@@ -242,6 +278,7 @@
     fillTicks($('gapsBlock'), $('gapsList'), data.report.gaps);
     fillTicks($('changesBlock'), $('changesList'), data.report.changes);
     if (window.ShortlistRecruiter) window.ShortlistRecruiter.render(data);
+    renderScore(data, $, true); // last, so the recruiter panel's "tailored resume" score is live too
   }
 
   /** Same scoring as the server (lib/schema.js), for the demo result. */
@@ -258,6 +295,6 @@
 
   window.ShortlistRender = {
     parts: parts, template: template, resumeBlocks: resumeBlocks, setField: setField,
-    renderResume: renderResume, renderReport: renderReport, matchScores: matchScores
+    renderResume: renderResume, renderReport: renderReport, renderScore: renderScore, matchScores: matchScores
   };
 })();
