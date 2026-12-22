@@ -1,7 +1,8 @@
 /* Motion for the landing page, in plain JS with the Web Animations API:
    - the hero's rewrite machine (one orchestrated, looping sequence, only while on screen and the tab is visible),
    - the "How it works" scroll story (the step in view lights up; the sticky visual follows),
-   - a sparing reveal for list items, a magnetic pull on the main buttons, smooth FAQ answers,
+   - appear: hero pieces and section contents fade in while rising, in turn; small tags tilt into place,
+   - a magnetic pull on the main buttons, smooth FAQ answers,
    - and the mobile menu.
    With reduced motion everything is shown in its final state and nothing moves. */
 (function () {
@@ -68,21 +69,51 @@
     });
   }
 
-  /* ---------- sparing reveal: the ATS principles and privacy points ---------- */
-  var items = document.querySelectorAll('.principles li, .ticks.big li');
-  if ('IntersectionObserver' in window && items.length) {
-    root.classList.add('reveal-on');
-    var ro = new IntersectionObserver(function (es) {
+  /* ---------- appear: fade in while rising, one after another (on load for the hero, on scroll below) ----------
+     Distances and timing follow the reference the owner chose: 30px over ~0.8s for text and cards, a longer
+     rise for the hero card, and the small tags tilting into place with a little overshoot. */
+  var STAGGER = 80, HERO_START = 120;
+  function mark(el, kind, delay) {
+    if (!el || el.hasAttribute('data-appear')) return;
+    el.setAttribute('data-appear', kind || '');
+    el.style.setProperty('--appear-delay', (delay || 0) + 'ms');
+  }
+  // Hero, in reading order.
+  var heroSeq = ['.hero h1', '.hero .subtitle', '.composer-shell', '.below-tool', '.trust'];
+  heroSeq.forEach(function (sel, i) { mark(document.querySelector(sel), '', HERO_START + i * STAGGER); });
+  mark(document.querySelector('.machine'), 'lift', HERO_START + 160);
+  mark(document.querySelector('.m-score'), 'pop', HERO_START + 620);
+  mark(document.querySelector('.m-pill-a'), 'tag', HERO_START + 760);
+  mark(document.querySelector('.m-pill-b'), 'tag', HERO_START + 860);
+  // Let the hidden starting state paint first (and the fonts arrive), then play the sequence.
+  void document.body.offsetHeight;
+  var heroFonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.race([heroFonts, sleep(450)]).then(function () {
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      document.querySelectorAll('.section-one [data-appear]').forEach(function (el) { el.classList.add('in'); });
+    }); });
+  });
+  // Sections below the fold: each group's children appear in turn as the group scrolls in.
+  var groups = [
+    ['.section-two .story-text', 'h2, .subcopy, .step'], ['.section-two .story', '.story-stage'],
+    ['#ats', 'h2, .lead, .principles li'], ['#privacy', 'h2, .ticks li'], ['#faq', 'h2, details'], ['.foot', '.foot-in']
+  ];
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var i = Array.prototype.indexOf.call(e.target.parentNode.children, e.target);
-        e.target.style.transitionDelay = Math.min(i, 5) * 70 + 'ms';
-        e.target.classList.add('in');
-        ro.unobserve(e.target);
+        e.target.querySelectorAll('[data-appear]').forEach(function (el) { el.classList.add('in'); });
+        io.unobserve(e.target);
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    items.forEach(function (el) { el.setAttribute('data-reveal', ''); ro.observe(el); });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    groups.forEach(function (g) {
+      var box = document.querySelector(g[0]);
+      if (!box) return;
+      box.querySelectorAll(g[1]).forEach(function (el, i) { mark(el, '', Math.min(i, 6) * STAGGER); });
+      io.observe(box);
+    });
   }
+  root.classList.add('appear-on');
 
   /* ---------- scroll story ---------- */
   var steps = document.querySelectorAll('.story .step'), stages = document.querySelectorAll('.story .stage');
