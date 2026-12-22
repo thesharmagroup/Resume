@@ -114,7 +114,10 @@ html.story-on .step:not(.on) p{color:#6e5d51}
 .sg-dl span{background:var(--brown)}
 
 /* scroll room on desktop: the last step can reach the middle of the screen while the card is still pinned */
-@media (min-width:1025px){ .story-text{padding-bottom:22vh} }
+@media (min-width:1025px){
+  .story-text{padding-bottom:24vh}
+  .story-steps .step+.step{margin-top:40vh}
+}
 /* phones and tablets: each step shows its own picture (copied in by motion.js), and nothing is greyed out */
 .step-pic{display:none}
 @media (max-width:1024px){

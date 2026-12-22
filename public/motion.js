@@ -196,11 +196,19 @@
       steps.forEach(function (s, i) { s.classList.toggle('on', i === n); });
       stages.forEach(function (s, i) { s.classList.toggle('on', i === n); });
     };
-    show(0);
-    var so = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) show(Number(e.target.dataset.step)); });
-    }, { rootMargin: '-30% 0px -50% 0px' });
-    steps.forEach(function (s) { so.observe(s); });
+    // Picked from the scroll position on every frame that scrolls: the step whose top has passed 45% of the
+    // screen. Each step has its own stretch of scrolling on desktop (velia.css), so every one gets a stop.
+    var current = -1, queued = false;
+    var pick = function () {
+      queued = false;
+      var tops = Array.prototype.map.call(steps, function (s) { return s.getBoundingClientRect().top; });
+      var n = L.activeStep(tops, innerHeight * 0.45);
+      if (n !== current) { current = n; show(n); }
+    };
+    var onStoryScroll = function () { if (!queued) { queued = true; requestAnimationFrame(pick); } };
+    window.addEventListener('scroll', onStoryScroll, { passive: true });
+    window.addEventListener('resize', onStoryScroll);
+    pick();
   }
 
   /* ---------- the rewrite machine ---------- */

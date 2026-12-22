@@ -99,3 +99,13 @@ test('every How it works step has a matching picture to show inside it on small 
     assert.match(html, new RegExp('class="stage" data-stage="' + n + '"'));
   }
 });
+
+test('activeStep: the last step whose top has passed the trigger line, never skipping one', () => {
+  const L = load();
+  assert.equal(L.activeStep([500, 900, 1300], 360), 0, 'before any step: the first');
+  assert.equal(L.activeStep([300, 700, 1100], 360), 0);
+  assert.equal(L.activeStep([-100, 350, 750], 360), 1);
+  assert.equal(L.activeStep([-500, -100, 360], 360), 2);
+  assert.equal(L.activeStep([-900, -500, -100], 360), 2, 'after the last: still the last');
+  assert.equal(L.activeStep([], 360), 0);
+});

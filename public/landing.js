@@ -28,5 +28,12 @@
     for (var k = 0; k < sig.length; k++) if (bytes[i + k] !== sig[k]) return false;
     return true;
   }
-  window.ShortlistLanding = { splitWords: splitWords, videoSrc: videoSrc, shouldPlayVideo: shouldPlayVideo, looksLikePdf: looksLikePdf };
+  /** How it works: the step to show is the last one whose top has passed the trigger line (so a fast scroll
+   *  can't jump over one: the order only ever moves one way as the tops move up). */
+  function activeStep(tops, line) {
+    var n = 0;
+    for (var i = 0; i < tops.length; i++) if (tops[i] <= line) n = i;
+    return n;
+  }
+  window.ShortlistLanding = { splitWords: splitWords, videoSrc: videoSrc, shouldPlayVideo: shouldPlayVideo, looksLikePdf: looksLikePdf, activeStep: activeStep };
 })(window);
