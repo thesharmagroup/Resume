@@ -1,6 +1,7 @@
 import { HttpError, json, readJSON, assertSameOrigin, clientIp, ipBucket, handle } from '../../lib/http.js';
 import { adminConfigured, isOwner, login, sessionCookie, clearCookie } from '../../lib/admin.js';
 import { siteStats, saveLimits, resetToday, LIMIT_MAX } from '../../lib/limits.js';
+import { listLinks, addLink, deleteLink } from '../../lib/links.js';
 
 /*
   /api/admin/*: the owner's admin page. Only the signed-in owner can read stats or change anything.
@@ -44,6 +45,22 @@ const ROUTES = {
     const total = limitValue(body.total, 'Whole site');
     await saveLimits(env, perIp, total);
     return json(await siteStats(env));
+  },
+  'GET links': async ({ request, env }) => {
+    await requireOwner(request, env);
+    return json({ links: await listLinks(env) });
+  },
+  'POST linkadd': async ({ request, env }) => {
+    assertSameOrigin(request);
+    await requireOwner(request, env);
+    const body = await readJSON(request, 1024);
+    return json({ links: await addLink(env, body.label) });
+  },
+  'POST linkdel': async ({ request, env }) => {
+    assertSameOrigin(request);
+    await requireOwner(request, env);
+    const body = await readJSON(request, 1024);
+    return json({ links: await deleteLink(env, body.id) });
   },
   'POST reset': async ({ request, env }) => {
     assertSameOrigin(request);

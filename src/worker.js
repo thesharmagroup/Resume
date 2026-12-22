@@ -4,6 +4,9 @@ import * as cover from '../functions/api/cover.js';
 import * as fixes from '../functions/api/fixes.js';
 import * as usage from '../functions/api/usage.js';
 import { adminRequest } from '../functions/api/admin.js';
+import { recordOpen } from '../lib/links.js';
+import { isOwner } from '../lib/admin.js';
+import { readJSON, clientIp, ipBucket, assertSameOrigin } from '../lib/http.js';
 export { Limiter } from './limiter.js';
 
 const ROUTES = { '/api/tailor': tailor, '/api/cover': cover, '/api/fixes': fixes };
@@ -17,6 +20,7 @@ export default {
       return request.method === 'GET' ? usage.onRequestGet({ request, env }) : new Response('Method not allowed', { status: 405, headers: { allow: 'GET' } });
     }
     if (pathname === '/no-js') return noJsPage();
+    if (pathname === '/api/open') return request.method === 'POST' ? openPing(request, env) : new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } });
     const route = ROUTES[pathname];
     if (route) {
       const context = { request, env, waitUntil: (p) => ctx.waitUntil(p) };
@@ -35,4 +39,14 @@ function noJsPage() {
     + '<p>Shortlist reads your resume and writes the tailored version in your browser, so it needs JavaScript. Nothing you typed was saved or sent anywhere.</p>'
     + '<p><a href="/" style="color:#8a3a18">Back to Shortlist</a></p></body></html>';
   return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+}
+
+/* A personal link was opened (public/links.js). Always answers 204, so it never tells anyone which ids exist. */
+async function openPing(request, env) {
+  try {
+    assertSameOrigin(request);
+    const body = await readJSON(request, 256);
+    await recordOpen(env, body.r, ipBucket(clientIp(request)), { owner: await isOwner(request, env) });
+  } catch (e) { /* bad or foreign request: ignore */ }
+  return new Response(null, { status: 204, headers: { 'cache-control': 'no-store' } });
 }

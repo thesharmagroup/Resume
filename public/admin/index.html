@@ -68,6 +68,17 @@
       <p class="ad-status" id="limStatus" role="status"></p>
     </section>
 
+    <section class="ad-card" aria-labelledby="linkTitle">
+      <h2 id="linkTitle">Personal links</h2>
+      <p class="ad-sub">Make a link for one person, send it to them, and see here when it was opened. Only the time and a count are kept. Your own visits don’t count, and a forwarded link counts as theirs.</p>
+      <form id="linkForm" class="ad-lim" novalidate>
+        <label>Who is it for?<input id="linkLabel" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Priya, Harbourline recruiter" required></label>
+        <button type="submit" class="btn-white">Make link</button>
+      </form>
+      <p class="ad-status" id="linkStatus" role="status"></p>
+      <ul class="ad-links" id="linkList"></ul>
+    </section>
+
     <section class="ad-card" aria-labelledby="resetTitle">
       <h2 id="resetTitle">Reset today</h2>
       <p class="ad-sub">Clears today’s visitor runs and every visitor’s count, for example after testing. Your own runs and past days stay.</p>

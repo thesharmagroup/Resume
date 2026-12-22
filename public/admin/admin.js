@@ -61,9 +61,59 @@
   }
 
   async function loadStats() {
-    try { render(await api('stats')); }
+    try { render(await api('stats')); renderLinks((await api('links')).links); }
     catch (e) { if (e.status === 401) { stopRefresh(); show('login'); } }
   }
+
+  /* ---------- personal links ---------- */
+  function when(ms) {
+    return new Date(ms).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+  function linkUrl(id) { return location.origin + '/?r=' + id; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function renderLinks(links) {
+    var ul = $('linkList');
+    ul.textContent = '';
+    if (!links.length) { ul.appendChild(el('li', 'ad-empty', 'No links yet. Make one above.')); return; }
+    links.forEach(function (l) {
+      var li = el('li', l.opens ? 'opened' : '');
+      var top = el('div', 'lk-top');
+      top.appendChild(el('b', null, l.label));
+      top.appendChild(el('span', 'lk-state', l.opens
+        ? 'Opened ' + l.opens + (l.opens === 1 ? ' time' : ' times') + '. First ' + when(l.first) + (l.opens > 1 ? ', last ' + when(l.last) : '') + '.'
+        : 'Not opened yet'));
+      li.appendChild(top);
+      var row = el('div', 'lk-row');
+      var code = el('code', 'lk-url', linkUrl(l.id));
+      var copy = el('button', 'btn-white sm', 'Copy link'); copy.type = 'button';
+      copy.addEventListener('click', function () {
+        var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy link'; }, 1500); };
+        if (navigator.clipboard) navigator.clipboard.writeText(linkUrl(l.id)).then(done, function () { selectText(code); });
+        else selectText(code);
+      });
+      var del = el('button', 'btn-ghost sm', 'Delete'); del.type = 'button';
+      del.addEventListener('click', async function () {
+        if (!del.dataset.sure) { del.dataset.sure = '1'; del.textContent = 'Delete for good?'; del.classList.add('ad-danger'); return; }
+        try { renderLinks((await api('linkdel', { id: l.id })).links); setStatus('Link deleted.', false); }
+        catch (e) { setStatus(e.message, true); }
+      });
+      row.appendChild(code); row.appendChild(copy); row.appendChild(del);
+      li.appendChild(row);
+      ul.appendChild(li);
+    });
+  }
+  function selectText(node) { var r = document.createRange(); r.selectNodeContents(node); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function setStatus(t, bad) { var s = $('linkStatus'); s.textContent = t; s.className = 'ad-status' + (bad ? ' bad' : ''); }
+  $('linkForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var name = $('linkLabel').value.trim();
+    if (!name) { setStatus('Type who the link is for.', true); $('linkLabel').focus(); return; }
+    try {
+      renderLinks((await api('linkadd', { label: name })).links);
+      $('linkLabel').value = '';
+      setStatus('Link made for ' + name + '. Copy it and send it to them.', false);
+    } catch (err) { setStatus(err.message, true); }
+  });
   function startRefresh() { stopRefresh(); timer = setInterval(function () { if (!document.hidden) loadStats(); }, REFRESH_MS); }
   function stopRefresh() { if (timer) clearInterval(timer); timer = null; }
 
