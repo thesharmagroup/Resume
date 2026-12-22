@@ -181,7 +181,22 @@ window.SHORTLIST_SAMPLE = {
       gaps: [
         'Power Query is listed as required. If you have used it, add it to your skills. If not, a short free course before applying would help.',
         'Python and Snowflake are nice-to-haves you don\'t show. Leave them off unless you have real experience.'
-      ]
+      ],
+      recruiter_read: {
+        first_impression: 'The SQL and Power BI work this job needs is in there, but a generic objective and plain duty bullets hide it, so at a glance it reads like an entry-level application.',
+        red_flags: [
+          { flag: 'Generic objective up top', fix: 'Replaced with a summary that names the job’s top needs and your evidence for each.' },
+          { flag: 'Duties, not results', fix: 'Bullets now lead with what changed, like the 4 hours a week your Excel macro saves. Fill in the one [X] to add another number.' },
+          { flag: 'The job’s own words are missing', fix: 'SQL queries, Power BI dashboards and KPI reporting are now worded the way the posting says them.' }
+        ],
+        skim: [
+          { section: 'Summary', verdict: 'read', why: 'Names the role and backs it with SQL, Power BI and reporting experience in two lines.' },
+          { section: 'Skills', verdict: 'read', why: 'Grouped, with the posting’s exact tool names first.' },
+          { section: 'Northwind Supply Co.', verdict: 'read', why: 'Every bullet matches a core duty of the job, and the first one starts with SQL.' },
+          { section: 'Coastal Outfitters', verdict: 'skim', why: 'Older retail work; kept to the two bullets that show inventory and reporting, which is enough.' },
+          { section: 'Education', verdict: 'skim', why: 'Supports the role but won’t decide it, so it stays short.' }
+        ]
+      }
     }
   }
 };

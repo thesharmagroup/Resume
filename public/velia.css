@@ -201,3 +201,23 @@ html.appear-all [data-appear],html.appear-all .split .w>span{opacity:1!important
 /* keep the score ring and its label clear of the card's text */
 .m-head{padding-right:124px}
 .m-stage{padding-top:46px}
+
+/* ---------- recruiter's 10-second read (in the match report) ---------- */
+.recruiter{background:linear-gradient(180deg,#fbf3ea,var(--paper) 60%)}
+.rr-before{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .7rem}
+.rr-lbl{flex:1 1 100%;color:var(--muted);font-size:.8rem;font-weight:500}
+.rr-score{font-size:2rem;font-weight:500;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rr-verdict{padding:.18em .65em;border-radius:5px;font-size:.8rem;font-weight:700}
+.rr-quote{margin:.7rem 0 0;padding:.7em .9em;border-left:3px solid var(--glow);border-radius:0 8px 8px 0;background:#fff;color:var(--ink);font-size:.9rem;line-height:1.5;font-style:italic}
+.rr-after{margin:.6rem 0 0;color:var(--ok);font-size:.86rem;font-weight:600}
+.rr-h{margin:1rem 0 .5rem;font-size:.84rem;font-weight:700;color:var(--ink)}
+.rr-flags,.rr-skim{display:grid;gap:8px}
+.rr-flags li,.rr-skim li{display:flex;gap:.65rem;align-items:flex-start;padding:.55em .7em;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+.rr-n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bad-wash);color:var(--bad);font-size:.75rem;font-weight:700}
+.rr-body{display:grid;gap:.15em;min-width:0;font-size:.86rem;line-height:1.42}
+.rr-body b{font-weight:600;color:var(--ink)}
+.rr-fix{color:var(--text)}
+.rr-tag{flex:none;min-width:4.6em;text-align:center;padding:.2em .45em;border-radius:5px;font-size:.74rem;font-weight:700;margin-top:.05em}
+.sk-read .rr-tag{background:var(--ok-wash);color:var(--ok)}
+.sk-skim .rr-tag{background:var(--warn-wash);color:var(--warn)}
+.sk-skip .rr-tag{background:var(--bad-wash);color:var(--bad)}

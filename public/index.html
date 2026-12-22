@@ -243,6 +243,17 @@
           <li class="s-stretch"><b>Under 50%</b> A stretch. Read “Gaps” first.</li>
         </ul>
         <a class="ba-link" id="baLink" href="#baBlock" hidden></a>
+        <div class="rep-block recruiter" id="recruiterBlock" hidden>
+          <h3>Recruiter’s 10-second read</h3>
+          <p class="rep-sub">How a recruiter hiring for this job saw your original resume, and how a busy hiring manager reads the new one.</p>
+          <div class="rr-before"><span class="rr-lbl">Original resume</span><span class="rr-score" id="rrBefore"></span><span class="rr-verdict" id="rrVerdict"></span></div>
+          <p class="rr-quote" id="rrQuote"></p>
+          <p class="rr-after" id="rrAfter"></p>
+          <h4 class="rr-h" id="rrFlagsH">3 red flags in the original, and the fix</h4>
+          <ol class="rr-flags" id="rrFlags"></ol>
+          <h4 class="rr-h" id="rrSkimH">How a hiring manager skims the new one</h4>
+          <ul class="rr-skim" id="rrSkim"></ul>
+        </div>
         <div class="rep-block fixit" id="fixBlock">
           <h3>Fix-it checklist <span class="h-count" id="fixCount"></span></h3>
           <p class="rep-sub">Line by line, on your final resume. Click a line to fix it. Updates as you type.</p>
@@ -460,6 +471,7 @@
 <script src="apps.js"></script>
 <script src="docx.js"></script>
 <script src="pdfexport.js"></script>
+<script src="recruiter.js"></script>
 <script src="render.js"></script>
 <script src="landing.js"></script>
 <script src="motion.js"></script>

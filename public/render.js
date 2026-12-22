@@ -241,6 +241,7 @@
     fillTicks($('verifyBlock'), $('verifyList'), data.report.verify);
     fillTicks($('gapsBlock'), $('gapsList'), data.report.gaps);
     fillTicks($('changesBlock'), $('changesList'), data.report.changes);
+    if (window.ShortlistRecruiter) window.ShortlistRecruiter.render(data);
   }
 
   /** Same scoring as the server (lib/schema.js), for the demo result. */
