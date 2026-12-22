@@ -242,3 +242,49 @@ html.appear-all [data-appear],html.appear-all .split .w>span{opacity:1!important
 .sk-skim .rr-tag{background:var(--warn-wash);color:var(--warn)}
 .sk-skip .rr-tag{background:var(--bad-wash);color:var(--bad)}
 .nojs{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--warn-wash);color:var(--warn);font-weight:600}
+
+/* ---------- desktop sizing: the whole form fits on the first screen, even at 1280 x 720 ---------- */
+@media (min-width:1025px){
+  .hero{padding-top:88px}
+  .hero-head .eyebrow{margin-bottom:12px}
+  .h-display{font-size:clamp(2.5rem,4vw,4.1rem);line-height:1}
+  .h-display br{display:none}
+  .hero .subtitle{margin-top:12px;max-width:46em;font-size:clamp(.98rem,1.1vw,1.1rem);line-height:1.5}
+  .hero-card{margin-top:22px;border-radius:28px;padding:clamp(14px,1.8vw,28px) clamp(16px,3vw,44px)}
+  .studio{border-radius:22px}
+  .studio-l{padding:12px}
+  .studio-r{padding:12px 18px 24px}
+  .studio-top{margin:2px 4px 8px}
+  .composer{padding:14px 16px}
+  .title-row{padding-bottom:.45em}
+  .tabs{margin:.6em 0 .5em}
+  .tabpanel textarea{min-height:clamp(96px,15vh,160px)}
+  .controls{margin-top:.6em}
+  .machine{margin-top:34px}
+  .m-stage{min-height:200px;padding:18px 20px 6px}
+  .m-score{width:96px;height:96px;top:-38px}
+  .m-score svg{inset:8px;width:80px;height:80px}
+  .m-num{font-size:1.4rem}
+  .m-lbl{bottom:-20px;font-size:.7rem}
+  .m-foot{min-height:54px;padding:10px 16px}
+  .hero-under{margin-top:16px}
+  .trust{margin-top:.8rem}
+
+  .section-two,.plain,.s-cta{padding-top:clamp(56px,6vw,88px)}
+  .shell,.prod-shell{padding:clamp(32px,3.6vw,52px) clamp(24px,3.6vw,52px);border-radius:28px}
+  .section-two h2,.plain h2{font-size:clamp(1.9rem,3vw,2.8rem);margin-top:14px}
+  .subcopy,.lead{font-size:1rem}
+  .story-steps{margin-top:28px}
+  .step{padding:16px 18px 16px 66px}
+  .step::before{top:16px;width:36px;height:36px}
+  .step h3{font-size:1.12rem}
+  .step p{font-size:.95rem;margin-top:.3rem}
+  .story-stage{margin-top:28px}
+  .principles li{padding:13px 16px 13px 48px;font-size:.95rem}
+  .principles li::before{top:16px}
+  .faq summary{min-height:50px;padding:.8em 1.2em;font-size:1rem}
+  .ticks.big li{font-size:.98rem}
+  .cta{min-height:360px;padding:clamp(28px,3.6vw,48px);border-radius:28px}
+  .s-cta h2{font-size:clamp(3rem,5.8vw,5.4rem)}
+  .foot{padding-top:56px}
+}
