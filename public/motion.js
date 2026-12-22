@@ -105,7 +105,7 @@
   var lines = m.querySelectorAll('.m-line'), chips = m.querySelector('.m-chips'), scan = m.querySelector('.m-scan');
   var ring = m.querySelector('.m-ring'), num = document.getElementById('mNum'), score = m.querySelector('.m-score');
   var C = 2 * Math.PI * 50, FROM = 46, TO = 83, current = FROM;
-  var run = 0, visible = false, playing = false;
+  var run = 0, visible = false, playing = false, paused = false;
 
   function setScore(v) {
     current = v;
@@ -186,7 +186,7 @@
     var id = ++run;
     setScore(FROM);
     var stepPerKw = (TO - FROM) / 4; // two lines with two terms each
-    while (id === run && visible && !document.hidden) {
+    while (id === run && visible && !paused && !document.hidden) {
       for (var i = 0; i < lines.length && id === run; i++) {
         await playLine(lines[i], stepPerKw, id);
         await sleep(T.hold);
@@ -205,10 +205,19 @@
 
   var mo = new IntersectionObserver(function (es) {
     visible = es[0].isIntersecting;
-    if (visible) loop(); else stop();
+    if (visible && !paused) loop(); else stop();
   }, { threshold: 0.35 });
   mo.observe(m);
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) stop(); else if (visible) loop();
+    if (document.hidden) stop(); else if (visible && !paused) loop();
   });
+  // preview.js shows the visitor's own inputs in this card while they fill in the form.
+  window.ShortlistMachine = {
+    pause: function () { paused = true; stop(); },
+    resume: function () {
+      paused = false;
+      lines.forEach(function (l, i) { l.style.display = i === 0 ? 'grid' : 'none'; });
+      if (visible) loop();
+    }
+  };
 })();

@@ -134,7 +134,7 @@
 
       <figure class="machine" id="machine" aria-label="Example: a resume line rewritten for a Data Analyst job raises the keyword match from 46% to 83%.">
         <div class="m-card">
-          <div class="m-head"><span class="m-live" aria-hidden="true"></span><span>Tailoring for <b>Data Analyst</b> at Harbourline</span></div>
+          <div class="m-head"><span class="m-live" aria-hidden="true"></span><span>Tailoring for <b id="mTitle">Data Analyst</b><span id="mAt"> at Harbourline</span></span></div>
           <div class="m-stage" aria-hidden="true">
             <div class="m-line" data-ex="0">
               <p class="m-before"><span class="m-tag">Before</span><span class="m-old">Made dashboards in Power BI for the sales team</span></p>
@@ -143,6 +143,10 @@
             <div class="m-line" data-ex="1">
               <p class="m-before"><span class="m-tag">Before</span><span class="m-old">Worked with managers to understand what reports they needed</span></p>
               <p class="m-after"><span class="m-tag">After</span><span class="w">Gather</span> <span class="w kw" data-kw="0">reporting requirements</span> <span class="w">from</span> <span class="w">managers</span> <span class="w">across</span> <span class="w">departments</span> <span class="w">and</span> <span class="w">turn</span> <span class="w">them</span> <span class="w">into</span> <span class="w kw" data-kw="1">KPI reports</span></p>
+            </div>
+            <div class="m-you" hidden>
+              <div class="m-you-row"><span class="m-tag">Job posting</span><p class="m-you-text" id="mJob"></p></div>
+              <div class="m-you-row"><span class="m-tag">Your resume</span><p class="m-you-text" id="mRes"></p></div>
             </div>
             <span class="m-scan"></span>
           </div>
@@ -404,6 +408,7 @@
 <script src="pdfexport.js"></script>
 <script src="render.js"></script>
 <script src="motion.js"></script>
+<script src="preview.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
