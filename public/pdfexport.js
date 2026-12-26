@@ -117,7 +117,9 @@
       font(size, 'bold');
       var dw = dates ? doc.getTextWidth(dates) + 12 : 0;
       var parts = doc.splitTextToSize(String(title), W - dw);
-      room(parts.length * size * LH + size * LH);
+      // Keep the title with its company line and first two bullets, so a heading is never left alone at the
+      // bottom of a page (the Word file does the same with "keep with next").
+      room(parts.length * size * LH + size * LH * 4);
       parts.forEach(function (ln, i) {
         doc.text(ln, M, y + size);
         if (i === 0 && dates) doc.text(dates, PAGE_W - M, y + size, { align: 'right' });
