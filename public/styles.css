@@ -225,13 +225,13 @@ h1{margin:0;font-weight:600;line-height:1;letter-spacing:-.045em;font-size:clamp
 .paper h3.r-name{margin:0;font-size:2em;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--accent);text-wrap:balance}
 .paper .r-headline{margin:.15em 0 0;font-size:1.05em;color:#333}
 .paper .r-contact{margin:.3em 0 0;color:#444;font-size:.93em;overflow-wrap:anywhere}
-.paper h4{margin:1.25em 0 .45em;padding-bottom:.2em;border-bottom:1.5px solid var(--accent);font-size:1em;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--accent)}
+.paper h4{margin:1.25em 0 .45em;padding-bottom:.2em;border-bottom:1.5px solid var(--accent);font-size:1.14em;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--accent)}
 .paper p{margin:.3em 0}
 .paper ul{margin:.2em 0 0;padding-left:1.25em;list-style:disc}
 .paper li{margin:.12em 0}
 .paper .r-job{margin-top:.75em}
 .paper .r-job:first-of-type{margin-top:0}
-.paper .r-role{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1em;margin:0;font-weight:700;color:#111}
+.paper .r-role{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1em;margin:0;font-size:1.1em;font-weight:700;color:#111}
 .paper .r-dates{font-weight:700;white-space:nowrap;margin-left:auto}
 .paper .r-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1em;margin:.02em 0 0;color:#333;font-style:italic;min-height:1.4em}
 .paper .r-place{white-space:nowrap;margin-left:auto}

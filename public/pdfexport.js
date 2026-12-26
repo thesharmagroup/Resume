@@ -26,7 +26,8 @@
     return loading;
   }
 
-  /* Text sizes match the Word file: 10.5 pt body, 11.5 pt headings, 10 pt contact line, 20 pt name.
+  /* Text sizes match the Word file: 10.5 pt body, 11.5 pt job titles, 12 pt section headings, 10 pt contact line,
+     20 pt name.
      Shortlist Sans: a trimmed, renamed copy of Carlito, the free font with Calibri's letter widths, so the PDF
      looks like the Word file (vendor/fonts, SIL Open Font License). Loaded once, on the first PDF; if it can't
      load, the PDF falls back to Helvetica rather than failing. */
@@ -166,11 +167,11 @@
     w.gap(2);
     var firstInSection = false;
     R.resumeBlocks(r, R.template(tplId)).forEach(function (b) {
-      if (b.type === 'heading') { w.heading(b.text, 11.5); firstInSection = true; return; }
+      if (b.type === 'heading') { w.heading(b.text, 12); firstInSection = true; return; }
       if (b.type === 'role') {
         if (!firstInSection) w.gap(5);
         var dates = b.dates && b.dates.length ? b.dates.map(function (d) { return d.sep != null ? d.sep : d.text; }).join('') : '';
-        w.role(b.text, dates, 10.5);
+        w.role(b.text, dates, 11.5);
       } else if (b.type === 'meta') {
         var place = b.place && b.place.length ? b.place.map(function (d) { return d.sep != null ? d.sep : d.text; }).join('') : '';
         w.pair(b.text, place, 10.5, [51, 51, 51]);

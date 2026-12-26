@@ -141,13 +141,14 @@
     var firstInSection = false;
     R.resumeBlocks(r, tpl).forEach(function (b) {
       if (b.type === 'heading') {
-        body.push(para(run(b.text, { bold: true, caps: true, size: tpl.size + 2, color: accent }), { before: 200, after: 80, rule: true, ruleColor: accent, keep: true }));
+        body.push(para(run(b.text, { bold: true, caps: true, size: tpl.size + 3, color: accent }), { before: 200, after: 80, rule: true, ruleColor: accent, keep: true }));
         firstInSection = true;
         return;
       }
       if (b.type === 'role') {
         var dates = b.dates && b.dates.length ? b.dates.map(function (d) { return d.sep != null ? d.sep : d.text; }).join('') : '';
-        body.push(para(run(b.text, { bold: true }) + (dates ? TAB + run(dates, { bold: true }) : ''),
+        // Job and school titles 1 pt bigger than the text, so they stand out from the italic line below.
+        body.push(para(run(b.text, { bold: true, size: tpl.size + 2 }) + (dates ? TAB + run(dates, { bold: true, size: tpl.size + 2 }) : ''),
           { before: firstInSection ? 0 : 120, after: 0, keep: true, tabPos: textWidth }));
       }
       else if (b.type === 'meta') {
@@ -243,5 +244,5 @@
     ]);
   }
 
-  window.ShortlistDocx = { readDocx: readDocx, buildDocx: buildDocx, buildLetterDocx: buildLetterDocx, _zip: zip, _crc32: crc32 };
+  window.ShortlistDocx = { readDocx: readDocx, buildDocx: buildDocx, buildLetterDocx: buildLetterDocx, _zip: zip, _crc32: crc32, _documentXml: documentXml };
 })();
