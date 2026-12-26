@@ -7,8 +7,12 @@
   var LH = 1.32; // line height (the letter may loosen it to fill its page)
   var BLACK = [17, 17, 17], GREY = [68, 68, 68];
 
-  var loading = null;
+  var loading = null, readyFonts = null;
+  /** jsPDF and the fonts, both loaded on the first PDF. */
   function load() {
+    return Promise.all([loadLib(), loadFonts()]).then(function (got) { readyFonts = got[1]; return got[0]; });
+  }
+  function loadLib() {
     if (window.jspdf) return Promise.resolve(window.jspdf);
     if (!loading) {
       loading = new Promise(function (resolve, reject) {
@@ -22,10 +26,41 @@
     return loading;
   }
 
+  /* Text sizes match the Word file: 10.5 pt body, 11.5 pt headings, 10 pt contact line, 20 pt name.
+     Shortlist Sans: a trimmed, renamed copy of Carlito, the free font with Calibri's letter widths, so the PDF
+     looks like the Word file (vendor/fonts, SIL Open Font License). Loaded once, on the first PDF; if it can't
+     load, the PDF falls back to Helvetica rather than failing. */
+  var FONT_FILES = { normal: 'ShortlistSans-Regular.ttf', bold: 'ShortlistSans-Bold.ttf', italic: 'ShortlistSans-Italic.ttf', bolditalic: 'ShortlistSans-BoldItalic.ttf' };
+  var FAMILY = 'ShortlistSans', fonts = null;
+  function toBase64(buf) {
+    var bytes = new Uint8Array(buf), out = '', CHUNK = 0x8000;
+    for (var i = 0; i < bytes.length; i += CHUNK) out += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+    return btoa(out);
+  }
+  function loadFonts() {
+    if (!fonts) {
+      fonts = Promise.all(Object.keys(FONT_FILES).map(function (style) {
+        return fetch('vendor/fonts/' + FONT_FILES[style]).then(function (r) {
+          if (!r.ok) throw new Error('font ' + r.status);
+          return r.arrayBuffer();
+        }).then(function (buf) { return { style: style, file: FONT_FILES[style], data: toBase64(buf) }; });
+      })).catch(function () { fonts = null; return null; });
+    }
+    return fonts;
+  }
+  function useFonts(doc, list) {
+    doc.__family = 'helvetica';
+    if (!list) return;
+    try {
+      list.forEach(function (f) { doc.addFileToVFS(f.file, f.data); doc.addFont(f.file, FAMILY, f.style); });
+      doc.__family = FAMILY;
+    } catch (e) { doc.__family = 'helvetica'; }
+  }
+
   /** A tiny layout engine: a y cursor, automatic page breaks, wrapped text. */
   function writer(doc) {
     var y = M;
-    function font(size, style, color) { doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, color || BLACK); }
+    function font(size, style, color) { doc.setFont(doc.__family || 'helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, color || BLACK); }
     function room(h) { if (y + h > PAGE_H - M) { doc.addPage(); y = M; } }
     function gap(h) { y += h; }
     function lines(text, size, style, opts) {
@@ -111,12 +146,13 @@
     w.lines((r.name || 'Your Name').toUpperCase(), 20, 'bold', { align: 'center' });
     if (r.headline) w.lines(r.headline, 11, 'normal', { align: 'center', color: [51, 51, 51] });
     var contact = R.parts.contactLine(r);
-    if (contact) w.lines(contact, 9.5, 'normal', { align: 'center', color: GREY });
+    if (contact) w.lines(contact, 10, 'normal', { align: 'center', color: GREY });
   }
 
   function newDoc(jspdf, title, author) {
     var doc = new jspdf.jsPDF({ unit: 'pt', format: 'letter', compress: true });
     doc.setProperties({ title: title, author: author || '', creator: 'Shortlist' });
+    useFonts(doc, readyFonts);
     return doc;
   }
 
@@ -128,18 +164,18 @@
     w.gap(2);
     var firstInSection = false;
     R.resumeBlocks(r, R.template(tplId)).forEach(function (b) {
-      if (b.type === 'heading') { w.heading(b.text, 11); firstInSection = true; return; }
+      if (b.type === 'heading') { w.heading(b.text, 11.5); firstInSection = true; return; }
       if (b.type === 'role') {
         if (!firstInSection) w.gap(5);
         var dates = b.dates && b.dates.length ? b.dates.map(function (d) { return d.sep != null ? d.sep : d.text; }).join('') : '';
         w.role(b.text, dates, 10.5);
       } else if (b.type === 'meta') {
         var place = b.place && b.place.length ? b.place.map(function (d) { return d.sep != null ? d.sep : d.text; }).join('') : '';
-        w.pair(b.text, place, 10, [51, 51, 51]);
+        w.pair(b.text, place, 10.5, [51, 51, 51]);
       }
-      else if (b.type === 'bullet') { if (b.text.trim()) w.bullet(b.text, 10); }
-      else if (b.type === 'skill') w.bullet(b.text, 10, b.label ? b.label.trim() : '');
-      else w.lines(b.text, 10, 'normal');
+      else if (b.type === 'bullet') { if (b.text.trim()) w.bullet(b.text, 10.5); }
+      else if (b.type === 'skill') w.bullet(b.text, 10.5, b.label ? b.label.trim() : '');
+      else w.lines(b.text, 10.5, 'normal');
       firstInSection = false;
     });
     return doc.output('blob');
