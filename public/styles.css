@@ -233,7 +233,8 @@ h1{margin:0;font-weight:600;line-height:1;letter-spacing:-.045em;font-size:clamp
 .paper .r-job:first-of-type{margin-top:0}
 .paper .r-role{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1em;margin:0;font-weight:700;color:#111}
 .paper .r-dates{font-weight:700;white-space:nowrap;margin-left:auto}
-.paper .r-meta{margin:.02em 0 0;color:#333;font-style:italic}
+.paper .r-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 1em;margin:.02em 0 0;color:#333;font-style:italic;min-height:1.4em}
+.paper .r-place{white-space:nowrap;margin-left:auto}
 .paper .r-skills{margin-top:.1em}
 .paper .r-skill b{font-weight:700}
 

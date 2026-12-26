@@ -150,7 +150,10 @@
         body.push(para(run(b.text, { bold: true }) + (dates ? TAB + run(dates, { bold: true }) : ''),
           { before: firstInSection ? 0 : 120, after: 0, keep: true, tabPos: textWidth }));
       }
-      else if (b.type === 'meta') body.push(para(run(b.text, { italic: true, color: '333333' }), { after: 40, keep: true }));
+      else if (b.type === 'meta') {
+        var place = b.place && b.place.length ? b.place.map(function (d) { return d.sep != null ? d.sep : d.text; }).join('') : '';
+        body.push(para(run(b.text, { italic: true, color: '333333' }) + (place ? TAB + run(place, { italic: true, color: '333333' }) : ''), { after: 40, keep: true, tabPos: textWidth }));
+      }
       else if (b.type === 'bullet') { if (b.text.trim()) body.push(para(run(b.text), { bullet: true, after: 20 })); }
       else if (b.type === 'skill') body.push(para((b.label ? run(b.label, { bold: true }) : '') + run(b.text), { bullet: true, after: 20 }));
       else body.push(para(run(b.text), { after: 60 }));

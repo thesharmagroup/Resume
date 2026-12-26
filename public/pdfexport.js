@@ -89,8 +89,22 @@
         y += size * LH;
       });
     }
+    /** Italic company on the left, italic city on the right of the same line. */
+    function pair(left, right, size, color) {
+      font(size, 'italic');
+      if (color) doc.setTextColor.apply(doc, color);
+      var rw = right ? doc.getTextWidth(right) + 12 : 0;
+      var parts = left ? doc.splitTextToSize(String(left), W - rw) : [''];
+      room(parts.length * size * LH);
+      parts.forEach(function (ln, i) {
+        if (ln) doc.text(ln, M, y + size);
+        if (i === 0 && right) doc.text(right, PAGE_W - M, y + size, { align: 'right' });
+        y += size * LH;
+      });
+      doc.setTextColor.apply(doc, BLACK);
+    }
     function rule() { doc.setDrawColor.apply(doc, BLACK); doc.setLineWidth(0.8); doc.line(M, y, PAGE_W - M, y); }
-    return { lines: lines, bullet: bullet, heading: heading, role: role, gap: gap, rule: rule, labelled: labelled };
+    return { lines: lines, bullet: bullet, heading: heading, role: role, pair: pair, gap: gap, rule: rule, labelled: labelled };
   }
 
   function header(w, r, R) {
@@ -119,7 +133,10 @@
         if (!firstInSection) w.gap(5);
         var dates = b.dates && b.dates.length ? b.dates.map(function (d) { return d.sep != null ? d.sep : d.text; }).join('') : '';
         w.role(b.text, dates, 10.5);
-      } else if (b.type === 'meta') w.lines(b.text, 10, 'italic', { color: [51, 51, 51] });
+      } else if (b.type === 'meta') {
+        var place = b.place && b.place.length ? b.place.map(function (d) { return d.sep != null ? d.sep : d.text; }).join('') : '';
+        w.pair(b.text, place, 10, [51, 51, 51]);
+      }
       else if (b.type === 'bullet') { if (b.text.trim()) w.bullet(b.text, 10); }
       else if (b.type === 'skill') w.bullet(b.text, 10, b.label ? b.label.trim() : '');
       else w.lines(b.text, 10, 'normal');

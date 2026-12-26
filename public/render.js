@@ -69,8 +69,9 @@
           var p = 'experience.' + i;
           // Title on the left and dates on the right of one line; company (and place) in italics below.
           add('role', seg(p + '.title', j.title || j.company), { dates: line([seg(p + '.start', j.start), seg(p + '.end', j.end)], ' – ') });
-          var meta = line([j.title ? seg(p + '.company', j.company) : [], seg(p + '.location', j.location)], ', ');
-          if (meta.length) add('meta', meta);
+          // Company in italics on the left, city in italics on the right.
+          var co = j.title ? seg(p + '.company', j.company) : [], place = seg(p + '.location', j.location);
+          if (co.length || place.length) add('meta', co, { place: place });
           bullets(j.bullets, p + '.bullets');
         });
       },
@@ -85,8 +86,8 @@
         r.education.forEach(function (e, i) {
           var p = 'education.' + i;
           add('role', seg(p + '.credential', e.credential || e.school), { dates: seg(p + '.end', e.end) });
-          var meta = line([e.credential ? seg(p + '.school', e.school) : [], seg(p + '.location', e.location)], ', ');
-          if (meta.length) add('meta', meta);
+          var sch = e.credential ? seg(p + '.school', e.school) : [], where = seg(p + '.location', e.location);
+          if (sch.length || where.length) add('meta', sch, { place: where });
           bullets(e.details, p + '.details');
         });
       },
@@ -169,7 +170,11 @@
         return;
       }
       list = null;
-      if (b.type === 'meta') box.appendChild(fill(el('p', 'r-meta'), b.segs));
+      if (b.type === 'meta') {
+        var mp = fill(el('p', 'r-meta'), b.segs);
+        if (b.place && b.place.length) mp.appendChild(fill(el('span', 'r-place'), b.place));
+        box.appendChild(mp);
+      }
       else box.appendChild(fill(el('p'), b.segs));
     });
   }
