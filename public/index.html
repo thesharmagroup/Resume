@@ -149,9 +149,10 @@
         <span class="logo-word">Shortlist</span>
       </a>
       <nav class="nav-l" aria-label="Main"><ul class="nav-links">
+        <li><a href="#demo">Example</a></li>
         <li><a href="#how">How it works</a></li>
+        <li><a href="#features">Features</a></li>
         <li><a href="#ats">ATS-ready</a></li>
-        <li><a href="#privacy">Privacy</a></li>
         <li><a href="#faq">Questions</a></li>
       </ul></nav>
       <div class="top-right">
@@ -288,7 +289,7 @@
       <button class="burger is-x" id="burger2" type="button" aria-label="Close menu"><span></span><span></span><span></span></button>
     </div>
     <ul>
-      <li><a href="#how">How it works</a></li><li><a href="#ats">ATS-ready</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">Questions</a></li><li><a href="/guides/ats-friendly-resume/">Free guides</a></li>
+      <li><a href="#demo">Example</a></li><li><a href="#how">How it works</a></li><li><a href="#features">Features</a></li><li><a href="#ats">ATS-ready</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">Questions</a></li><li><a href="/guides/ats-friendly-resume/">Free guides</a></li>
     </ul>
     <div class="overlay-foot"><a class="btn-white" href="#tool">Tailor my resume</a></div>
   </div>
@@ -443,6 +444,41 @@
   </div>
 </section>
 
+<section class="plain demo" id="demo" aria-labelledby="demoTitle">
+  <div class="wrap demo-grid">
+    <div class="demo-text">
+      <span class="eyebrow">Live example</span>
+      <h2 id="demoTitle" data-split>One resume, <br><span class="lt">rewritten line by line</span></h2>
+      <p class="lead">This is the sample Data Analyst resume from the demo. Watch three of its lines change, and the keyword match rise as each job term shows up in words the resume can back up.</p>
+      <ol class="demo-steps" id="demoSteps">
+        <li><button type="button" class="ds" data-line="0" aria-controls="demoCard"><span class="ds-n">01</span><span class="ds-t"><b>Summary</b><span>A generic objective becomes a summary aimed at this job.</span></span><span class="ds-bar" aria-hidden="true"><i></i></span></button></li>
+        <li><button type="button" class="ds" data-line="1" aria-controls="demoCard"><span class="ds-n">02</span><span class="ds-t"><b>Experience</b><span>Plain duties pick up the posting’s words. Where a number would help, you get [X] to fill in.</span></span><span class="ds-bar" aria-hidden="true"><i></i></span></button></li>
+        <li><button type="button" class="ds" data-line="2" aria-controls="demoCard"><span class="ds-n">03</span><span class="ds-t"><b>Skills</b><span>Skills use the job’s own names, and filler like “teamwork” comes out.</span></span><span class="ds-bar" aria-hidden="true"><i></i></span></button></li>
+      </ol>
+    </div>
+    <div class="demo-stage">
+      <figure class="demo-card" id="demoCard" aria-labelledby="demoCap">
+        <div class="dc-head">
+          <span class="dc-tag">Sample</span>
+          <span class="dc-who">Jordan Reyes <span aria-hidden="true">·</span> Data Analyst at Harbourline Logistics</span>
+          <button class="dc-pause" id="demoPause" type="button" aria-pressed="false" aria-label="Pause the example"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.3l7.5 4.7L5 12.7z"/></svg></button>
+        </div>
+        <div class="dc-body" aria-hidden="true">
+          <span class="dc-part" id="dcPart">Summary</span>
+          <div class="dc-row"><span class="dc-lbl">Your original</span><div class="dc-fit"><p class="dc-old"><span id="dcOld" class="struck">Hard-working professional looking for a new opportunity to grow my skills.</span></p></div></div>
+          <div class="dc-row new"><span class="dc-lbl">Rewritten for this job</span><div class="dc-fit"><p class="dc-new" id="dcNew">Reporting and data professional with 2+ years turning sales and inventory data into weekly <span class="w kw lit">KPI reporting</span> and Power BI dashboards.</p></div></div>
+        </div>
+        <div class="dc-foot" aria-hidden="true">
+          <div class="dc-terms"><span class="dc-lbl">Job terms now on the resume</span><div class="dc-fit"><div class="dc-chips" id="dcChips"><span class="dc-chip">KPI reporting</span></div></div></div>
+          <div class="dc-score"><div class="dc-ringbox"><svg viewBox="0 0 120 120"><circle class="dc-ring-bg" cx="60" cy="60" r="50"/><circle class="dc-ring" cx="60" cy="60" r="50"/></svg><span class="dc-num"><b id="dcNum">54</b>%</span></div><span class="dc-lbl">Keyword match</span></div>
+        </div>
+        <figcaption class="sr-only" id="demoCap">Example using a fictional sample resume for a Data Analyst job. The keyword match starts at 46%. Summary: “Hard-working professional looking for a new opportunity to grow my skills.” becomes “Reporting and data professional with 2+ years turning sales and inventory data into weekly KPI reporting and Power BI dashboards.”, which adds KPI reporting and brings the match to 54%. Experience: “Made dashboards in Power BI for the sales team” becomes “Build and maintain [X] Power BI dashboards (data visualization) used by the sales team to track performance”, which adds data visualization (58%) and leaves [X] for the number of dashboards. Skills: “Excel (pivot tables, VLOOKUP, macros), Power BI, SQL, Microsoft Office, teamwork, customer service” becomes “SQL, Power BI, Report automation, Advanced Excel, Pivot tables, Stakeholder management”, which adds report automation, Advanced Excel and stakeholder management (83%).</figcaption>
+      </figure>
+      <p class="demo-fine">A fictional sample resume. Your own result depends on your experience and the job you paste.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section-two" id="how" aria-labelledby="howTitle">
   <div class="wrap shell">
   <div class="story">
@@ -479,6 +515,76 @@
   </div>
 </section>
 
+<section class="plain features" id="features" aria-labelledby="featTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What you get</span>
+      <h2 id="featTitle" data-split>Everything to check <br><span class="lt">before you apply</span></h2>
+      <p class="lead">One run gives you the rewritten resume and the checks a careful reviewer would make: what the job asks for, what a recruiter sees first, and whether the file will read cleanly.</p>
+    </div>
+    <div class="bento">
+      <article class="bc bc-wide bc-kw">
+        <div class="bc-ui" aria-hidden="true">
+          <span class="ui-cap">Keyword match for Data Analyst</span>
+          <div class="kw-wrap">
+            <div class="kw-ring"><svg viewBox="0 0 120 120"><circle class="r-bg" cx="60" cy="60" r="50"/><circle class="r-fg" cx="60" cy="60" r="50"/></svg><b data-count="46,83" data-delay="350">83</b></div>
+            <ul class="kw-chips"><li class="m">SQL</li><li class="m">Power BI</li><li class="m">Pivot tables</li><li class="a">Advanced Excel</li><li class="a">KPI reporting</li><li class="a">Stakeholder management</li><li class="x">Power Query</li><li class="x">Python</li></ul>
+          </div>
+          <ul class="kw-key"><li class="m">Already there</li><li class="a">Now worded in</li><li class="x">Not on your resume</li></ul>
+        </div>
+        <div class="bc-copy"><h3>See which job terms you show</h3><p>Every term in the posting is sorted: already on your resume, now worded in, or missing. Required skills count double, so the score follows what the employer asked for most.</p></div>
+      </article>
+      <article class="bc bc-rr">
+        <div class="bc-ui" aria-hidden="true">
+          <div class="rr-timer"><span>10-second read</span><i><b></b></i></div>
+          <ul class="rr-list"><li><span>Summary</span><em class="rd">Read</em></li><li><span>Skills</span><em class="rd">Read</em></li><li><span>Northwind Supply Co.</span><em class="rd">Read</em></li><li><span>Coastal Outfitters</span><em class="sk">Skim</em></li></ul>
+          <div class="rr-score"><span>Recruiter score</span><s>46</s><b data-count="46,83" data-delay="1900">83</b><small>/100</small></div>
+        </div>
+        <div class="bc-copy"><h3>The recruiter’s 10-second read</h3><p>How a busy hiring manager skims the original and the new version, which parts they read, and the red flags that got fixed.</p></div>
+      </article>
+      <article class="bc bc-hc">
+        <div class="bc-ui" aria-hidden="true">
+          <ul class="hc-list"><li>Contact details</li><li>Standard sections</li><li>Bullet length</li><li>Date format</li><li>ATS-safe layout</li></ul>
+          <span class="hc-badge">All checks passed</span>
+        </div>
+        <div class="bc-copy"><h3>An ATS health check</h3><p>Quick checks on the final file, from contact details and headings to dates, length and plain characters. They update as you edit.</p></div>
+      </article>
+      <article class="bc bc-rv">
+        <div class="bc-ui" aria-hidden="true">
+          <div class="rv-o"><span>Your original</span>Did the weekly sales numbers in Excel and sent them to the district manager</div>
+          <div class="rv-n"><span>Rewritten</span>Compiled weekly sales figures in Excel and reported them to the district manager</div>
+          <div class="rv-sw"><b>Keep rewritten</b><b>Use my original</b><i></i></div>
+        </div>
+        <div class="bc-copy"><h3>Review every change</h3><p>Each rewritten line sits next to your original. Keep the new one or switch back, and your downloads follow your choice.</p></div>
+      </article>
+      <article class="bc bc-fx">
+        <div class="bc-ui" aria-hidden="true">
+          <p class="fx-line">Build and maintain <mark class="fx-mark">[X]</mark> Power BI dashboards used by the sales team to track performance</p>
+          <div class="fx-row"><span>1 number to fill in</span><span class="fx-btn">Fill them in</span></div>
+        </div>
+        <div class="bc-copy"><h3>Numbers stay yours</h3><p>When a number would make a line stronger, you get a highlighted [X] to fill in instead of a guess. Downloads wait until you do.</p></div>
+      </article>
+      <article class="bc bc-cl">
+        <div class="bc-ui" aria-hidden="true">
+          <div class="cl-doc"><span class="cl-to">Harbourline Logistics</span><span class="cl-hi">Dear Hiring Manager,</span><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="bc-copy"><h3>A cover letter to match</h3><p>Written from your tailored resume and the posting, with the same rule: nothing invented. Edit it on the page, then download it.</p></div>
+      </article>
+      <article class="bc bc-wide bc-fl">
+        <div class="bc-ui" aria-hidden="true">
+          <span class="ui-cap">Your downloads</span>
+          <div class="fl-files">
+            <div class="fl-file"><span class="fl-ic doc">DOCX</span><span class="fl-name">Jordan Reyes - Data Analyst Resume.docx</span><span class="fl-ok">Ready</span></div>
+            <div class="fl-file"><span class="fl-ic pdf">PDF</span><span class="fl-name">Jordan Reyes - Data Analyst Resume.pdf</span><span class="fl-ok">Ready</span></div>
+          </div>
+          <div class="fl-tags"><span>Selectable text</span><span>One column</span><span>Named for the job</span></div>
+        </div>
+        <div class="bc-copy"><h3>Word and PDF, named for the job</h3><p>Both files are real text in one column, so an ATS reads every word and a recruiter can tell what the file is. Your last 10 results stay in this browser under My applications.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="plain" id="ats" aria-labelledby="atsTitle">
   <div class="wrap prod-shell two-col">
     <div>
@@ -492,6 +598,21 @@
       <li><strong>Real text, not pictures.</strong> The Word file and the PDF are both selectable text, with your contact details in the body, not hidden in a header.</li>
       <li><strong>Most relevant first.</strong> Your matching experience leads, and unrelated roles get shorter instead of disappearing.</li>
       <li><strong>Honest gaps.</strong> Requirements you don’t meet are listed for you, never quietly added to the resume.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="plain who" id="who" aria-labelledby="whoTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Who it’s for</span>
+      <h2 id="whoTitle" data-split>Made for real <br><span class="lt">job searches</span></h2>
+    </div>
+    <ul class="who-grid">
+      <li class="who-card"><span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4"/><path d="M21.5 9.5v5"/></svg></span><h3>Your first job</h3><p>Turn school projects, part-time shifts and volunteering into lines an employer can scan, without padding them.</p></li>
+      <li class="who-card"><span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><h3>New to Canada</h3><p>Rework a resume from another country into the plain, one-column style with no photo that most Canadian employers expect.</p></li>
+      <li class="who-card"><span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17h6l4-10h6"/><path d="M17 4l3 3-3 3"/><path d="M4 7h4"/></svg></span><h3>Changing careers</h3><p>Put the experience that transfers first, and keep older roles short instead of cutting them out.</p></li>
+      <li class="who-card"><span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="11" height="14" rx="2"/><path d="M8.5 20.5h8.5a2 2 0 0 0 2-2V7"/><path d="M8 8h5M8 11.5h5"/></svg></span><h3>Applying to many jobs</h3><p>Run each posting once. Your last 10 results stay in this browser, ready to download again.</p></li>
     </ul>
   </div>
 </section>
@@ -547,8 +668,8 @@
         <span class="logo-word">Shortlist</span>
         <p>ATS-ready resumes and cover letters, tailored to each job and built only from what you’ve really done.</p>
       </div>
-      <div><h3>Tool</h3><ul><li><a href="#tool">Tailor my resume</a></li><li><a href="#tool">Write a cover letter</a></li><li><a href="#how">How it works</a></li></ul></div>
-      <div><h3>Learn</h3><ul><li><a href="#ats">Why plain wins</a></li><li><a href="#faq">Questions</a></li><li><a href="#privacy">Privacy</a></li></ul></div>
+      <div><h3>Tool</h3><ul><li><a href="#tool">Tailor my resume</a></li><li><a href="#tool">Write a cover letter</a></li><li><a href="#demo">See an example</a></li><li><a href="#how">How it works</a></li></ul></div>
+      <div><h3>Learn</h3><ul><li><a href="#features">Features</a></li><li><a href="#ats">Why plain wins</a></li><li><a href="#who">Who it’s for</a></li><li><a href="#faq">Questions</a></li><li><a href="#privacy">Privacy</a></li></ul></div>
       <div><h3>Guides</h3><ul><li><a href="/guides/ats-friendly-resume/">ATS-friendly resume</a></li><li><a href="/guides/tailor-resume-to-job-description/">Tailor to a job posting</a></li><li><a href="/guides/resume-keywords/">Resume keywords</a></li><li><a href="/resume-help-st-johns/">Resume help in St. John’s</a></li></ul></div>
       <div><h3>Contact</h3><ul><li><a href="mailto:hello@sharmagroup.dev">hello@sharmagroup.dev</a></li><li><a href="https://sharmagroup.dev">Sharma Group</a></li></ul></div>
     </div>
@@ -575,6 +696,7 @@
 <script src="render.js"></script>
 <script src="landing.js"></script>
 <script src="motion.js"></script>
+<script src="demo.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
