@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shortlist: Free ATS Resume Tailor for Any Job</title>
 <meta name="description" content="Free ATS resume tailor. Paste a job posting and your resume, and get a rewrite for that job in Word and PDF, built only from what you have really done.">
-<meta name="theme-color" content="#aeb0c4">
+<meta name="theme-color" content="#fefefe">
 <meta name="color-scheme" content="light">
 <meta name="turnstile-sitekey" content="0x4AAAAAAG5Hk94CYumlr0Zs">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -142,13 +142,9 @@
 <main id="main">
 
 <section class="section-one" id="home">
-  <div class="hero-bg" aria-hidden="true">
-    <video class="media" id="vHero" muted loop playsinline preload="none" poster="media/hero-bg.jpg" aria-hidden="true"></video>
-    <img class="media" data-fallback="vHero" src="media/hero-bg.jpg" alt="" fetchpriority="high">
-    <div class="shade"></div>
-  </div>
   <div class="page">
     <header class="topbar" id="topbar">
+      <p class="cv-bar"><span>Free resume tailoring. No sign-up.</span> <a href="#tool">Tailor yours now</a></p>
       <div class="topbar-in">
         <a class="logo" href="#home" aria-label="Shortlist home">
           <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2.5" width="21" height="27" rx="3" fill="#16122e"/><path d="M9 9.5h11M9 14.5h11M9 19.5h6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="6.5" fill="#ff5c8a" stroke="#ffffff" stroke-width="2"/><path d="M21.2 23.7l1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -169,10 +165,12 @@
 
     <div class="hero">
       <div class="hero-head">
-        <h1 class="h-display">Your resume, rewritten for the job.</h1>
+        <h1 class="h-display"><span class="ln"><span>Your Resume, Rewritten For</span></span> <span class="ln"><span>The Job You Want</span></span></h1>
+        <p class="cv-sub">Paste the job posting and your resume. Shortlist rewrites every bullet around what the job asks for, using only what you’ve really done.</p>
       </div>
 
       <div class="hero-card">
+        <div class="cv-beat" id="cvBeat" aria-hidden="true"></div>
         <div class="studio">
         <div class="studio-l">
           <p class="studio-top"><span class="studio-dot" aria-hidden="true"></span>New application</p>
@@ -222,13 +220,13 @@
               </div>
               <div class="right">
                 <span class="ready sr-only" id="readyText" aria-live="polite"></span>
-                <button type="button" class="model" id="exampleBtn">Try an example</button>
+                
                 <label class="attach" title="Upload resume (PDF, Word or text)">
                   <input type="file" id="fFile" class="sr-only" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"/></svg>
                   <span class="sr-only">Upload your resume as a PDF, Word or text file</span>
                 </label>
-                <button type="submit" class="send" id="sendBtn" title="Tailor my resume"><span class="send-inner"><svg class="send-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg><span class="send-label">Tailor my resume</span></span></button>
+                <button type="submit" class="send" id="sendBtn"><span class="send-inner"><svg class="send-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg><span class="send-label">Tailor my resume</span></span></button>
               </div>
             </div>
           </div>
@@ -280,18 +278,8 @@
         </div>
       </div>
 
-      <div class="hero-under">
-      <div class="below-tool">
-        <div class="ts-box" id="tsBox" hidden></div>
-        <p class="form-err" id="formErr" role="alert" hidden></p>
-        <p class="apps-link" id="appsLink" hidden><a href="#apps" id="appsLinkA"></a></p>
-      </div>
-      </div>
-
-    </div>
-
-    <div class="proof">
-      <p class="proof-cap"><button type="button" class="cap-btn" id="usageBtn" aria-expanded="false" aria-controls="usage" hidden><span id="usageBtnText"></span></button><span class="cap-sep" id="usageSep" hidden aria-hidden="true"> · </span><a href="#privacy">Free, no sign-up. We don’t store your text.</a></p>
+      <div class="cv-cap-wrap">
+        <p class="proof-cap"><button type="button" class="cap-ex" id="exampleBtn">Try an example</button><span class="cap-sep" aria-hidden="true">&nbsp;· </span><button type="button" class="cap-btn" id="usageBtn" aria-expanded="false" aria-controls="usage" hidden><span id="usageBtnText"></span></button><span class="cap-sep" id="usageSep" hidden aria-hidden="true">&nbsp;· </span><a href="#privacy">Free, no sign-up. We don’t store your text.</a></p>
           <div class="usage" id="usage" role="region" aria-label="Daily rewrites" hidden>
             <svg class="usage-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5a8 8 0 1 1 15 0"/><path d="M12 12l3.5-3.5"/><circle cx="12" cy="12" r="1.2"/></svg>
             <div class="usage-rows">
@@ -311,12 +299,53 @@
             </form>
             </div>
           </div>
-      <ul class="trust" aria-label="What you get">
-        <li>Nothing invented</li>
-        <li>One-column ATS layout</li>
-        <li>Word and PDF downloads</li>
-      </ul>
+      </div>
+
+      <div class="hero-under">
+      <div class="below-tool">
+        <div class="ts-box" id="tsBox" hidden></div>
+        <p class="form-err" id="formErr" role="alert" hidden></p>
+        <p class="apps-link" id="appsLink" hidden><a href="#apps" id="appsLinkA"></a></p>
+      </div>
+      </div>
+
     </div>
+    <div class="cv-strip" id="cvStrip" role="group" aria-label="What a tailored resume looks like">
+      <div class="cv-panel cv-person" aria-hidden="true">
+        <video class="media" id="vHero" muted loop playsinline preload="none" poster="media/hero-bg.jpg" aria-hidden="true"></video>
+        <img class="still" data-fallback="vHero" src="media/hero-bg.jpg" alt="" width="900" height="970">
+      </div>
+      <div class="cv-panel cv-metric">
+        <div class="cv-card">
+          <div class="cv-card-top"><p class="cv-card-t">Keyword Match</p><a class="cv-more" href="#how" aria-label="How the keyword match works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+          <p class="cv-big"><b>83</b><span>%</span></p>
+          <p class="cv-delta"><span class="cv-chip">+37 pts</span> vs the original</p>
+          <svg class="cv-chart" viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true">
+            <g class="cv-ticks" stroke="#d6d6d8" stroke-width="1.2"><line x1="8" y1="141" x2="8" y2="147"/><line x1="14" y1="141" x2="14" y2="147"/><line x1="20" y1="141" x2="20" y2="147"/><line x1="26" y1="141" x2="26" y2="147"/><line x1="32" y1="141" x2="32" y2="147"/><line x1="38" y1="141" x2="38" y2="147"/><line x1="44" y1="141" x2="44" y2="147"/><line x1="50" y1="141" x2="50" y2="147"/><line x1="56" y1="141" x2="56" y2="147"/><line x1="62" y1="141" x2="62" y2="147"/><line x1="68" y1="141" x2="68" y2="147"/><line x1="74" y1="141" x2="74" y2="147"/><line x1="80" y1="141" x2="80" y2="147"/><line x1="86" y1="141" x2="86" y2="147"/><line x1="92" y1="141" x2="92" y2="147"/><line x1="98" y1="141" x2="98" y2="147"/><line x1="104" y1="141" x2="104" y2="147"/><line x1="110" y1="141" x2="110" y2="147"/><line x1="116" y1="141" x2="116" y2="147"/><line x1="122" y1="141" x2="122" y2="147"/><line x1="128" y1="141" x2="128" y2="147"/><line x1="134" y1="141" x2="134" y2="147"/><line x1="140" y1="141" x2="140" y2="147"/><line x1="146" y1="141" x2="146" y2="147"/><line x1="152" y1="141" x2="152" y2="147"/><line x1="158" y1="141" x2="158" y2="147"/><line x1="164" y1="141" x2="164" y2="147"/><line x1="170" y1="141" x2="170" y2="147"/><line x1="176" y1="141" x2="176" y2="147"/><line x1="182" y1="141" x2="182" y2="147"/><line x1="188" y1="141" x2="188" y2="147"/><line x1="194" y1="141" x2="194" y2="147"/><line x1="200" y1="141" x2="200" y2="147"/><line x1="206" y1="141" x2="206" y2="147"/><line x1="212" y1="141" x2="212" y2="147"/><line x1="218" y1="141" x2="218" y2="147"/><line x1="224" y1="141" x2="224" y2="147"/><line x1="230" y1="141" x2="230" y2="147"/><line x1="236" y1="141" x2="236" y2="147"/><line x1="242" y1="141" x2="242" y2="147"/><line x1="248" y1="141" x2="248" y2="147"/><line x1="254" y1="141" x2="254" y2="147"/><line x1="260" y1="141" x2="260" y2="147"/><line x1="266" y1="141" x2="266" y2="147"/><line x1="272" y1="141" x2="272" y2="147"/><line x1="278" y1="141" x2="278" y2="147"/><line x1="284" y1="141" x2="284" y2="147"/><line x1="290" y1="141" x2="290" y2="147"/></g>
+            <line class="cv-drop" x1="284" y1="36" x2="284" y2="138" stroke="#cfcfd2" stroke-width="1.2"/>
+            <path class="cv-line cv-line-v" d="M8 128 L284 44" pathLength="1" fill="none" stroke="#7A5CF0" stroke-width="2.4" stroke-linecap="round"/>
+            <path class="cv-line cv-line-c" d="M8 120 L284 30" pathLength="1" fill="none" stroke="#F8533F" stroke-width="2.4" stroke-linecap="round"/>
+            <g class="cv-dot"><circle cx="284" cy="30" r="8" fill="#F8533F" fill-opacity=".22"/><circle cx="284" cy="30" r="4.4" fill="#F8533F"/></g>
+            <g class="cv-dot"><circle cx="284" cy="44" r="4" fill="#fff" stroke="#7A5CF0" stroke-width="2"/></g>
+          </svg>
+          <p class="cv-note">Sample result for a Data Analyst job</p>
+        </div>
+      </div>
+      <div class="cv-panel cv-peony">
+        <img class="cv-peony-img" src="media/peony.jpg" alt="" width="900" height="965" loading="lazy">
+        <div class="cv-trust">
+          <p class="cv-card-t">Recruiter Score</p>
+          <p class="cv-big cv-big-2"><b>83</b><span>/100</span></p>
+          <svg class="cv-wave" viewBox="0 0 164 40" aria-hidden="true"><g fill="#7A5CF0"><rect x="2.0" y="17.5" width="2.4" height="5" rx="1.2" fill-opacity="0.38"/><rect x="7.2" y="17.5" width="2.4" height="5" rx="1.2" fill-opacity="0.42"/><rect x="12.4" y="17.5" width="2.4" height="5" rx="1.2" fill-opacity="0.46"/><rect x="17.6" y="17.5" width="2.4" height="5" rx="1.2" fill-opacity="0.50"/><rect x="22.8" y="17.5" width="2.4" height="5" rx="1.2" fill-opacity="0.55"/><rect x="28.0" y="16.0" width="2.4" height="8" rx="1.2" fill-opacity="0.59"/><rect x="33.2" y="15.5" width="2.4" height="9" rx="1.2" fill-opacity="0.63"/><rect x="38.4" y="13.5" width="2.4" height="13" rx="1.2" fill-opacity="0.67"/><rect x="43.6" y="13.5" width="2.4" height="13" rx="1.2" fill-opacity="0.71"/><rect x="48.8" y="10.5" width="2.4" height="19" rx="1.2" fill-opacity="0.75"/><rect x="54.0" y="10.5" width="2.4" height="19" rx="1.2" fill-opacity="0.79"/><rect x="59.2" y="7.5" width="2.4" height="25" rx="1.2" fill-opacity="0.83"/><rect x="64.4" y="8.0" width="2.4" height="24" rx="1.2" fill-opacity="0.88"/><rect x="69.6" y="4.0" width="2.4" height="32" rx="1.2" fill-opacity="0.92"/><rect x="74.8" y="4.5" width="2.4" height="31" rx="1.2" fill-opacity="0.96"/><rect x="80.0" y="0.5" width="2.4" height="39" rx="1.2" fill-opacity="1.00"/><rect x="85.2" y="4.5" width="2.4" height="31" rx="1.2" fill-opacity="0.96"/><rect x="90.4" y="4.0" width="2.4" height="32" rx="1.2" fill-opacity="0.92"/><rect x="95.6" y="8.0" width="2.4" height="24" rx="1.2" fill-opacity="0.88"/><rect x="100.8" y="7.5" width="2.4" height="25" rx="1.2" fill-opacity="0.83"/><rect x="106.0" y="10.5" width="2.4" height="19" rx="1.2" fill-opacity="0.79"/><rect x="111.2" y="10.5" width="2.4" height="19" rx="1.2" fill-opacity="0.75"/><rect x="116.4" y="13.5" width="2.4" height="13" rx="1.2" fill-opacity="0.71"/><rect x="121.6" y="13.5" width="2.4" height="13" rx="1.2" fill-opacity="0.67"/><rect x="126.8" y="15.5" width="2.4" height="9" rx="1.2" fill-opacity="0.63"/><rect x="132.0" y="16.0" width="2.4" height="8" rx="1.2" fill-opacity="0.59"/><rect x="137.2" y="17.5" width="2.4" height="5" rx="1.2" fill-opacity="0.55"/><rect x="142.4" y="17.5" width="2.4" height="5" rx="1.2" fill-opacity="0.50"/><rect x="147.6" y="17.5" width="2.4" height="5" rx="1.2" fill-opacity="0.46"/><rect x="152.8" y="17.5" width="2.4" height="5" rx="1.2" fill-opacity="0.42"/><rect x="158.0" y="17.5" width="2.4" height="5" rx="1.2" fill-opacity="0.38"/></g></svg>
+          <p class="cv-trust-l">Strong match</p>
+        </div>
+        <div class="cv-files">
+          <span class="cv-ava" aria-hidden="true"><i class="f-w">W</i><i class="f-p">PDF</i><i class="f-a">ATS</i></span>
+          <span class="cv-files-t"><b>Word + PDF</b><span>ATS-ready downloads</span></span>
+        </div>
+      </div>
+    </div>
+    <div class="cv-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   </div>
 
   <div class="overlay" id="navOverlay" role="dialog" aria-modal="true" aria-label="Menu">
@@ -611,6 +640,7 @@
 <script src="rescore.js"></script>
 <script src="render.js"></script>
 <script src="landing.js"></script>
+<script src="corvana.js"></script>
 <script src="motion.js"></script>
 <script src="preview.js"></script>
 <script src="app.js"></script>

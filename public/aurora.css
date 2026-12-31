@@ -1,8 +1,8 @@
-/* Shortlist theme. The first screen is Fastshot's hero, built from its MotionSites spec, with its own sunrise
-   video: a white nav, one quiet white headline, Fastshot's dark glass prompt box (text on top, chips, a small
-   label, a paperclip and the round orange send at the bottom) and a caption over a row of promises at the foot,
-   where Fastshot shows its logos. Below, each section is its own pastel panel: lilac for How it works, sunflower
-   for ATS, mint for Privacy, sky to lavender for the FAQ, peach for the closing banner. Loaded after styles.css. */
+/* Shortlist theme. The first screen is Corvana's hero, built from its MotionSites spec: a coral bar, a white nav, two
+   centred headline lines, the prompt box in a glass ring over a pixel heartbeat, then a strip of three panels (a laughing
+   loop, a keyword match chart, a recruiter score over a peony). Below, each section is its own pastel panel: lilac for How
+   it works, sunflower for ATS, mint for Privacy, sky to lavender for the FAQ, peach for the closing banner. Loaded after
+   styles.css. */
 
 :root{
   --page:#fdfcff;
@@ -37,238 +37,249 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em}
   color:var(--ink);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:conic-gradient(var(--pink),var(--amber),var(--mint),var(--sky),var(--violet),var(--pink))}
 
-/* ---------- first screen: Fastshot's hero, built to its MotionSites spec. Sizes use its 1560 x 1008 frame: 1u is one
-   reference pixel at that size and scales with the screen, so the hero scales as one block. Text in the box keeps a small
-   readable minimum. ---------- */
-.section-one{--u:min(.06410256vw,.12400794vh);--vu:.09920635vh;--top:41;--bottom:106;
-  --card-w:calc(708*var(--u));--card-h:calc(143*var(--u));
-  --chip-h:max(calc(30*var(--u)),26px);--send-d:max(calc(35*var(--u)),32px);--att:max(calc(19.79*var(--u)),16px);
-  --field-fs:max(calc(9.97*var(--u)),12.5px);--chip-fs:max(calc(9*var(--u)),11px);--model-fs:max(calc(10.4*var(--u)),11.5px);
+/* ---------- first screen: Corvana's hero, built from its MotionSites spec. Sizes use its 1514 x 1039 frame: calc(1*var(--u)) is one
+   reference pixel at that size, so the screen scales as one block. Text keeps a small readable minimum. ---------- */
+.section-one{--u:min(.0660502vw,max(.0962464vh,.68px));--bar-h:max(calc(38*var(--u)),28px);--nav-h:max(calc(68*var(--u)),50px);
+  --field-fs:max(calc(17.5*var(--u)),14px);--chip-fs:max(calc(14.5*var(--u)),12.5px);--chip-h:max(calc(36*var(--u)),32px);--send-h:max(calc(40*var(--u)),36px);--send-fs:max(calc(15.5*var(--u)),13.5px);--att:max(calc(20*var(--u)),18px);
   --e-primary:cubic-bezier(.16,1,.3,1);--e-soft:cubic-bezier(.22,1,.36,1);
-  position:relative;z-index:3;isolation:isolate;overflow:hidden;overflow:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#0a0d12;color:#fff}
-@supports (height:100dvh){.section-one{--u:min(.06410256vw,.12400794dvh);--vu:.09920635dvh}}
-@media (min-width:1561px){.section-one{--top:27;--bottom:74}}
+  position:relative;z-index:3;isolation:isolate;overflow:hidden;overflow:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#FEFEFE;color:#000}
+@supports (height:100svh){.section-one{--u:min(.0660502vw,max(.0962464svh,.68px))}}
 /* z-index 3: the fixed top bar and phone menu live inside this layer, so the whole layer sits above the colour panels below */
 .section-one::after{content:none}
 .section-one>*{position:relative;z-index:1}
-/* the phone menu is a child too: keep it floating over the whole screen, not in the page */
 .section-one>.overlay{position:fixed;z-index:50}
-.section-one>.hero-bg{position:absolute;z-index:0;inset:0;overflow:hidden}
-.section-one>.page{flex:1;display:flex;flex-direction:column;padding:calc(var(--top)*var(--vu) + 43*var(--u)) calc(225*var(--u)) calc(var(--bottom)*var(--vu))}
-/* Fastshot's own dawn lake video, as it is: never panned, zoomed or recoloured; the still shows until it plays */
-.hero-bg .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-bg .shade{display:none}
-@keyframes drift1{to{transform:translate3d(8vmax,6vmax,0) scale(1.12)}}
-@keyframes drift2{to{transform:translate3d(-9vmax,7vmax,0) scale(.92)}}
-@keyframes drift3{to{transform:translate3d(10vmax,-6vmax,0) scale(1.08)}}
+.section-one>.page{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--bar-h) + var(--nav-h)) 0 calc(14*var(--u))}
 
-/* ---------- nav: brand left, four links centred, Fastshot's dark "Get Started" button right; light glass once scrolled ---------- */
+/* ---------- the coral bar and the white nav: brand left, links centred, a light grey pill right. Once you scroll, the
+   bar slides away and the nav stays ---------- */
 .page{padding:0}
-.topbar{position:fixed;inset:0 0 auto 0;z-index:40;max-width:none;margin:0;padding:calc(var(--top)*var(--vu)) 0 0;display:block;transition:background-color .5s var(--ease),padding .5s var(--ease),box-shadow .5s var(--ease)}
+.topbar{position:fixed;inset:0 0 auto 0;z-index:40;max-width:none;margin:0;padding:0;display:block;background:#fff;box-shadow:0 1px 0 #ECECEE;transition:transform .35s var(--ease)}
 .topbar::before{content:none}
-.topbar.scrolled{background:rgba(253,252,255,.86);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);padding:6px 0;box-shadow:0 1px 0 var(--rule)}
-.topbar-in{max-width:none;height:max(calc(43*var(--u)),40px);margin:0;padding:0 calc(225*var(--u));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.topbar.scrolled{transform:translateY(calc(-1 * var(--bar-h)))}
+.cv-bar{display:flex;align-items:center;justify-content:center;gap:.7em;height:var(--bar-h);margin:0;padding:0 16px;background:#D63D29;color:#fff;
+  font-size:max(calc(15.5*var(--u)),12.5px);line-height:1.2;letter-spacing:-.005em;white-space:nowrap;overflow:hidden}
+.cv-bar a{display:inline-flex;align-items:center;min-height:var(--bar-h);color:#fff;font-weight:500;letter-spacing:.01em;text-transform:uppercase;
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.cv-bar a:hover{text-decoration-thickness:2px}
+.cv-bar a:focus-visible{outline:2px solid #fff;outline-offset:-2px;border-radius:3px}
+.topbar-in{max-width:none;width:min(100%,calc(1514*var(--u)));height:var(--nav-h);margin:0 auto;padding:0 calc(110*var(--u));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
 .topbar nav{margin:0}
-.logo{justify-self:start;gap:calc(12*var(--u));color:var(--ink)}
-.logo svg{width:max(calc(34*var(--u)),28px);height:max(calc(34*var(--u)),28px);transition:transform .8s var(--ease)}
+.logo{justify-self:start;gap:max(calc(10*var(--u)),8px);color:#000}
+.logo svg{width:max(calc(31*var(--u)),26px);height:max(calc(31*var(--u)),26px);transition:transform .8s var(--ease)}
 .logo:hover svg{transform:rotate(-8deg) scale(1.05)}
-.logo-word{font-family:var(--sans);font-weight:500;letter-spacing:-.0154em;font-size:max(calc(18.49*var(--u)),16px);color:var(--ink)}
-.topbar .logo-word{display:inline-block;color:#fff;font-variation-settings:"opsz" 32;transform:translateY(calc(1*var(--u)));text-shadow:0 calc(1*var(--u)) calc(10*var(--u)) rgba(0,0,0,.3);transition:color .3s}
-.topbar.scrolled .logo-word{color:var(--ink);text-shadow:none}
-.nav-links{gap:calc(50*var(--u))}
-.nav-links a.pill{display:inline-flex;align-items:center;min-height:40px;padding:0;border-radius:6px;background:none;color:#fff;font-size:max(calc(21.69*var(--u)),15px);font-weight:400;letter-spacing:-.0115em;line-height:1.2;
-  text-shadow:0 calc(1*var(--u)) calc(12*var(--u)) rgba(0,0,0,.32);transition:opacity .18s ease,color .3s}
-.nav-links a.pill:hover{opacity:.72;color:#fff;background:none}
-.topbar.scrolled .nav-links a.pill{color:var(--text);text-shadow:none}
-.topbar.scrolled .nav-links a.pill:hover{opacity:1;color:var(--ink)}
+.logo-word{font-family:var(--sans);font-weight:600;letter-spacing:-.025em;font-size:max(calc(23*var(--u)),18px);color:#1D1D1F}
+.nav-links{gap:calc(32*var(--u))}
+.nav-links a.pill{display:inline-flex;align-items:center;min-height:40px;padding:0;border-radius:6px;background:none;color:#3A3C40;font-size:max(calc(16.5*var(--u)),14px);font-weight:400;letter-spacing:-.01em;line-height:1.2;transition:color .15s}
+.nav-links li:first-child a.pill{color:#000;font-weight:600}
+.nav-links a.pill:hover{color:#000;background:none}
 .top-right{justify-self:end}
-.topbar .btn-top{display:inline-flex;align-items:center;justify-content:center;height:max(calc(43*var(--u)),40px);min-height:0;min-width:calc(140*var(--u));padding:0 calc(18*var(--u));border-radius:calc(12*var(--u));
-  background:linear-gradient(180deg,#3d3d3f 0%,#1d1d20 100%);color:#fff;font-size:max(calc(15.7*var(--u)),14px);font-weight:520;letter-spacing:-.0127em;
-  box-shadow:inset 0 calc(1*var(--u)) 0 rgba(255,255,255,.1),0 calc(2*var(--u)) calc(14*var(--u)) rgba(0,0,0,.28);transition:filter .15s,transform .15s}
-.topbar .btn-top:hover{background:linear-gradient(180deg,#3d3d3f 0%,#1d1d20 100%);filter:brightness(1.16);transform:none;box-shadow:inset 0 calc(1*var(--u)) 0 rgba(255,255,255,.1),0 calc(2*var(--u)) calc(14*var(--u)) rgba(0,0,0,.28)}
+.topbar .btn-top{display:inline-flex;align-items:center;justify-content:center;height:max(calc(38*var(--u)),36px);min-height:0;padding:0 max(calc(17*var(--u)),14px);border-radius:max(calc(10*var(--u)),8px);
+  background:#F1F1F2;color:#000;font-size:max(calc(16*var(--u)),14px);font-weight:500;letter-spacing:-.01em;box-shadow:inset 0 0 0 1px #E2E2E5;transition:background-color .15s,box-shadow .15s}
+.topbar .btn-top:hover{background:#E8E8EA;transform:none;box-shadow:inset 0 0 0 1px #D8D8DC}
 .topbar .btn-top:active{transform:translateY(1px)}
-/* Fastshot's phone burger: a 38px glass square with two bars */
-.burger{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
-.burger span{left:calc(50% - 8.5px);right:auto;width:17px;background:#fff}
-.burger span:nth-child(1){top:13px}.burger span:nth-child(2){display:none}.burger span:nth-child(3){top:23px}
-.burger[aria-expanded="true"] span:nth-child(1),.burger.is-x span:nth-child(1){top:18px;transform:rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(3),.burger.is-x span:nth-child(3){top:18px;transform:rotate(-45deg)}
-.topbar.scrolled .burger{background:rgba(22,18,46,.06);box-shadow:inset 0 0 0 1px var(--rule)}
-.topbar.scrolled .burger span{background:var(--ink)}
-/* the phone menu: Fastshot's dark glass sheet, dropping in over the top bar */
-.overlay{inset:max(10px,env(safe-area-inset-top)) 12px auto 12px;height:auto;max-height:calc(100dvh - 24px);overflow:auto;padding:10px 14px 14px;border-radius:16px;color:#fff;
-  background:rgba(24,24,27,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 24px 60px -20px rgba(0,0,0,.6);
+.burger{width:40px;height:40px;border-radius:10px;background:#F1F1F2;box-shadow:inset 0 0 0 1px #E2E2E5}
+.burger span{left:calc(50% - 8.5px);right:auto;width:17px;background:#000}
+.burger span:nth-child(1){top:14px}.burger span:nth-child(2){display:none}.burger span:nth-child(3){top:24px}
+.burger[aria-expanded="true"] span:nth-child(1),.burger.is-x span:nth-child(1){top:19px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(3),.burger.is-x span:nth-child(3){top:19px;transform:rotate(-45deg)}
+/* the phone menu: a white sheet that drops in over the top bar */
+.overlay{inset:max(10px,env(safe-area-inset-top)) 12px auto 12px;height:auto;max-height:calc(100dvh - 24px);overflow:auto;padding:10px 14px 14px;border-radius:16px;color:#000;
+  background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 24px 60px -20px rgba(0,0,0,.32);
   transform:translateY(-6px);transition:opacity .25s ease,transform .32s cubic-bezier(.4,0,.2,1),visibility 0s linear .32s}
 .overlay.open{transform:none;transition:opacity .25s ease,transform .32s cubic-bezier(.4,0,.2,1),visibility 0s}
-.overlay-top{padding:0 0 8px 4px;border-bottom-color:rgba(255,255,255,.09)}
-.overlay .logo-word.big{color:#fff;font-size:1.1rem}
+.overlay-top{padding:0 0 8px 4px;border-bottom-color:#ECECEE}
+.overlay .logo-word.big{color:#000;font-size:1.1rem}
 .overlay ul{flex:none;justify-content:flex-start;gap:0;padding:4px 0 14px}
-.overlay li a{padding:13px 4px;font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:-.005em;color:#fff;border-bottom-color:rgba(255,255,255,.08);transition:opacity .18s}
-.overlay li a:hover{opacity:.72;color:#fff}
-.overlay-foot .btn-white{min-height:40px;padding:0 1em;border-radius:11px;font-size:15px}
+.overlay li a{padding:13px 4px;font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:-.005em;color:#000;border-bottom-color:#F0F0F2;transition:opacity .18s}
+.overlay li a:hover{opacity:.7;color:#000}
+.overlay-foot .btn-white{min-height:44px;padding:0 1em;border-radius:999px;background:#000;color:#fff;font-size:15px}
+.overlay-foot .btn-white:hover{background:#1c1c1e;box-shadow:none}
 
-/* ---------- headline: Fastshot's one quiet white line ---------- */
-.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:100%;max-width:none;margin:0;padding:0 0 calc(4*var(--vu))}
-.hero-head{position:relative;text-align:center;padding:0}
-.h-display{margin:0;max-width:none;font-family:var(--sans);font-weight:410;font-variation-settings:"opsz" 32;font-size:max(calc(36.25*var(--u)),24px);line-height:1.1;letter-spacing:.0018em;color:#fff;
-  text-shadow:0 calc(2*var(--u)) calc(22*var(--u)) rgba(0,0,0,.3),0 1px 3px rgba(0,0,0,.22);text-wrap:balance}
+/* ---------- headline: two centred lines, then a two-line subline ---------- */
+.hero{flex:none;display:flex;flex-direction:column;align-items:center;gap:0;width:100%;max-width:none;margin:0;padding:0}
+.hero-head{position:relative;text-align:center;padding:0;margin-top:calc(34*var(--u))}
+.h-display{margin:0;max-width:none;font-family:var(--sans);font-weight:500;font-size:max(calc(66*var(--u)),30px);line-height:1.08;letter-spacing:-.045em;color:#000;text-wrap:balance}
+.h-display .ln{display:block;overflow:hidden;padding:0 .05em .1em;margin:0 -.05em -.1em}
+.h-display .ln>span{display:inline-block}
+.cv-sub{margin:calc(14*var(--u)) auto 0;max-width:calc(700*var(--u));font-size:max(calc(21*var(--u)),15px);line-height:1.42;letter-spacing:-.012em;color:#3A3C40;text-wrap:balance}
 
-/* ---------- the prompt box: Fastshot's card, 708 x 143. One text line near the top (33u down), one toolbar near the
-   bottom (92u down): three chips on the left; the small label, the paperclip and the send circle placed exactly ---------- */
-.hero-card{position:relative;width:var(--card-w);max-width:100%;margin:calc(51*var(--vu)) calc(3*var(--u)) 0 0}
-.studio{position:relative;display:block;max-width:none;margin:0}
-/* Fastshot has one prompt box: the live preview card stays in the page (its script only runs when it's visible) but isn't shown */
+/* ---------- the prompt box sits where Corvana's button is: a white card in a glass ring, over the pixel heartbeat ---------- */
+.hero-card{position:relative;width:calc(814*var(--u));max-width:calc(100vw - 32px);margin:calc(28*var(--u)) 0 0}
+.cv-beat{position:absolute;z-index:0;left:50%;top:calc(50% - calc(71*var(--u)));width:calc(1514*var(--u));height:calc(150*var(--u));transform:translateX(-50%);pointer-events:none}
+.cv-beat svg{display:block;width:100%;height:100%;overflow:visible}
+.cv-beat .b-narrow{display:none}
+.cv-beat rect{opacity:.58}
+html.motion-on .cv-beat rect{animation:cv-sweep 3.2s linear infinite;animation-delay:calc(var(--t) * 2.2s)}
+@keyframes cv-sweep{0%{opacity:1}10%{opacity:1}45%{opacity:.58}100%{opacity:.58}}
+.studio{position:relative;z-index:1;display:block;max-width:none;margin:0}
+/* one prompt box: the old live preview card stays in the page but isn't shown */
 .studio-r,.studio-top{display:none}
 .studio-l{position:relative;min-width:0}
-.composer-shell{margin:0}
-.composer{position:relative;border-radius:calc(26*var(--u));padding:0;color:#f4f4f5;
-  background:rgba(41,41,43,.955);-webkit-backdrop-filter:blur(calc(26*var(--u))) saturate(112%);backdrop-filter:blur(calc(26*var(--u))) saturate(112%);
-  box-shadow:inset 0 0 0 1px rgba(214,228,255,.14),0 calc(22*var(--u)) calc(60*var(--u)) rgba(0,0,0,.3);transition:box-shadow .25s ease}
-.composer:focus-within{box-shadow:inset 0 0 0 1px rgba(248,178,133,.5),0 calc(22*var(--u)) calc(60*var(--u)) rgba(0,0,0,.3)}
-.cform{position:relative;height:var(--card-h)}
-/* the text line: one field at a time (job title, job posting or resume), chosen with the chips */
-.cform .tabpanel{position:absolute;top:calc(33*var(--u));left:calc(27*var(--u));right:calc(24*var(--u));margin:0;font-size:var(--field-fs)}
+.composer-shell{margin:0;padding:max(calc(7*var(--u)),5px);border-radius:calc(max(calc(22*var(--u)),16px) + max(calc(7*var(--u)),5px));background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.07),0 calc(14*var(--u)) calc(34*var(--u)) calc(-8*var(--u)) rgba(0,0,0,.16),0 calc(2*var(--u)) calc(6*var(--u)) rgba(0,0,0,.05)}
+.composer{position:relative;border:0;border-radius:max(calc(22*var(--u)),16px);padding:0;color:#000;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.09),0 1px 2px rgba(0,0,0,.05);transition:box-shadow .2s ease}
+.composer:focus-within{box-shadow:0 0 0 1px rgba(122,92,240,.6),0 0 0 4px rgba(122,92,240,.14)}
+.cform{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:8px;height:max(calc(128*var(--u)),102px);padding:max(calc(18*var(--u)),12px) max(calc(14*var(--u)),10px) max(calc(13*var(--u)),10px) max(calc(22*var(--u)),14px)}
+/* one field at a time (job title, job posting or resume), chosen with the tabs */
+.cform .tabpanel{position:static;margin:0;font-size:var(--field-fs)}
 .cform .title-row{display:block;margin:0;padding:0;border:0;color:inherit}
 .cform .title-row .title-ic{display:none}
 .cform .title-row input,.cform .tabpanel textarea{display:block;width:100%;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:none;
-  font:inherit;font-size:var(--field-fs);font-weight:400;line-height:1.35;letter-spacing:.007em;color:#f4f4f5}
+  font:inherit;font-size:var(--field-fs);font-weight:400;line-height:1.35;letter-spacing:-.005em;color:#000}
 .cform .title-row input{height:1.35em}
-.cform .tabpanel textarea{height:calc(49*var(--u));min-height:2.7em;max-height:none;resize:none;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.cform .tabpanel textarea{height:2.7em;min-height:0;max-height:none;resize:none;overflow:auto;scrollbar-width:thin;scrollbar-color:#D4D4D8 transparent}
 .cform .tabpanel textarea:focus{background:none;box-shadow:none}
-.cform .title-row input::placeholder,.cform .tabpanel textarea::placeholder{color:#9a9b9e;font-weight:400;opacity:1}
+.cform .title-row input::placeholder,.cform .tabpanel textarea::placeholder{color:#6B6D72;font-weight:400;opacity:1}
 .cform .title-row input[aria-invalid="true"],.cform .tabpanel textarea[aria-invalid="true"]{border:0;box-shadow:none}
-.cform [aria-invalid="true"]::placeholder{color:#ffb4bb}
+.cform [aria-invalid="true"]::placeholder{color:#B4232F}
 /* a missing field is explained just under the box */
-.cform .field-err{position:absolute;z-index:5;left:calc(-27*var(--u));right:calc(-24*var(--u));top:calc(var(--card-h) - 33*var(--u) + 10px);margin:0;padding:8px 12px;border-radius:10px;
-  background:#fff1f2;color:#9f1239;font-size:13px;font-weight:600;line-height:1.35;box-shadow:0 8px 24px -10px rgba(0,0,0,.4)}
-/* an uploaded file sits on the text line */
-.cform #panelResume:has(.file-pill:not([hidden])){top:calc(20*var(--u))}
-.cform .file-pill{margin:0 0 4px;padding:3px 4px 3px 10px;min-height:0;font-size:12px;background:rgba(255,255,255,.08);color:#f4f4f5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.cform .file-pill:not([hidden])~textarea{height:calc(49*var(--u) - 12px)}
-/* the toolbar: 30u tall, 19u from the card's left edge */
-.cform .tools{position:absolute;left:calc(19*var(--u));right:calc(-1*var(--u));top:calc(92*var(--u));height:var(--chip-h);display:flex;align-items:center;gap:0;margin:0;padding:0;border:0}
-.tools .chips{display:flex;align-items:center;gap:max(calc(5.5*var(--u)),5px);height:100%;flex:none;min-width:0}
-.controls .tabs{display:flex;gap:max(calc(5.5*var(--u)),5px);margin:0;padding:0;border-radius:0;background:none;width:auto;flex:none}
-.tools .tab{display:inline-flex;align-items:center;height:var(--chip-h);min-height:0;padding:0 max(calc(11*var(--u)),9px);gap:max(calc(3.8*var(--u)),4px);border-radius:max(calc(9*var(--u)),7px);
-  font-size:var(--chip-fs);font-weight:500;line-height:1;color:#b1b1b5;white-space:nowrap;
-  background:linear-gradient(180deg,rgba(255,255,255,.088) 0%,rgba(255,255,255,.05) 45%,rgba(255,255,255,.038) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
-  transition-property:color,transform;transition-duration:.15s}
-.tools .tab:hover{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.07));color:#c8c8cb}
-.tools .tab[aria-selected="true"]{color:#ededf0;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.08));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.cform .field-err{position:absolute;z-index:5;left:0;right:0;top:calc(100% + max(calc(7*var(--u)),5px) + 10px);margin:0;padding:8px 12px;border-radius:10px;
+  background:#FFF1F2;color:#9F1239;font-size:13px;font-weight:600;line-height:1.35;box-shadow:0 0 0 1px #FECDD3,0 8px 24px -12px rgba(0,0,0,.25)}
+.cform .file-pill{margin:0 0 4px;padding:3px 4px 3px 10px;min-height:0;font-size:12px;background:#F4F4F5;color:#000;box-shadow:inset 0 0 0 1px #E4E4E7}
+.cform .file-pill:not([hidden])~textarea{height:1.35em}
+/* the toolbar: three tabs left; the paperclip and Corvana's black pill right */
+.cform .tools{position:static;display:flex;align-items:center;gap:10px;height:auto;margin:0;padding:0;border:0}
+.tools .chips{display:flex;align-items:center;flex:none;min-width:0;height:auto}
+.controls .tabs{display:flex;gap:max(calc(6*var(--u)),5px);margin:0;padding:0;border-radius:0;background:none;width:auto;flex:none}
+.tools .tab{display:inline-flex;align-items:center;height:var(--chip-h);min-height:0;padding:0 max(calc(12*var(--u)),9px);gap:max(calc(6*var(--u)),5px);border-radius:max(calc(10*var(--u)),8px);
+  font-size:var(--chip-fs);font-weight:500;line-height:1;color:#3A3C40;white-space:nowrap;background:#F4F4F5;box-shadow:inset 0 0 0 1px #E6E6E9;
+  transition-property:color,background-color,box-shadow,transform;transition-duration:.15s}
+.tools .tab:hover{background:#ECECEF;color:#000}
+.tools .tab[aria-selected="true"]{color:#5B3DE0;background:linear-gradient(180deg,#F1EDFE,#E8E2FD);box-shadow:inset 0 0 0 1px #DCD3FC}
 .tools .tab:active{transform:scale(.96)}
-.tab-ic{width:max(calc(12*var(--u)),11px);height:auto;flex:none}
-.tab.done .tab-ic{color:#86e3b6}
-/* the right cluster is placed, not centred: Fastshot's label sits low beside the chip text, the send hangs 7u below the chips */
-.cform .tools .right{position:absolute;inset:0;display:block;margin:0;pointer-events:none}
-.cform .tools .right>*{position:absolute;pointer-events:auto}
-.model{right:calc(113.7*var(--u));top:calc(15.5*var(--u));flex:none;display:inline-flex;align-items:center;height:auto;margin:0;padding:0;border:0;border-radius:4px;background:none;
-  color:#a6a6aa;font:inherit;font-size:var(--model-fs);font-weight:400;line-height:1;white-space:nowrap;cursor:pointer;transition:color .15s}
-.model::after{content:"";position:absolute;inset:-10px -6px}
-.model:hover{color:#fff}
-.attach{right:calc(71.06*var(--u));top:calc(10.14*var(--u));flex:none;display:inline-flex;width:var(--att);height:var(--att);margin:0;color:#a9aaad;cursor:pointer;transition:color .15s}
+.tab-ic{width:max(calc(14*var(--u)),12px);height:auto;flex:none}
+.tab.done .tab-ic{color:#0B8A5F}
+.cform .tools .right{position:static;display:flex;align-items:center;gap:max(calc(14*var(--u)),10px);margin:0 0 0 auto;pointer-events:auto}
+.cform .tools .right>*{position:relative}
+.attach{flex:none;display:inline-flex;width:var(--att);height:var(--att);margin:0;color:#5E6064;cursor:pointer;transition:color .15s}
 .attach::after{content:"";position:absolute;inset:-11px}
 .attach svg{width:100%;height:100%}
-.attach:hover{color:#fff}
-.attach:focus-within{outline:2px solid #f8b285;outline-offset:4px}
-.send{right:calc(15*var(--u));top:calc(2*var(--u));flex:none;margin:0;border-radius:50%}
+.attach:hover{color:#000}
+.attach:focus-within{outline:2px solid #7A5CF0;outline-offset:4px;border-radius:4px}
+.send{flex:none;margin:0;border-radius:999px}
 .send::after{content:"";position:absolute;inset:-4px}
-.send-inner{width:var(--send-d);height:var(--send-d);min-height:0;padding:0;justify-content:center;border-radius:50%;color:#fff;
-  background:linear-gradient(163deg,#fbbc94 0%,#f49d70 46%,#e88654 100%);box-shadow:0 calc(3*var(--u)) calc(12*var(--u)) rgba(210,110,60,.34);transition-property:filter,box-shadow;transition-duration:.15s}
-.send-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.send-arrow{width:max(calc(11.66*var(--u)),12px);height:auto;flex:none}
-.send:hover .send-inner{background:linear-gradient(163deg,#fbbc94 0%,#f49d70 46%,#e88654 100%);filter:brightness(1.07)}
-.send:active{transform:scale(.95)}
-.send:focus-visible{outline:2px solid #f8b285;outline-offset:3px}
-.send.go .send-inner{box-shadow:0 calc(3*var(--u)) calc(12*var(--u)) rgba(210,110,60,.34),0 0 0 3px rgba(251,188,148,.3)}
-.composer :focus-visible{outline-color:#f8b285}
-.composer .working{min-height:0;padding:max(calc(22*var(--u)),18px) max(calc(26*var(--u)),18px);color:#f4f4f5}
-.working-note{color:#a6a6aa}
-.pulse{background:#f49d70}
-.steps li{color:#a6a6aa}
-.steps li.on{color:#fff}
-.steps li.on::before{box-shadow:inset 0 0 0 2px #fbbc94}
-.composer .working-top{color:#fff}
-.steps li::before{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
-.steps li.ok{color:#d4d4d8}
-/* live preview: a white card with colour accents */
-.machine{flex:1;display:flex;flex-direction:column;margin:38px 0 0}
-.m-card{flex:1;display:flex;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 0 0 1px var(--rule),0 30px 70px -34px rgba(91,61,245,.4)}
-.m-stage{flex:1}
-.m-foot{background:var(--mist)}
-.m-live{background:var(--mint);box-shadow:0 0 0 4px rgba(52,211,153,.25)}
-.m-score{right:14px;top:-44px;width:112px;height:112px;box-shadow:0 18px 36px -16px rgba(91,61,245,.45),0 0 0 1px var(--rule)}
-.m-score svg{inset:9px;width:94px;height:94px}
-.m-num{font-size:1.6rem}
-.m-lbl{bottom:-22px;color:var(--muted)}
-.m-ring{stroke:url(#mRingGrad)}
-.m-ring-bg{stroke:#ece9f7}
-.m-pill{box-shadow:0 10px 24px -10px rgba(22,18,46,.4)}
-.m-pill-a{--tilt:-6deg;left:22px;top:auto;bottom:-24px;background:var(--sun);color:var(--ink)}
-.m-pill-b{--tilt:6deg;right:24px;bottom:-24px;background:var(--sky);color:var(--ink)}
-.kw.lit{background:#fff0b3;color:#5c3d00}
-.m-after .m-tag,.m-you-row .m-tag{background:var(--blue-wash);color:var(--blue-deep)}
-.m-chip{background:#d7f8e9;color:#06603c}
-.m-scan{background:linear-gradient(90deg,transparent,rgba(139,92,246,.3),transparent)}
-.m-head{padding-right:136px}
-.m-stage{padding-top:46px}
+.send-inner{display:inline-flex;align-items:center;justify-content:center;gap:max(calc(8*var(--u)),6px);height:var(--send-h);min-height:0;padding:0 max(calc(18*var(--u)),14px) 0 max(calc(21*var(--u)),16px);border-radius:999px;
+  color:#fff;background:#000;font-size:var(--send-fs);font-weight:500;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 calc(6*var(--u)) calc(16*var(--u)) calc(-6*var(--u)) rgba(0,0,0,.5);transition-property:transform,box-shadow,background-color;transition-duration:.15s}
+.send-label{position:static;width:auto;height:auto;margin:0;overflow:visible;clip:auto;white-space:nowrap}
+.send-arrow{order:2;width:max(calc(14*var(--u)),13px);height:auto;flex:none;transform:rotate(90deg)}
+.send:hover .send-inner{background:#1C1C1E;transform:translateY(-1px)}
+.send:active{transform:none}
+.send:active .send-inner{transform:scale(.98)}
+.send:focus-visible{outline:2px solid #7A5CF0;outline-offset:3px}
+.send.go .send-inner{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 calc(6*var(--u)) calc(16*var(--u)) calc(-6*var(--u)) rgba(0,0,0,.5),0 0 0 3px rgba(248,83,63,.3)}
+.composer :focus-visible{outline-color:#7A5CF0}
+/* the working state replaces the fields while Shortlist writes */
+.composer .working{min-height:max(calc(128*var(--u)),104px);padding:max(calc(20*var(--u)),16px) max(calc(24*var(--u)),16px);color:#000}
+.composer .working-top{color:#000}
+.working-note{color:#5E6064}
+.pulse{background:#F8533F}
+.steps li{color:#5E6064}
+.steps li.on{color:#000}
+.steps li.ok{color:#3A3C40}
+.steps li::before{box-shadow:inset 0 0 0 1.5px #D4D4D8}
+.steps li.on::before{box-shadow:inset 0 0 0 2px #7A5CF0}
 
-/* the usage details: a small dark panel that opens above the count in the caption */
-.proof>.usage{position:absolute;z-index:6;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(440px,92vw);margin:0;padding:12px 14px;border-radius:16px;text-align:left;color:#c8c8cb;font-size:.8rem;
-  background:rgba(41,41,43,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1px rgba(214,228,255,.14),0 22px 50px -12px rgba(0,0,0,.55)}
-.usage-ic{color:#fbbc94}
-.usage-num,.usage-reset b,.pass-box label{color:#fff}
-.usage-reset{color:#b4b4b8}
-.usage-bar{height:4px;background:rgba(255,255,255,.12)}
-.usage-bar i{background:linear-gradient(90deg,#fbbc94,#e88654)}
-.usage .link-btn{color:#f8b285}
-.usage .link-btn:focus-visible,.usage .pass-go:focus-visible{outline-color:#f8b285}
-.usage .pass-go{background:linear-gradient(180deg,#3d3d3f,#1d1d20);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-.pass-msg{color:#b4b4b8}
-.pass-msg.bad{color:#ffb4bb}
-.pass-msg.ok{color:#a7f3d0}
-.hero-under{width:var(--card-w);max-width:100%;margin:12px auto 0;text-align:left}
-.hero-under .form-err{background:#fff1f2;color:#9f1239}
-.hero-under .apps-link a{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-/* the foot: where Fastshot says "Built by engineers from" over three white logos */
-.proof{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:calc(52.3*var(--vu));padding:0;text-align:center}
-.proof-cap{margin:0;max-width:none;color:rgba(255,255,255,.95);font-size:max(calc(14.01*var(--u)),12.5px);font-weight:480;font-variation-settings:"opsz" 32;letter-spacing:.0065em;line-height:1.45;
-  text-shadow:0 calc(1*var(--u)) calc(12*var(--u)) rgba(0,0,0,.35);text-wrap:balance}
+/* ---------- under the box: Try an example, the rewrite count and the privacy line ---------- */
+.cv-cap-wrap{position:relative;z-index:6;width:calc(800*var(--u));max-width:calc(100vw - 32px);margin:max(calc(14*var(--u)),10px) 0 0;text-align:center}
+.proof-cap{margin:0;max-width:none;color:#5E6064;font-size:max(calc(14.5*var(--u)),12.5px);font-weight:400;letter-spacing:-.005em;line-height:1.5;text-wrap:balance}
 .proof-cap a,.cap-btn{color:inherit;text-decoration:none}
-.proof-cap a:hover,.cap-btn:hover{text-decoration:underline;text-underline-offset:3px}
-.cap-btn{display:inline;padding:0;border:0;background:none;font:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
-.cap-btn[aria-expanded="true"]{text-decoration:underline;text-underline-offset:3px}
+.proof-cap a:hover,.cap-btn:hover{color:#000;text-decoration:underline;text-underline-offset:3px}
+.cap-btn,.cap-ex{display:inline;padding:0;border:0;background:none;font:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
+.cap-btn[aria-expanded="true"]{color:#000;text-decoration:underline;text-underline-offset:3px}
 .cap-btn[hidden],.cap-sep[hidden]{display:none}
-.proof .trust{display:flex;flex-wrap:wrap;margin:0;justify-content:center;gap:max(calc(14*var(--u)),10px) calc(62*var(--u));color:#fff;font-size:max(calc(19*var(--u)),15px);font-weight:600;letter-spacing:-.02em;
-  filter:drop-shadow(0 calc(1*var(--u)) calc(10*var(--u)) rgba(0,0,0,.3))}
-.proof .trust li::before{content:none}
+.cap-ex{position:relative;color:#5B3DE0;font-weight:500}
+.cap-ex::after{content:"";position:absolute;inset:-12px -6px}
+.cap-ex:hover{text-decoration:underline;text-underline-offset:3px}
+.cap-ex:focus-visible,.cap-btn:focus-visible{outline:2px solid #7A5CF0;outline-offset:3px;border-radius:3px}
+/* the usage details: a small white panel that opens under the count */
+.cv-cap-wrap>.usage{position:absolute;z-index:6;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(440px,92vw);margin:0;padding:12px 14px;border-radius:16px;text-align:left;
+  color:#3A3C40;font-size:.8rem;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 22px 50px -16px rgba(0,0,0,.3)}
+.usage-ic{color:#F8533F}
+.usage-num,.usage-reset b,.pass-box label{color:#000}
+.usage-reset{color:#5E6064}
+.usage-bar{height:4px;background:#ECECEE}
+.usage-bar i{background:linear-gradient(90deg,#F8533F,#7A5CF0)}
+.usage .link-btn{color:#5B3DE0}
+.usage .link-btn:focus-visible,.usage .pass-go:focus-visible{outline-color:#7A5CF0}
+.usage .pass-go{background:#000;box-shadow:none}
+.pass-msg{color:#5E6064}
+.pass-msg.bad{color:#B4232F}
+.pass-msg.ok{color:#0B7A55}
+.hero-under{width:calc(800*var(--u));max-width:calc(100vw - 32px);margin:0 auto;text-align:left}
+.hero-under .below-tool{margin:0}
+.hero-under .below-tool>:not([hidden]){margin-top:12px}
+.hero-under .form-err{background:#FFF1F2;color:#9F1239}
+.hero-under .apps-link a{color:#5B3DE0}
 
-/* entrance: Fastshot's, once on load (only when motion is on, which boot.js skips for reduced motion) */
-@keyframes e-settle-down{from{opacity:0;transform:translateY(calc(-5*var(--u)))}to{opacity:1;transform:none}}
-@keyframes e-settle-up{from{opacity:0;transform:translateY(calc(6*var(--u)))}to{opacity:1;transform:none}}
-@keyframes e-mark{from{transform:scale(.9)}to{transform:none}}
-@keyframes e-focus{from{opacity:0;transform:translateY(calc(14*var(--u)));filter:blur(calc(6*var(--u)))}to{opacity:1;transform:none;filter:none}}
-@keyframes e-panel{from{opacity:0;transform:translateY(calc(18*var(--u))) scale(.985)}to{opacity:1;transform:none}}
-@keyframes e-populate{from{opacity:0;transform:translateY(calc(4*var(--u)))}to{opacity:1;transform:none}}
-@keyframes e-send{from{transform:scale(.82)}to{transform:none}}
-/* the entrance plays once: motion.js adds .entered after it (or at the first touch or key press), so a field a chip
-   shows later appears at once instead of fading in again */
-html.motion-on .section-one:not(.entered) .topbar .logo-word{animation:e-settle-down .58s var(--e-soft) .06s both}
-html.motion-on .section-one:not(.entered) .topbar .logo svg{animation:e-mark .62s var(--e-primary) .06s both}
-html.motion-on .section-one:not(.entered) .nav-links li{animation:e-settle-down .5s var(--e-soft) .16s both}
-html.motion-on .section-one:not(.entered) .nav-links li:nth-child(2){animation-delay:.21s}
-html.motion-on .section-one:not(.entered) .nav-links li:nth-child(3){animation-delay:.26s}
-html.motion-on .section-one:not(.entered) .nav-links li:nth-child(4){animation-delay:.31s}
-html.motion-on .section-one:not(.entered) .topbar .top-right{animation:e-settle-down .55s var(--e-soft) .34s both}
-html.motion-on .section-one:not(.entered) .hero-head{animation:e-focus 1s var(--e-primary) .3s both}
-html.motion-on .section-one:not(.entered) .composer{animation:e-panel .9s var(--e-primary) .62s both}
-html.motion-on .section-one:not(.entered) .cform .tabpanel{animation:e-populate .5s var(--e-soft) .88s both}
-html.motion-on .section-one:not(.entered) .tools .chips{animation:e-populate .5s var(--e-soft) .94s both}
-html.motion-on .section-one:not(.entered) .tools .right{animation:e-populate .5s var(--e-soft) 1s both}
-html.motion-on .section-one:not(.entered) .tools .send-inner{animation:e-send .5s var(--e-primary) 1s both}
-html.motion-on .section-one:not(.entered) .proof-cap{animation:e-settle-up .55s var(--e-soft) 1.08s both}
-html.motion-on .section-one:not(.entered) .proof .trust li{animation:e-settle-up .55s var(--e-soft) 1.16s both}
-html.motion-on .section-one:not(.entered) .proof .trust li:nth-child(2){animation-delay:1.22s}
-html.motion-on .section-one:not(.entered) .proof .trust li:nth-child(3){animation-delay:1.28s}
+/* ---------- the panel strip: the laughing loop, the keyword match chart, the recruiter score over the peony ---------- */
+.cv-strip{position:relative;display:grid;grid-template-columns:calc(436.5*var(--u)) calc(425.5*var(--u)) calc(436.5*var(--u));gap:calc(7.5*var(--u));width:calc(1313.5*var(--u));max-width:calc(100vw - 32px);height:calc(429.5*var(--u));margin:calc(20*var(--u)) auto 0;border-radius:calc(16*var(--u));overflow:hidden}
+.cv-panel{position:relative;overflow:hidden;min-width:0;height:100%}
+.cv-person{background:linear-gradient(180deg,#7FE0B0,#BFE3F5)}
+.cv-person .media,.cv-person .still{position:absolute;top:0;height:100%;object-fit:cover}
+.cv-person .media{left:-3.89%;width:107.78%}
+.cv-person .still{left:0;width:100%}
+.cv-metric{display:flex;align-items:center;justify-content:center;background:#EAEAEA}
+.cv-card{position:relative;display:flex;flex-direction:column;width:calc(339*var(--u));min-height:calc(316*var(--u));padding:calc(21*var(--u)) calc(22*var(--u)) calc(15*var(--u));border-radius:calc(14*var(--u));background:#fff;text-align:left;
+  box-shadow:0 0 0 1px rgba(0,0,0,.05),0 calc(8*var(--u)) calc(24*var(--u)) calc(-12*var(--u)) rgba(0,0,0,.18)}
+.cv-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cv-card-t{margin:0;font-size:max(calc(20*var(--u)),13px);font-weight:600;letter-spacing:-.02em;line-height:1.2;color:#000}
+.cv-more{position:relative;display:inline-flex;align-items:center;justify-content:center;width:max(calc(26*var(--u)),20px);height:max(calc(26*var(--u)),20px);border-radius:6px;color:#000}
+.cv-more::after{content:"";position:absolute;inset:-10px}
+.cv-more svg{width:78%;height:78%}
+.cv-more:hover{background:#F4F4F5}
+.cv-more:focus-visible{outline:2px solid #7A5CF0;outline-offset:2px}
+.cv-big{display:flex;align-items:baseline;gap:calc(4*var(--u));margin:calc(14*var(--u)) 0 0;font-size:max(calc(50*var(--u)),30px);font-weight:600;letter-spacing:-.05em;line-height:1;color:#000;font-variant-numeric:tabular-nums}
+.cv-big span{font-size:.4em;font-weight:500;letter-spacing:0}
+.cv-delta{display:flex;align-items:center;gap:calc(8*var(--u));margin:calc(10*var(--u)) 0 0;font-size:max(calc(15*var(--u)),12px);color:#5E6064}
+.cv-chip{display:inline-flex;align-items:center;height:max(calc(26*var(--u)),20px);padding:0 max(calc(10*var(--u)),7px);border-radius:999px;background:linear-gradient(180deg,#F1EDFE,#E8E2FD);color:#5B3DE0;font-size:max(calc(14.5*var(--u)),11.5px);font-weight:600}
+.cv-chart{display:block;width:100%;height:auto;aspect-ratio:2/1;margin-top:calc(12*var(--u));overflow:visible}
+.cv-line{stroke-dasharray:1;stroke-dashoffset:0}
+.cv-dot{transform-box:fill-box;transform-origin:center}
+.cv-note{margin:calc(6*var(--u)) 0 0;font-size:max(calc(11.5*var(--u)),10.5px);color:#5E6064}
+.cv-peony{background:#F8533F}
+.cv-peony-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv-trust{position:absolute;left:50%;top:calc(59*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;width:calc(292*var(--u));min-height:calc(241*var(--u));padding:calc(18*var(--u));border-radius:calc(14*var(--u));transform:translateX(-50%);
+  text-align:center;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(255,255,255,.6),0 calc(10*var(--u)) calc(30*var(--u)) calc(-14*var(--u)) rgba(0,0,0,.35)}
+.cv-trust .cv-card-t{font-size:max(calc(20.5*var(--u)),13px)}
+.cv-big-2{justify-content:center;margin-top:calc(12*var(--u));font-size:max(calc(44.5*var(--u)),28px);font-weight:400;letter-spacing:-.04em}
+.cv-big-2 span{font-size:.45em}
+.cv-wave{display:block;width:calc(164*var(--u));height:calc(40*var(--u));margin:calc(10*var(--u)) auto 0}
+.cv-trust-l{margin:calc(10*var(--u)) 0 0;font-size:max(calc(15.5*var(--u)),12px);color:#3A3C40}
+.cv-files{position:absolute;left:50%;top:calc(309*var(--u));display:flex;align-items:center;gap:calc(12*var(--u));width:calc(292*var(--u));min-height:calc(66.5*var(--u));padding:calc(8*var(--u)) calc(10*var(--u));border-radius:calc(12*var(--u));transform:translateX(-50%);
+  background:#fff;box-shadow:0 calc(10*var(--u)) calc(30*var(--u)) calc(-14*var(--u)) rgba(0,0,0,.35)}
+.cv-ava{display:flex;flex:none}
+.cv-ava i{display:inline-flex;align-items:center;justify-content:center;width:max(calc(44*var(--u)),30px);height:max(calc(46*var(--u)),32px);margin-right:calc(-6*var(--u));border-radius:calc(8*var(--u));font-style:normal;
+  font-size:max(calc(12*var(--u)),9.5px);font-weight:700;letter-spacing:.02em;color:#fff;box-shadow:0 0 0 2px #fff}
+.cv-ava .f-w{background:#2563EB}.cv-ava .f-p{background:#D63D29}.cv-ava .f-a{background:#0B7A55}
+.cv-files-t{display:flex;flex-direction:column;min-width:0;margin-left:calc(6*var(--u));line-height:1.15;text-align:left}
+.cv-files-t b{font-size:max(calc(21*var(--u)),14px);font-weight:600;letter-spacing:-.02em;color:#000}
+.cv-files-t span{margin-top:calc(3*var(--u));font-size:max(calc(12.5*var(--u)),10.5px);color:#3A3C40}
+.cv-dots{display:none}
+
+/* entrance: once on load (only when motion is on, which boot.js skips for reduced motion). motion.js adds .entered after
+   it (or at the first touch or key press), so a field a tab shows later appears at once */
+@keyframes cv-wipe{from{transform:translateY(105%)}to{transform:none}}
+@keyframes cv-up{from{opacity:0;transform:translateY(calc(14*var(--u)))}to{opacity:1;transform:none}}
+@keyframes cv-fade{from{opacity:0}to{opacity:1}}
+@keyframes cv-ring{from{opacity:0;transform:translateY(calc(10*var(--u))) scale(.97)}to{opacity:1;transform:none}}
+@keyframes cv-rise{from{opacity:0;transform:translateY(calc(34*var(--u)))}to{opacity:1;transform:none}}
+@keyframes cv-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes cv-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+html.motion-on .section-one:not(.entered) .cv-bar{animation:cv-fade .5s ease both}
+html.motion-on .section-one:not(.entered) .topbar-in{animation:cv-fade .6s ease .08s both}
+html.motion-on .section-one:not(.entered) .h-display .ln>span{animation:cv-wipe .95s var(--e-primary) .15s both}
+html.motion-on .section-one:not(.entered) .h-display .ln:nth-child(2)>span{animation-delay:.27s}
+html.motion-on .section-one:not(.entered) .cv-sub{animation:cv-up .7s var(--e-soft) .45s both}
+html.motion-on .section-one:not(.entered) .composer-shell{animation:cv-ring .8s var(--e-primary) .58s both}
+html.motion-on .section-one:not(.entered) .cv-beat{animation:cv-fade 1s ease .7s both}
+html.motion-on .section-one:not(.entered) .cv-cap-wrap{animation:cv-up .6s var(--e-soft) .85s both}
+html.motion-on .section-one:not(.entered) .cv-panel{animation:cv-rise .9s var(--e-primary) .8s both}
+html.motion-on .section-one:not(.entered) .cv-panel:nth-child(2){animation-delay:.9s}
+html.motion-on .section-one:not(.entered) .cv-panel:nth-child(3){animation-delay:1s}
+html.motion-on .section-one:not(.entered) .cv-line-c{animation:cv-draw 1.3s var(--e-primary) 1.2s both}
+html.motion-on .section-one:not(.entered) .cv-line-v{animation:cv-draw 1.3s var(--e-primary) 1.35s both}
+html.motion-on .section-one:not(.entered) .cv-dot{animation:cv-pop .45s var(--e-primary) 2.05s both}
 
 /* ---------- the colour panels below ---------- */
 .result,.apps,.section-two,.plain,.s-cta{position:relative;isolation:isolate;margin:clamp(10px,1.2vw,16px) clamp(8px,1.2vw,16px) 0;border-radius:clamp(24px,3vw,40px)}
@@ -490,72 +501,84 @@ html.appear-all [data-appear],html.appear-all .split .w>span{opacity:1!important
   .legal{margin-top:28px;padding-top:16px;font-size:.76rem}
 }
 
-/* ---------- Fastshot's tablet layout (768 to 1180 wide, at least 600 tall): fluid, nav and toolbar on one row ---------- */
-@media (min-width:768px) and (max-width:1180px) and (min-height:600px){
-  .section-one{--u:1px;--pad-t:clamp(24px,3.4vh,44px);--pad-x:clamp(28px,4.2vw,60px);
-    --field-fs:clamp(12.5px,1.35vw,14px);--chip-fs:clamp(11px,1.12vw,12.5px);--model-fs:clamp(11px,1.12vw,12.5px);--chip-h:clamp(29px,3.4vh,34px);--send-d:clamp(32px,3.5vw,38px);--att:18px}
-  .section-one>.page{padding:calc(var(--pad-t) + 43px) var(--pad-x) clamp(26px,4.4vh,56px)}
-  .topbar{padding-top:var(--pad-t)}
-  .topbar-in{padding:0 var(--pad-x)}
-  .nav-links{gap:clamp(16px,2.8vw,50px)}
-  .nav-links a.pill{font-size:clamp(15px,1.9vw,21.69px)}
-  .topbar .btn-top{min-width:0;padding:0 16px;font-size:15px}
-  .h-display{font-size:clamp(27px,4.3vw,44px);line-height:1.12}
-  .hero-card,.hero-under{width:min(100%,clamp(516px,74vw,760px))}
-  .hero-card{margin-right:0}
-  .composer{border-radius:clamp(17px,2.1vw,26px)}
-  .cform{height:auto;display:flex;flex-direction:column;gap:clamp(20px,3.2vh,44px);padding:clamp(15px,1.9vw,24px)}
-  .cform .tabpanel{position:static}
-  .cform .tabpanel textarea{height:3.4em}
-  .cform .field-err{left:0;right:0;top:calc(100% + 10px)}
-  .cform .tools{position:static;height:auto;flex-wrap:wrap;gap:clamp(10px,1.4vw,18px)}
-  .tools .chips,.controls .tabs{flex-wrap:nowrap;gap:clamp(6px,.85vw,10px)}
-  .tools .tab{padding:0 clamp(7px,1vw,13px)}
-  .cform .tools .right{position:static;display:flex;align-items:center;margin-left:auto;gap:0}
-  .cform .tools .right>*:not(.sr-only){position:relative;top:auto;right:auto}
-  .attach{margin-left:clamp(9px,1.4vw,20px)}
-  .send{margin-left:clamp(9px,1.3vw,18px)}
-  .proof{gap:clamp(15px,2.5vh,30px)}
+/* ---------- Corvana's compact layout (1024 wide or less, or portrait): real pixels, the box full width, the heartbeat as
+   a band above it, and the panels as a strip you swipe, with dots ---------- */
+@media (max-width:1024px),(orientation:portrait){
+  .section-one{--u:1px;--bar-h:34px;--nav-h:58px;--field-fs:16px;--chip-fs:13px;--chip-h:36px;--send-h:44px;--send-fs:15px;--att:20px;--pad-x:clamp(16px,4.6vw,40px)}
+  .section-one>.page{justify-content:flex-start;padding:calc(var(--bar-h) + var(--nav-h)) 0 max(22px,env(safe-area-inset-bottom))}
+  .cv-bar{font-size:12.5px;gap:.5em}
+  .topbar-in{width:100%;padding:0 max(var(--pad-x),env(safe-area-inset-right)) 0 max(var(--pad-x),env(safe-area-inset-left));grid-template-columns:auto 1fr auto}
+  .nav-links{gap:clamp(14px,2.6vw,28px)}
+  .hero{padding:0 var(--pad-x)}
+  .hero-head{margin-top:clamp(22px,4.2vh,48px)}
+  .h-display{font-size:clamp(32px,8.4vw,60px);line-height:1.06;letter-spacing:-.04em}
+  .h-display .ln,.h-display .ln>span{display:inline;overflow:visible;padding:0;margin:0}
+  .cv-sub{max-width:34em;margin-top:12px;font-size:clamp(15px,2.3vw,19px);line-height:1.5}
+  .hero-card{width:100%;max-width:640px;margin:0}
+  .cv-beat{position:relative;left:auto;top:auto;transform:none;width:calc(100% + 2 * var(--pad-x));max-width:none;height:clamp(54px,9vw,80px);margin:8px calc(-1 * var(--pad-x)) 4px}
+  .cv-beat .b-wide{display:none}
+  .cv-beat .b-narrow{display:block}
+  .composer-shell{padding:5px;border-radius:25px}
+  .composer{border-radius:20px}
+  .cform{height:auto;gap:14px;padding:15px 12px 12px 14px}
+  .cform .tabpanel textarea{height:4.05em}
+  .cform .tools{flex-direction:column;align-items:stretch;gap:12px}
+  .controls .tabs{flex-wrap:wrap;gap:6px}
+  .tools .tab{flex:1 1 auto;justify-content:center;gap:4px;padding:0 7px}
+  .cform .tools .right{margin:0;gap:16px}
+  .cform .tools .right .send{flex:1 1 auto}
+  .send-inner{width:100%}
+  .attach{margin-left:4px}
+  .composer .working{min-height:0}
+  .cv-cap-wrap{width:100%;max-width:640px;margin-top:12px}
+  .cv-cap-wrap>.usage{position:static;transform:none;width:100%;margin:10px 0 0}
+  .proof-cap{font-size:13px}
+  .hero-under{width:100%;max-width:640px}
+  .cv-strip{display:flex;gap:8px;width:100%;max-width:none;height:auto;margin:24px 0 0;padding:0 var(--pad-x);border-radius:0;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;scroll-padding:0 var(--pad-x);scrollbar-width:none;overscroll-behavior-x:contain}
+  .cv-strip::-webkit-scrollbar{display:none}
+  .cv-panel{--u:calc(min(78vw,380px) / 436.5);flex:none;width:min(78vw,380px);height:calc(429.5 * var(--u));border-radius:16px;scroll-snap-align:start}
+  .cv-dots{display:flex;justify-content:center;gap:6px;margin:12px 0 0}
+  .cv-dots i{width:6px;height:6px;border-radius:3px;background:#D4D4D8;transition:width .25s var(--ease),background-color .25s}
+  .cv-dots i.on{width:18px;background:#000}
+  html.motion-on .section-one:not(.entered) .h-display{animation:cv-up .8s var(--e-primary) .12s both}
+  html.motion-on .section-one:not(.entered) .h-display .ln>span{animation:none}
 }
-
-/* ---------- Fastshot's compact layout: phones, and short landscape screens ---------- */
-@media (max-width:767px),(max-height:599px) and (max-width:1180px){
-  .section-one{--u:1px;--pad-t:max(18px,env(safe-area-inset-top));--pad-x:clamp(18px,5.2vw,40px);
-    --field-fs:16px;--chip-fs:12.5px;--model-fs:12.5px;--chip-h:36px;--send-d:40px;--att:19px}
-  .section-one>.page{padding:calc(var(--pad-t) + 43px) max(var(--pad-x),env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(var(--pad-x),env(safe-area-inset-left))}
-  .topbar{padding-top:var(--pad-t)}
-  .topbar.scrolled{padding-top:6px}
-  .topbar-in{grid-template-columns:auto 1fr auto;height:43px;padding:0 var(--pad-x)}
+@media (max-width:767px){
+  /* the privacy line gets its own line, so no line starts with a dot */
+  .proof-cap a{display:block;margin-top:2px}
+  .proof-cap #usageSep,.proof-cap .cap-sep:has(+ .cap-btn[hidden]){display:none}
   .topbar nav.nav-l,.top-right .btn-white.btn-top{display:none}
   .topbar .burger{display:block}
-  .logo svg{width:30px;height:30px}
+  .logo svg{width:28px;height:28px}
   .logo{min-height:44px}
-  .h-display{width:100%;max-width:15ch;margin:0 auto;font-size:clamp(29px,7.6vw,50px);line-height:1.14;letter-spacing:-.012em}
-  .hero-card{width:100%;max-width:600px;margin:clamp(22px,4.6vh,40px) 0 0}
-  .hero-under{width:100%;max-width:600px}
-  .composer{border-radius:18px}
-  .cform{height:auto;display:flex;flex-direction:column;gap:clamp(16px,4.6vh,34px);padding:clamp(13px,3.4vw,18px)}
-  .cform .tabpanel{position:static}
-  .cform .tabpanel textarea{height:4.2em}
-  .cform .field-err{left:0;right:0;top:calc(100% + 10px)}
-  .cform .tools{position:static;height:auto;flex-direction:column;align-items:stretch;gap:12px}
-  .tools .chips{height:auto}
-  .controls .tabs{flex:1 1 100%;flex-wrap:wrap;gap:6px}
-  .tools .tab{flex:1 1 auto;justify-content:center;padding:0 10px}
-  .cform .tools .right{position:static;display:flex;align-items:center;justify-content:flex-start}
-  .cform .tools .right>*:not(.sr-only){position:relative;top:auto;right:auto}
-  .attach{margin-left:auto}
-  .send{margin-left:14px}
-  .proof>.usage{position:static;transform:none;width:100%;max-width:600px}
-  .proof{gap:14px}
-  .proof-cap{font-size:13px;max-width:30em}
-  .proof .trust{gap:8px 16px;font-size:14px;letter-spacing:-.01em}
+  .logo-word{font-size:19px}
 }
-@media (max-width:1180px) and (max-height:560px){
-  .hero-card{margin-top:16px}
-  .h-display{font-size:clamp(24px,5.4vh,34px)}
-  .proof{gap:10px}
-  .section-one{--pad-t:10px}
+@media (max-width:380px){
+  .cv-bar span{display:none}
+  .section-one{--chip-fs:12.5px}
+  .tools .tab{gap:3px;padding:0 6px}
+  .controls .tabs{gap:4px}
+  .tab-ic{width:12px}
+}
+/* short landscape screens (phones turned sideways, small laptops): a smaller headline, no heartbeat band, and the
+   toolbar back on one row so the Tailor button stays on the first screen */
+@media (max-width:1024px) and (max-height:600px) and (orientation:landscape){
+  .section-one{--bar-h:30px;--nav-h:52px;--send-h:40px;--chip-h:34px}
+  .hero-head{margin-top:14px}
+  .h-display{font-size:clamp(24px,6.6vh,40px)}
+  .cv-sub{margin-top:8px;font-size:14px;line-height:1.45}
+  .cv-beat{display:none}
+  .hero-card{margin-top:14px}
+  .cform{gap:10px;padding:12px 10px 10px 14px}
+  .cform .tabpanel textarea{height:2.7em}
+  .cform .tools{flex-direction:row;align-items:center;gap:10px}
+  .controls .tabs{flex-wrap:nowrap}
+  .tools .tab{flex:none}
+  .cform .tools .right{margin-left:auto}
+  .cform .tools .right .send{flex:none}
+  .send-inner{width:auto}
+  .cv-cap-wrap{margin-top:8px}
 }
 
 /* ---------- guide pages: light reading pages with the same colours ---------- */
