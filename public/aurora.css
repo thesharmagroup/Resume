@@ -1,15 +1,14 @@
-/* Shortlist "Aurora", bright: the Fastshot layout in many colours on a light page. Bright pastel colour light
-   drifts behind the first screen; the form is a white composer with a slowly turning rainbow edge, the live
-   preview a white card beside it. Below, each section is its own pastel panel: lilac for How it works,
-   sunflower for ATS, mint for Privacy, sky to lavender for the FAQ, peach for the closing banner.
-   Loaded after styles.css. All text is dark ink on light colour; the headline colours are the deep shades
-   of each hue so they stay readable on white. */
+/* Shortlist theme: the Fastshot hero, made bright. A brightened sunrise lake video fills the first screen under
+   a white nav and a quiet headline; the form is Fastshot's glass box in frosted white with its orange send button.
+   Below, each section is its own pastel panel: lilac for How it works, sunflower for ATS, mint for Privacy, sky
+   to lavender for the FAQ, peach for the closing banner. Loaded after styles.css. White text only sits on the
+   video (with a light veil behind it); everything else is dark ink on light colour. */
 
 :root{
   --page:#fdfcff;
   --pink:#ff5c8a;--orange:#ff8a3d;--amber:#ffb03b;--sun:#ffd23f;--mint:#34d399;--sky:#38bdf8;--violet:#8b5cf6;--indigo:#5b3df5;
   --rainbow:linear-gradient(90deg,#ff5c8a,#ff8a3d,#ffd23f,#34d399,#38bdf8,#8b5cf6);
-  --warm:linear-gradient(135deg,#ff7aa2 0%,#ff9a52 55%,#ffc145 100%);
+  --warm:linear-gradient(163deg,#fbbc94 0%,#f49d70 46%,#e88654 100%); /* Fastshot's send orange, used for every main button */
   /* tokens the tool and results use */
   --canvas:#f5f3ff;--paper:#ffffff;--mist:#f6f5fc;--mist-2:#ece9f8;--panel:#ffffff;
   --ink:#16122e;--text:#4a4566;--muted:#5f5a7a;
@@ -28,7 +27,7 @@ body{background:var(--page)}
 h1,h2,h3{font-weight:600;letter-spacing:-.025em}
 
 /* ---------- buttons ---------- */
-.btn-white{background:var(--warm);color:#1a0f24;font-weight:600;position:relative;transition-property:transform,box-shadow;transition-duration:.2s}
+.btn-white{background:var(--warm);color:#2a1206;font-weight:600;position:relative;transition-property:transform,box-shadow;transition-duration:.2s}
 .btn-white:hover{background:var(--warm);transform:translateY(-1px);box-shadow:0 12px 28px -12px rgba(255,92,138,.7)}
 .btn-white:active{transform:translateY(0) scale(.98)}
 .btn-ghost{background:#fff}
@@ -38,93 +37,101 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em}
   color:var(--ink);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:conic-gradient(var(--pink),var(--amber),var(--mint),var(--sky),var(--violet),var(--pink))}
 
-/* ---------- first screen: bright colour light drifting on white ---------- */
-.section-one{position:relative;z-index:3;isolation:isolate;overflow:hidden;overflow:clip;background:var(--page);color:var(--ink)}
+/* ---------- first screen: the Fastshot hero, brightened. A sunrise lake video fills the screen; the nav, a quiet
+   headline and one frosted glass form box sit on it; the trust line closes it, where Fastshot shows its logos ---------- */
+.section-one{position:relative;z-index:3;isolation:isolate;overflow:hidden;overflow:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#b9b3d3;color:#fff}
 /* z-index 3: the fixed top bar and phone menu live inside this layer, so the whole layer sits above the colour panels below */
 .section-one::after{content:none}
 .section-one>*{position:relative;z-index:1}
 /* the phone menu is a child too: keep it floating over the whole screen, not in the page */
 .section-one>.overlay{position:fixed;z-index:50}
 .section-one>.hero-bg{position:absolute;z-index:0;inset:0;overflow:hidden}
-.aurora{position:absolute;inset:0;overflow:hidden}
-.aurora i{position:absolute;width:56vmax;height:56vmax;border-radius:50%;opacity:.6;will-change:transform}
-.aurora .a1{left:-20vmax;top:-26vmax;background:radial-gradient(closest-side,rgba(255,122,162,.75),transparent);animation:drift1 19s ease-in-out infinite alternate}
-.aurora .a2{right:-22vmax;top:-22vmax;background:radial-gradient(closest-side,rgba(255,190,90,.7),transparent);animation:drift2 23s ease-in-out infinite alternate}
-.aurora .a3{left:-16vmax;top:38%;background:radial-gradient(closest-side,rgba(94,234,212,.6),transparent);animation:drift3 21s ease-in-out infinite alternate}
-.aurora .a4{right:-18vmax;top:34%;background:radial-gradient(closest-side,rgba(167,139,250,.65),transparent);animation:drift1 25s ease-in-out infinite alternate-reverse}
-.aurora .a5{left:30%;bottom:-34vmax;background:radial-gradient(closest-side,rgba(125,211,252,.6),transparent);animation:drift2 27s ease-in-out infinite alternate-reverse}
+.section-one>.page{flex:1;display:flex;flex-direction:column}
+/* the video is never panned or zoomed, as in Fastshot; the still shows until it plays (and stays with reduced motion) */
+.hero-bg .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+/* the brightened sky is too light for white text, so the nav and headline are dark ink on a soft light wash;
+   only the trust line at the bottom is white, over the darker water, with a light veil behind it */
+.hero-bg .shade{position:absolute;inset:0;background:radial-gradient(62% 36% at 50% 20%,rgba(255,250,255,.5),transparent 78%),linear-gradient(180deg,rgba(255,250,255,.32) 0%,rgba(255,250,255,0) 15%),linear-gradient(0deg,rgba(36,28,80,.34) 0%,rgba(36,28,80,0) 26%)}
 @keyframes drift1{to{transform:translate3d(8vmax,6vmax,0) scale(1.12)}}
 @keyframes drift2{to{transform:translate3d(-9vmax,7vmax,0) scale(.92)}}
 @keyframes drift3{to{transform:translate3d(10vmax,-6vmax,0) scale(1.08)}}
-/* keep the middle behind the headline light, and fade into the page at the bottom */
-.hero-bg .shade{position:absolute;inset:0;background:radial-gradient(46% 30% at 50% 16%,rgba(253,252,255,.85),transparent 80%),linear-gradient(180deg,transparent 70%,var(--page) 100%)}
 
-/* ---------- nav: logo left, links in the middle, button right ---------- */
+/* ---------- nav: logo left, links in the middle, button right; glass bar once scrolled ---------- */
 .page{padding:0}
 .topbar{position:fixed;inset:0 0 auto 0;z-index:40;max-width:none;margin:0;padding:14px 0;display:block;transition:background-color .5s var(--ease),padding .5s var(--ease),box-shadow .5s var(--ease)}
-.topbar.scrolled{background:rgba(253,252,255,.82);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);padding:8px 0;box-shadow:0 1px 0 var(--rule)}
+.topbar.scrolled{background:rgba(253,252,255,.85);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);padding:8px 0;box-shadow:0 1px 0 var(--rule)}
 .topbar-in{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,24px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
 .topbar nav{margin:0}
 .logo{justify-self:start;gap:.5em;color:var(--ink)}
 .logo svg{width:32px;height:32px;transition:transform .8s var(--ease)}
 .logo:hover svg{transform:rotate(-8deg) scale(1.05)}
-.logo-word{font-family:var(--display);font-weight:600;letter-spacing:-.03em;font-size:1.3rem;color:var(--ink)}
+.logo-word{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;font-size:1.22rem;color:var(--ink)}
 .nav-links{gap:4px}
-.nav-links a.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;color:var(--text);font-size:.92rem;font-weight:500;transition:color .2s,background-color .2s}
-.nav-links a.pill:hover{color:var(--ink);background:rgba(255,255,255,.8)}
+.nav-links a.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;color:#221c40;font-size:.98rem;font-weight:500;transition:color .3s,background-color .2s}
+.nav-links a.pill:hover{color:var(--ink);background:rgba(255,255,255,.45)}
+.topbar.scrolled .nav-links a.pill{color:var(--text)}
+.topbar.scrolled .nav-links a.pill:hover{color:var(--ink);background:rgba(22,18,46,.05)}
 .top-right{justify-self:end}
 .btn-top{border-radius:12px;padding:0 20px;min-height:42px}
 .burger{background:rgba(255,255,255,.85);border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule)}
-.overlay{background:rgba(253,252,255,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.overlay{background:rgba(253,252,255,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--ink)}
 .overlay li a{font-weight:500;letter-spacing:-.03em;font-size:2rem}
 .overlay li:nth-child(1) a:hover{color:#db2777}.overlay li:nth-child(2) a:hover{color:#c2410c}
 .overlay li:nth-child(3) a:hover{color:#047857}.overlay li:nth-child(4) a:hover{color:#0369a1}
 
-/* ---------- headline ---------- */
-.hero{display:block;max-width:1320px;margin:0 auto;padding:118px clamp(16px,3vw,24px) clamp(48px,6vw,80px)}
+/* ---------- headline: Fastshot's quiet line, in ink, with the job words in deep sunrise colours ---------- */
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:100%;max-width:1320px;margin:0 auto;padding:110px clamp(16px,3vw,24px) 34px}
 .hero-head{text-align:center;padding:0 8px}
-.h-display{margin:18px auto 0;max-width:none;font-family:var(--display);font-weight:600;font-size:clamp(2.9rem,7vw,6.2rem);line-height:.98;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
-.h-display .hl{background:linear-gradient(90deg,#e11d74,#ea580c 35%,#d97706 50%,#059669 70%,#0284c7 85%,#7c3aed);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-/* once split into words, each word carries its own slice of the same rainbow */
+.hero .eyebrow{background:rgba(255,255,255,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.h-display{margin:16px auto 0;max-width:none;font-family:var(--sans);font-weight:440;font-variation-settings:"opsz" 32;font-size:clamp(2.2rem,3.4vw,3.4rem);line-height:1.1;letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+/* deep shades (rose, ember, plum, indigo) so the coloured words still read on the bright sky */
+.h-display .hl{background:linear-gradient(90deg,#930f3a,#8f300d 35%,#661c7a 70%,#302a96);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .h-display.split .hl{background:none;-webkit-text-fill-color:currentColor}
 .h-display.split .hl .w>span{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.h-display.split .hl .w:nth-child(1)>span{background-image:linear-gradient(90deg,#e11d74,#ea4f1e)}
-.h-display.split .hl .w:nth-child(2)>span{background-image:linear-gradient(90deg,#ea580c,#d97706)}
-.h-display.split .hl .w:nth-child(3)>span{background-image:linear-gradient(90deg,#059669,#0d9488)}
-.h-display.split .hl .w:nth-child(4)>span{background-image:linear-gradient(90deg,#0284c7,#7c3aed)}
-.hero .subtitle{margin:20px auto 0;max-width:38em;color:var(--text);font-size:clamp(1.02rem,1.4vw,1.2rem);line-height:1.55}
+.h-display.split .hl .w:nth-child(1)>span{background-image:linear-gradient(90deg,#930f3a,#932317)}
+.h-display.split .hl .w:nth-child(2)>span{background-image:linear-gradient(90deg,#932b14,#8f300d)}
+.h-display.split .hl .w:nth-child(3)>span{background-image:linear-gradient(90deg,#801a50,#661c7a)}
+.h-display.split .hl .w:nth-child(4)>span{background-image:linear-gradient(90deg,#58208a,#302a96)}
+.hero .subtitle{margin:14px auto 0;max-width:40em;color:#231d42;font-size:clamp(1rem,1.15vw,1.12rem);line-height:1.5}
 
-/* ---------- the studio: composer and live preview ---------- */
-.hero-card{position:relative;margin-top:36px}
-.studio{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:stretch}
-.studio-l,.studio-r{min-width:0;display:flex;flex-direction:column}
-.studio-top{display:flex;align-items:center;gap:.55em;margin:0 6px 10px;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text)}
-.studio-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(52,211,153,.22)}
-.composer-shell{margin:0;flex:1;display:flex;flex-direction:column}
-
-/* composer: white with a slowly turning rainbow edge (the edge is a large spinning layer clipped to 2px) */
-.composer{flex:1;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;background:transparent;
-  box-shadow:0 30px 70px -34px rgba(91,61,245,.45),0 12px 30px -20px rgba(22,18,46,.25)}
-.composer::before{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:max(200%,900px);aspect-ratio:1;
-  background:conic-gradient(#ff5c8a,#ffb03b,#ffd23f,#34d399,#38bdf8,#8b5cf6,#ff5c8a);transform:translate(-50%,-50%);animation:ring-spin 14s linear infinite}
-.composer::after{content:"";position:absolute;z-index:-1;inset:2px;border-radius:22px;background:#fff}
-@keyframes ring-spin{to{transform:translate(-50%,-50%) rotate(1turn)}}
-.composer .tabpanel textarea{background:#f7f6fd}
-.composer .tabpanel textarea:focus{background:#fff;border-color:var(--violet);box-shadow:0 0 0 3px rgba(139,92,246,.22)}
-.title-row:focus-within{border-bottom-color:var(--violet);color:var(--blue)}
-.tab[aria-selected="true"]{box-shadow:0 1px 2px rgba(22,18,46,.1),0 0 0 1px var(--rule)}
-.chip{box-shadow:none;color:var(--ink);transition-property:background-color,transform;transition-duration:.15s}
+/* ---------- the form box: Fastshot's glass card, frosted white instead of charcoal ---------- */
+.hero-card{position:relative;width:100%;margin-top:clamp(22px,3.2vh,40px)}
+.studio{position:relative;max-width:760px;margin:0 auto}
+/* Fastshot has one form box: the live preview card stays in the page (its script only runs when it's visible) but isn't shown */
+.studio-r,.studio-top{display:none}
+.studio-l{min-width:0}
+.composer-shell{margin:0}
+.composer{position:relative;border-radius:26px;padding:16px 18px 14px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 1px rgba(22,18,46,.06),0 22px 60px -12px rgba(36,24,90,.38);transition:box-shadow .25s ease}
+/* the box's own ring shows where you're typing (Fastshot's peach focus colour) */
+.composer:focus-within{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 0 0 3px rgba(232,134,84,.55),0 22px 60px -12px rgba(36,24,90,.38)}
+.title-row{border-bottom-color:rgba(22,18,46,.1);color:var(--muted)}
+.title-row:focus-within{border-bottom-color:#e88654;color:#b4532a}
+.tabs{gap:6px;margin:.75em 0 .35em;padding:0;background:none}
+.tab{min-height:38px;padding:0 .95em;border-radius:10px;font-size:.88rem;font-weight:500;color:var(--text);background:rgba(22,18,46,.045);box-shadow:inset 0 0 0 1px rgba(22,18,46,.07)}
+.tab:hover{color:var(--ink);background:rgba(22,18,46,.08)}
+.tab[aria-selected="true"]{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px rgba(22,18,46,.12),0 1px 3px rgba(22,18,46,.1)}
+/* the text area sits straight on the glass, like Fastshot's prompt line */
+.composer .tabpanel textarea{background:transparent;border:0;border-radius:10px;padding:.55em .25em}
+.composer .tabpanel textarea:focus{background:transparent;box-shadow:none}
+.composer .tabpanel textarea[aria-invalid="true"]{box-shadow:inset 0 -2px 0 var(--bad)}
+.controls{margin-top:.45em;padding-top:.65em;border-top:1px solid rgba(22,18,46,.08);gap:8px}
+.chip{height:38px;border-radius:10px;background:rgba(22,18,46,.045);box-shadow:inset 0 0 0 1px rgba(22,18,46,.08);color:#3d3858;transition-property:background-color,transform;transition-duration:.15s}
+.chip:hover{background:rgba(22,18,46,.09)}
 .chip:active{transform:scale(.96)}
-.chip.upload{background:var(--sky)}
-.chip.upload:hover{background:#7dd3fc}
-.chip.upload:focus-within{outline:2px solid var(--blue);outline-offset:2px}
-#exampleBtn{background:var(--mint)}
-#exampleBtn:hover{background:#6ee7b7}
-.send-inner{background:var(--warm);color:#1a0f24;font-weight:700}
-.send:hover .send-inner{background:var(--warm);box-shadow:0 12px 30px -12px rgba(255,92,138,.75)}
-.send.go .send-inner{box-shadow:0 0 0 4px rgba(255,176,59,.3)}
-.pulse{background:var(--pink)}
-.steps li.on::before{box-shadow:inset 0 0 0 2px var(--violet)}
+.chip-pill{padding:0 13px;font-size:.86rem;font-weight:500}
+.chip.upload svg{stroke:#0284c7}
+#exampleBtn svg{stroke:#d97706}
+.chip.upload:focus-within{outline:2px solid #e88654;outline-offset:2px}
+.ready{color:var(--muted);font-size:.84rem}
+/* the send button: Fastshot's orange, with its up arrow */
+.send-inner{gap:.5em;min-height:42px;padding:0 1.05em 0 1.25em;background:var(--warm);color:#2a1206;font-weight:600;box-shadow:0 3px 12px rgba(210,110,60,.34);transition-property:filter,box-shadow;transition-duration:.15s}
+.send-arrow{width:16px;height:16px;flex:none}
+.send:hover .send-inner{background:var(--warm);filter:brightness(1.07);box-shadow:0 6px 18px rgba(210,110,60,.42)}
+.send:active{transform:scale(.96)}
+.send.go .send-inner{box-shadow:0 3px 12px rgba(210,110,60,.34),0 0 0 4px rgba(251,188,148,.5)}
+.pulse{background:#f49d70}
+.steps li.on::before{box-shadow:inset 0 0 0 2px #e88654}
 
 /* live preview: a white card with colour accents */
 .machine{flex:1;display:flex;flex-direction:column;margin:38px 0 0}
@@ -148,10 +155,15 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em}
 .m-head{padding-right:136px}
 .m-stage{padding-top:46px}
 
-/* under the form */
-.hero-under{max-width:780px;margin:22px auto 0;text-align:left}
-.usage{background:#fff;box-shadow:inset 0 0 0 1px var(--rule),0 14px 30px -24px rgba(22,18,46,.3)}
-.trust{justify-content:center;margin-top:1.2rem;color:var(--ink)}
+/* under the form: the same frosted glass, then the trust line in white */
+.hero-under{width:100%;max-width:760px;margin:14px auto 0;text-align:left}
+.usage{border-radius:18px;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 14px 34px -18px rgba(36,24,90,.4)}
+.usage-ic{color:#e88654}
+.usage-bar{background:rgba(22,18,46,.08)}
+.usage-bar i{background:linear-gradient(90deg,#f49d70,#e88654)}
+.fine{display:table;margin:0 auto;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.76);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#3d3858;font-size:.82rem}
+.fine a{color:#a3461f}
+.trust{justify-content:center;margin:clamp(18px,3vh,30px) 0 0;color:#fff;font-weight:500;text-shadow:0 1px 12px rgba(20,14,50,.55)}
 .trust li::before{border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316122e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat,var(--pink)}
 .trust li:nth-child(2)::before{background-color:var(--sun)}
 .trust li:nth-child(3)::before{background-color:var(--mint)}
@@ -308,7 +320,6 @@ html.appear-all [data-appear],html.appear-all .split .w>span{opacity:1!important
   .tabs{width:100%}
   .tab{flex:1 1 0;justify-content:center;white-space:nowrap;padding:0 .6em;font-size:.88rem}
   .composer{border-radius:20px}
-  .composer::after{border-radius:18px}
   .cta{min-height:340px}
   .step{padding:18px 16px 18px 64px}
   .step::before{left:14px}
@@ -316,20 +327,20 @@ html.appear-all [data-appear],html.appear-all .split .w>span{opacity:1!important
   .legal{flex-direction:column;align-items:center;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){
-  .aurora i,.cta-glow i,.composer::before{animation:none}
+  .cta-glow i{animation:none}
   .split .w>span{transform:none!important;opacity:1!important}
 }
 
 /* ---------- desktop sizing: the whole form fits on the first screen, even at 1280 x 720 ---------- */
 @media (min-width:1025px){
-  .hero{padding-top:84px}
+  .hero{padding-top:92px}
   .hero .eyebrow{padding:5px 11px}
-  .h-display{margin-top:12px;font-size:clamp(2.5rem,4.1vw,4.2rem);line-height:1}
+  .h-display{margin-top:12px;font-size:clamp(2.2rem,3.3vw,3.4rem);line-height:1.1}
   .h-display br{display:none}
   .hero .subtitle{margin-top:12px;max-width:46em;font-size:clamp(.98rem,1.1vw,1.1rem);line-height:1.5}
   .hero-card{margin-top:22px}
   .studio-top{margin:0 6px 8px}
-  .composer{padding:14px 16px}
+  .composer{padding:14px 18px 12px}
   .title-row{padding-bottom:.45em}
   .tabs{margin:.6em 0 .5em}
   .tabpanel textarea{min-height:clamp(96px,15vh,160px)}
@@ -373,7 +384,7 @@ html.appear-all [data-appear],html.appear-all .split .w>span{opacity:1!important
   .burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:19px}.burger span:nth-child(3){top:25px}
   .hero{padding:66px 10px 40px}
   .hero .eyebrow{padding:5px 10px;font-size:.66rem}
-  .h-display{margin-top:10px;font-size:clamp(1.95rem,8.6vw,2.5rem);line-height:1.04}
+  .h-display{margin-top:10px;font-size:clamp(1.95rem,8.4vw,2.5rem);line-height:1.12}
   .hero .subtitle{margin-top:10px;font-size:.93rem;line-height:1.45}
   .hero-card{margin-top:16px}
   .studio-l .studio-top{display:none}

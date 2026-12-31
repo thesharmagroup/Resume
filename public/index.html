@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shortlist: Free ATS Resume Tailor for Any Job</title>
 <meta name="description" content="Free ATS resume tailor. Paste a job posting and your resume, and get a rewrite for that job in Word and PDF, built only from what you have really done.">
-<meta name="theme-color" content="#fdfcff">
+<meta name="theme-color" content="#aeb0c4">
 <meta name="color-scheme" content="light">
 <meta name="turnstile-sitekey" content="0x4AAAAAAG5Hk94CYumlr0Zs">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -143,7 +143,8 @@
 
 <section class="section-one" id="home">
   <div class="hero-bg" aria-hidden="true">
-    <div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i><i class="a5"></i></div>
+    <video class="media" id="vHero" muted loop playsinline preload="none" poster="media/hero-bg.jpg" aria-hidden="true"></video>
+    <img class="media" data-fallback="vHero" src="media/hero-bg.jpg" alt="" fetchpriority="high">
     <div class="shade"></div>
   </div>
   <div class="page">
@@ -207,7 +208,7 @@
                 <button type="button" id="fileRemove" class="file-x" aria-label="Remove uploaded file">×</button>
               </div>
               <label class="sr-only" for="fResume">Your current resume</label>
-              <textarea id="fResume" name="resume" rows="6" maxlength="40000" placeholder="Paste your current resume here, or upload a PDF or Word file with the + button." aria-describedby="eResume"></textarea>
+              <textarea id="fResume" name="resume" rows="6" maxlength="40000" placeholder="Paste your current resume here, or use Upload resume for a PDF or Word file." aria-describedby="eResume"></textarea>
               <p class="field-err" id="eResume" hidden></p>
             </div>
 
@@ -216,10 +217,10 @@
             </div>
 
             <div class="controls">
-              <label class="chip chip-round upload" title="Upload resume (PDF, Word or text)">
+              <label class="chip chip-pill upload" title="Upload resume (PDF, Word or text)">
                 <input type="file" id="fFile" class="sr-only" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
-                <span class="sr-only">Upload your resume as a PDF, Word or text file</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"/></svg>
+                Upload resume<span class="sr-only"> as a PDF, Word or text file</span>
               </label>
               <button type="button" class="chip chip-pill" id="exampleBtn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.2 1.1 2.2h5c0-1 .4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
@@ -227,7 +228,7 @@
               </button>
               <span class="ready" id="readyText" aria-live="polite"></span>
               <span class="spacer"></span>
-              <button type="submit" class="send" id="sendBtn"><span class="send-inner">Tailor my resume</span></button>
+              <button type="submit" class="send" id="sendBtn"><span class="send-inner">Tailor my resume<svg class="send-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></button>
             </div>
           </div>
 
