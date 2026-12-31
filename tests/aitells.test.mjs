@@ -104,7 +104,7 @@ test('the site\'s own words pass the same check: page text and on-screen message
   const read = (f) => readFileSync(new URL('../public/' + f, import.meta.url), 'utf8');
   const html = read('index.html').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, '\n');
   const lines = html.split('\n').map((s) => s.trim()).filter((s) => s.length > 3);
-  for (const f of ['app.js', 'render.js', 'recruiter.js', 'suggest.js', 'improve.js', 'fixit.js', 'health.js', 'apps.js', 'preview.js', 'rescore.js', 'sample.js']) {
+  for (const f of ['app.js', 'render.js', 'recruiter.js', 'suggest.js', 'improve.js', 'fixit.js', 'health.js', 'apps.js', 'rescore.js', 'sample.js']) {
     for (const s of read(f).match(/'(?:[^'\\\n]|\\.){12,}'|"(?:[^"\\\n]|\\.){12,}"/g) || []) {
       const t = s.slice(1, -1);
       if (/[a-z] [a-z]/i.test(t)) lines.push(t);

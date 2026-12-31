@@ -25,9 +25,9 @@ test('splitWords returns nothing for empty or whitespace-free empty input', () =
   assert.deepEqual(L.splitWords(null), []);
 });
 
-test('videoSrc maps only listed players to local files (just the hero lake video)', () => {
+test('videoSrc maps no players to files: the clean design has no background video', () => {
   const L = load();
-  assert.equal(L.videoSrc('vHero'), 'media/hero.mp4');
+  assert.equal(L.videoSrc('vHero'), null);
   assert.equal(L.videoSrc('vHow'), null);
   assert.equal(L.videoSrc('vCta'), null);
   assert.equal(L.videoSrc('vEvil'), null);
@@ -47,8 +47,7 @@ test('every video file the page names exists, with a poster image', () => {
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const L = load();
   const ids = [...html.matchAll(/<video\b[^>]*\bid="([^"]+)"/g)].map(m => m[1]);
-  assert.deepEqual(ids, ['vHero'], 'only the hero has a video');
-  assert.match(html, /<video[^>]*id="vHero"[^>]*poster="media\/hero-bg\.jpg"/, 'the hero video shows a still until it plays');
+  assert.deepEqual(ids, [], 'the clean design has no video');
   for (const id of ids) {
     assert.match(html, new RegExp('id="' + id + '"'));
     assert.ok(existsSync(new URL('../public/' + L.videoSrc(id), import.meta.url)), id + ' file missing');
@@ -115,8 +114,8 @@ test('activeStep: the last step whose top has passed the trigger line, never ski
 
 test('the phone menu floats over the page instead of taking space under the form', async () => {
   const { readFile } = await import('node:fs/promises');
-  const css = await readFile(new URL('../public/aurora.css', import.meta.url), 'utf8');
-  // aurora.css gives the first screen's direct children position:relative; the menu is one of them,
+  const css = await readFile(new URL('../public/theme.css', import.meta.url), 'utf8');
+  // theme.css gives the first screen's direct children position:relative; the menu is one of them,
   // so it must be put back to fixed, or it sits in the page as a ~460px blank gap on phones
   if (/\.section-one>\*\{[^}]*position:relative/.test(css)) {
     assert.match(css, /\.section-one>\.overlay\{[^}]*position:fixed/);

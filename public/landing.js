@@ -1,11 +1,11 @@
 /* Small pure helpers for the landing page, kept apart from motion.js so they can be unit tested:
    - splitWords: the pieces a heading is split into (words, with each run of spaces kept as one space),
-   - videoSrc: the local file for a background video player (only ids listed in VIDEOS: the hero),
+   - videoSrc: the local file for a background video player (only ids listed in VIDEOS; none at the moment),
    - shouldPlayVideo: videos play only when motion is allowed, the visitor isn't saving data and isn't on 2G/3G,
    - looksLikePdf: a quick check that an uploaded ".pdf" really is one, before anything is sent. */
 (function (window) {
   'use strict';
-  var VIDEOS = { vHero: 'media/hero.mp4' }; // the hero's lake video, brightened; add more here (id: local file)
+  var VIDEOS = {}; // no background videos in the clean design; add one here (id: local file) if a section gets one
 
   function splitWords(text) {
     if (!text) return [];
