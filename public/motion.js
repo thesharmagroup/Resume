@@ -197,7 +197,7 @@
       stages.forEach(function (s, i) { s.classList.toggle('on', i === n); });
     };
     // Picked from the scroll position on every frame that scrolls: the step whose top has passed 45% of the
-    // screen. Each step has its own stretch of scrolling on desktop (velia.css), so every one gets a stop.
+    // screen. Each step has its own stretch of scrolling on desktop (aurora.css), so every one gets a stop.
     var current = -1, queued = false;
     var pick = function () {
       queued = false;

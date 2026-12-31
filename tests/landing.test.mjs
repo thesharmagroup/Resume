@@ -25,11 +25,11 @@ test('splitWords returns nothing for empty or whitespace-free empty input', () =
   assert.deepEqual(L.splitWords(null), []);
 });
 
-test('videoSrc maps only the three known players to local files', () => {
+test('videoSrc maps only the hero player to its local file', () => {
   const L = load();
   assert.equal(L.videoSrc('vHero'), 'media/hero.mp4');
-  assert.equal(L.videoSrc('vHow'), 'media/bento.mp4');
-  assert.equal(L.videoSrc('vCta'), 'media/cta.mp4');
+  assert.equal(L.videoSrc('vHow'), null);
+  assert.equal(L.videoSrc('vCta'), null);
   assert.equal(L.videoSrc('vEvil'), null);
   assert.equal(L.videoSrc('__proto__'), null);
   assert.equal(L.videoSrc('toString'), null);
@@ -46,7 +46,8 @@ test('videos play only with motion allowed and no data saver', () => {
 test('every video file the page names exists, with a poster image', () => {
   const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const L = load();
-  for (const id of ['vHero', 'vHow', 'vCta']) {
+  assert.equal([...html.matchAll(/<video\b/g)].length, 1, 'only the hero has a video');
+  for (const id of ['vHero']) {
     assert.match(html, new RegExp('id="' + id + '"'));
     assert.ok(existsSync(new URL('../public/' + L.videoSrc(id), import.meta.url)), id + ' file missing');
   }

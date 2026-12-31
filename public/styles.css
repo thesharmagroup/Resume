@@ -1,6 +1,5 @@
-/* Shortlist: "Velia". Warm cream canvas, deep brown ink and buttons, one terracotta accent. The landing
-   page (velia.css) sets the form in a glass panel over a slow seaside video; this file holds the base,
-   the tool and the results. Status colours keep their meaning. */
+/* Shortlist base styles: the tool, the results and the admin page. The public pages load aurora.css after
+   this file, which sets the colourful look and its colour tokens. Status colours keep their meaning. */
 *,*::before,*::after{box-sizing:border-box}
 :root{
   /* Velia: warm cream canvas, deep brown ink, one terracotta accent ("blue" is the historical token name) */

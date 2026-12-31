@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shortlist: Free ATS Resume Tailor for Any Job</title>
 <meta name="description" content="Free ATS resume tailor. Paste a job posting and your resume, and get a rewrite for that job in Word and PDF, built only from what you have really done.">
-<meta name="theme-color" content="#f6f0e7">
+<meta name="theme-color" content="#0d0b24">
 <meta name="color-scheme" content="light">
 <meta name="turnstile-sitekey" content="0x4AAAAAAG5Hk94CYumlr0Zs">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -132,28 +132,34 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300..700;1,300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Outfit:wght@400..700&display=swap" rel="stylesheet">
 <script src="boot.js"></script>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="velia.css">
+<link rel="stylesheet" href="aurora.css">
 </head>
 <body>
 <a class="skip" href="#tool">Skip to the resume tool</a>
 <main id="main">
 
 <section class="section-one" id="home">
+  <div class="hero-bg" aria-hidden="true">
+    <video class="media" id="vHero" muted loop playsinline preload="none" poster="media/hero-bg.jpg" aria-hidden="true"></video>
+    <img class="media kb" data-fallback="vHero" src="media/hero-bg.jpg" alt="" fetchpriority="high">
+    <div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+    <div class="shade"></div>
+  </div>
   <div class="page">
     <header class="topbar" id="topbar">
       <div class="topbar-in">
+        <a class="logo" href="#home" aria-label="Shortlist home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2.5" width="21" height="27" rx="3" fill="#ffffff"/><path d="M9 9.5h11M9 14.5h11M9 19.5h6" stroke="#16122e" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="6.5" fill="#ff5c8a" stroke="#16122e" stroke-width="2"/><path d="M21.2 23.7l1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="logo-word">Shortlist</span>
+        </a>
         <nav class="nav-l" aria-label="Main"><ul class="nav-links">
           <li><a class="pill" href="#how">How it works</a></li>
           <li><a class="pill" href="#ats">ATS-ready</a></li>
           <li><a class="pill" href="#faq">Questions</a></li>
         </ul></nav>
-        <a class="logo" href="#home" aria-label="Shortlist home">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2.5" width="21" height="27" rx="3" fill="#2a1a12"/><path d="M9 9.5h11M9 14.5h11M9 19.5h6" stroke="#f6f0e7" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="6.5" fill="#c2622f" stroke="#f6f0e7" stroke-width="2"/><path d="M21.2 23.7l1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="logo-word">Shortlist</span>
-        </a>
         <div class="top-right">
           <a class="btn-white btn-top" href="#tool">Tailor my resume</a>
           <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navOverlay"><span></span><span></span><span></span></button>
@@ -164,14 +170,11 @@
     <div class="hero">
       <div class="hero-head">
         <span class="eyebrow">Free ATS resume tailor</span>
-        <h1 class="h-display" data-split>Your resume, <br>rewritten for the job</h1>
+        <h1 class="h-display" data-split>Your resume, <br><span class="hl">rewritten for the job</span></h1>
         <p class="subtitle">Paste a job posting and your resume. In about a minute you get an ATS-ready rewrite in Word and PDF, built only from what you’ve really done.</p>
       </div>
 
       <div class="hero-card">
-        <video class="media" id="vHero" muted loop playsinline preload="none" poster="media/hero-bg.jpg" aria-hidden="true"></video>
-        <img class="media kb" data-fallback="vHero" src="media/hero-bg.jpg" alt="" fetchpriority="high">
-        <div class="shade" aria-hidden="true"></div>
         <div class="studio">
         <div class="studio-l">
           <p class="studio-top"><span class="studio-dot" aria-hidden="true"></span>New application</p>
@@ -269,7 +272,7 @@
         <span class="m-pill m-pill-a" aria-hidden="true">ATS-ready</span>
         <span class="m-pill m-pill-b" aria-hidden="true">Word + PDF</span>
         <div class="m-score" aria-hidden="true">
-          <svg viewBox="0 0 120 120"><circle class="m-ring-bg" cx="60" cy="60" r="50"/><circle class="m-ring" cx="60" cy="60" r="50"/></svg>
+          <svg viewBox="0 0 120 120"><defs><linearGradient id="mRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5c8a"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><circle class="m-ring-bg" cx="60" cy="60" r="50"/><circle class="m-ring" cx="60" cy="60" r="50"/></svg>
           <span class="m-num"><b id="mNum">83</b>%</span>
           <span class="m-lbl">Keyword match</span>
         </div>
@@ -479,8 +482,6 @@
 
 <section class="section-two" id="how" aria-labelledby="howTitle">
   <div class="wrap shell">
-    <video class="media" id="vHow" muted loop playsinline preload="none" poster="media/bento-bg.jpg" aria-hidden="true"></video>
-    <img class="media kb" data-fallback="vHow" src="media/bento-bg.jpg" alt="" loading="lazy">
   <div class="story">
     <div class="story-text">
       <span class="eyebrow">How it works</span>
@@ -566,8 +567,7 @@
 <section class="s-cta" aria-labelledby="ctaTitle">
   <div class="wrap">
     <div class="cta">
-      <video class="media" id="vCta" muted loop playsinline preload="none" poster="media/cta-bg.jpg" aria-hidden="true"></video>
-      <img class="media kb" data-fallback="vCta" src="media/cta-bg.jpg" alt="" loading="lazy">
+      <div class="cta-glow" aria-hidden="true"><i></i><i></i><i></i></div>
       <h2 id="ctaTitle" data-split>Get <br>shortlisted</h2>
       <p>Paste the job, add your resume, and get a version written for that role in about a minute. Free, with nothing invented.</p>
       <a class="btn-white cta-btn" href="#tool">Tailor my resume</a>
