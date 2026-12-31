@@ -389,6 +389,7 @@ mark.blank{padding:0 .2em;border-radius:3px;background:#ffe9a8;color:#4a3300;fon
 .fix-lines{display:grid;gap:4px}
 .fix-line{display:block;width:100%;min-height:36px;padding:.35em .6em;border-radius:6px;background:var(--mist-2);color:var(--ink);font-size:.84rem;text-align:left;line-height:1.4;transition:background-color .15s}
 .fix-line:hover{background:var(--blue-wash)}
+.fix-q{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .fix-more{min-height:32px;padding:.2em .6em;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--blue-deep)}
 .fix-more:hover{background:var(--blue-wash)}
 .fix-ai{display:grid;gap:8px;margin:0 0 12px;padding:12px;border-radius:14px;background:var(--blue-wash)}

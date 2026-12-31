@@ -38,6 +38,7 @@ test('the usage bar is told about the free period and when it ends', async () =>
   assert.equal(u.you.limit, 20);
   assert.equal(u.promo.until, Date.parse(UNTIL));
   assert.match(u.promo.ends, /Jan 1.*11:59 pm/);
+  assert.deepEqual(u.promo.after, { perIp: 3, total: 15 }, 'the panel can say what the limits go back to');
   assert.equal((await readUsage(e, '203.0.113.7', jan2)).promo, null);
 });
 

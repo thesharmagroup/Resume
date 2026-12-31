@@ -83,9 +83,11 @@
       var lines = el('ul', 'fix-lines');
       var shown = expanded[item.id] ? item.lines : item.lines.slice(0, MAX_LINES_SHOWN);
       shown.forEach(function (l) {
-        var b = el('button', 'fix-line', quote(l.text));
+        // the whole line is in the button (CSS trims it to two lines), so its spoken name matches what shows
+        var b = el('button', 'fix-line');
         b.type = 'button';
-        b.setAttribute('aria-label', 'Go to and edit: ' + l.text);
+        b.appendChild(el('span', 'fix-q', quote(l.text, Infinity)));
+        b.appendChild(el('span', 'sr-only', ' Go to this line and edit it'))
         b.addEventListener('click', function () { onJump(l.path); });
         var row = el('li'); row.appendChild(b); lines.appendChild(row);
         if (decorate) decorate(row, l.path);

@@ -322,7 +322,8 @@
       reset.textContent = '';
       if (u.promo && u.promo.ends) {
         var b = document.createElement('b'); b.textContent = 'Free period: ' + u.you.limit + ' a day each until ' + u.promo.ends + '.';
-        reset.appendChild(b); reset.appendChild(document.createTextNode(' Then 12 am resets as usual. A resume or a cover letter uses 1.'));
+        var after = u.promo.after && u.promo.after.perIp ? ' After that it’s ' + u.promo.after.perIp + ' a day each.' : '';
+        reset.appendChild(b); reset.appendChild(document.createTextNode(after + ' Counts reset at 12 am. A resume or a cover letter uses 1.'));
       } else {
         reset.textContent = 'Resets at 12 am Newfoundland time. A resume or a cover letter uses 1.';
       }
@@ -330,7 +331,7 @@
       if (u.you.unlimited && !$('passBox').hidden && $('passMsg').className.indexOf('ok') < 0) $('passBox').hidden = true;
       // The toolbar label shows your count (where Fastshot shows its model name); it opens the details.
       $('usageBtnText').textContent = u.you.unlimited ? 'Unlimited rewrites' : u.you.used + ' of ' + u.you.limit + ' rewrites used today';
-      $('usageBtn').setAttribute('aria-label', u.you.unlimited ? 'Unlimited rewrites. Show details' : 'Free rewrites today: ' + u.you.used + ' of ' + u.you.limit + ' used. Show details');
+      $('usageBtn').setAttribute('aria-label', $('usageBtnText').textContent + '. Show details'); // the visible words first, for voice control
       $('usageBtn').hidden = false;
       $('usageSep').hidden = false;
     } catch (e) { hideUsage(); } // offline or a static preview: no counter, the form still works
@@ -748,7 +749,7 @@
       var open = document.createElement('button');
       open.type = 'button'; open.className = 'btn-white sm'; open.textContent = a.id === state.appId ? 'Showing' : 'Open';
       open.disabled = a.id === state.appId;
-      open.setAttribute('aria-label', 'Open the ' + t.textContent + ' resume');
+      open.setAttribute('aria-label', open.textContent + ' the ' + t.textContent + ' resume'); // starts with the visible word, for voice control
       open.addEventListener('click', function () {
         var entry = Apps.get(a.id);
         if (!entry) return renderApps();
