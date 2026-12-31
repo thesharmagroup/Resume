@@ -307,12 +307,52 @@
       var u = await res.json();
       if (!u.you || !u.site) { box.hidden = true; return; }
       drawUsageRow($('uYouBar'), $('uYou'), u.you);
-      if (u.you.unlimited) { $('uYouBar').style.width = '0%'; $('uYou').textContent = 'Unlimited (site owner)'; }
+      if (u.you.unlimited) { $('uYouBar').style.width = '0%'; $('uYou').textContent = u.you.reason === 'pass' ? 'Unlimited (pass code)' : 'Unlimited (site owner)'; }
       drawUsageRow($('uSiteBar'), $('uSite'), u.site);
+      var reset = $('uReset');
+      reset.textContent = '';
+      if (u.promo && u.promo.ends) {
+        var b = document.createElement('b'); b.textContent = 'Free period: ' + u.you.limit + ' a day each until ' + u.promo.ends + '.';
+        reset.appendChild(b); reset.appendChild(document.createTextNode(' Then 12 am resets as usual. A resume or a cover letter uses 1.'));
+      } else {
+        reset.textContent = 'Resets at 12 am Newfoundland time. A resume or a cover letter uses 1.';
+      }
+      $('passWrap').hidden = !!u.you.unlimited;
+      if (u.you.unlimited && !$('passBox').hidden && $('passMsg').className.indexOf('ok') < 0) $('passBox').hidden = true;
       box.hidden = false;
     } catch (e) { box.hidden = true; } // offline or a static preview: no bar, the form still works
   }
   refreshUsage();
+
+  /* A pass code (made by the owner for one person) removes the daily limit on this device. */
+  $('passOpen').addEventListener('click', function () {
+    var open = $('passBox').hidden;
+    $('passBox').hidden = !open;
+    $('passOpen').setAttribute('aria-expanded', String(open));
+    if (open) $('passCode').focus();
+  });
+  $('passBox').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var msg = $('passMsg'), go = $('passGo'), code = $('passCode').value.trim();
+    msg.className = 'pass-msg';
+    if (!code) { msg.className = 'pass-msg bad'; msg.textContent = 'Type the pass code you were given.'; $('passCode').focus(); return; }
+    go.disabled = true; msg.textContent = 'Checking…';
+    try {
+      var res = await fetch('/api/pass', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: code }) });
+      var data = {};
+      try { data = await res.json(); } catch (x) { data = {}; }
+      if (!res.ok) throw new Error(data.error || 'That didn’t work. Please try again.');
+      $('passCode').value = '';
+      msg.className = 'pass-msg ok';
+      msg.textContent = 'Pass added. This device has no daily limit now.';
+      await refreshUsage();
+      setTimeout(function () { $('passBox').hidden = true; }, 3500);
+    } catch (ex) {
+      msg.className = 'pass-msg bad';
+      msg.textContent = ex.message || 'That didn’t work. Please check your connection and try again.';
+      $('passCode').select();
+    } finally { go.disabled = false; }
+  });
 
   async function callApi(body, path) {
     try { return await sendToApi(body, path); } finally { refreshUsage(); }

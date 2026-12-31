@@ -288,7 +288,18 @@
           <div class="usage-rows">
           <div class="usage-item"><span class="usage-lbl">Your free rewrites today</span><span class="usage-bar" aria-hidden="true"><i id="uYouBar"></i></span><b id="uYou" class="usage-num"></b></div>
           <div class="usage-item"><span class="usage-lbl">Whole site today</span><span class="usage-bar" aria-hidden="true"><i id="uSiteBar"></i></span><b id="uSite" class="usage-num"></b></div>
-          <span class="usage-reset">Resets at 12 am Newfoundland time. A resume or a cover letter uses 1.</span>
+          <span class="usage-reset" id="uReset">Resets at 12 am Newfoundland time. A resume or a cover letter uses 1.</span>
+          <span class="usage-pass" id="passWrap">
+            <button type="button" class="link-btn" id="passOpen" aria-expanded="false" aria-controls="passBox">Have a pass code?</button>
+          </span>
+          <form class="pass-box" id="passBox" novalidate hidden>
+            <label for="passCode">Pass code</label>
+            <span class="pass-row">
+              <input id="passCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="e.g. NAME-AB12-CD34">
+              <button type="submit" class="pass-go" id="passGo">Use code</button>
+            </span>
+            <span class="pass-msg" id="passMsg" role="status"></span>
+          </form>
           </div>
         </div>
         <p class="fine">Your text is sent to our AI provider to write the result. <a href="#privacy">We don’t store it.</a></p>

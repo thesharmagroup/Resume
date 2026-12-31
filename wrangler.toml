@@ -30,6 +30,12 @@ new_sqlite_classes = ["Limiter"]
 DAILY_PER_IP = "5"
 DAILY_TOTAL = "30"
 REQUIRE_TURNSTILE = "true"
+# Free period: higher limits (a safety cap) until this moment, then the normal limits come back by themselves.
+# 2027-01-02T03:30:00Z is 12:00 am Jan 2 in St. John's, so Jan 1, 11:59 pm is the last free minute.
+# The admin page can end it early. To run another one later, set a new time here and deploy.
+PROMO_UNTIL = "2027-01-02T03:30:00Z"
+PROMO_PER_IP = "20"
+PROMO_TOTAL = "100"
 
 # Secrets: add these in the dashboard (Settings > Variables and Secrets, type Secret), never in this file:
 #   ANTHROPIC_API_KEY, IP_SALT, TURNSTILE_SECRET (optional, recommended)

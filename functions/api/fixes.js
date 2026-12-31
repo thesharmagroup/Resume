@@ -2,6 +2,7 @@ import { LIMITS } from '../../lib/config.js';
 import { HttpError, json, readJSON, assertSameOrigin, clientIp, ipBucket, verifyTurnstile } from '../../lib/http.js';
 import { reserveRun } from '../../lib/limits.js';
 import { isOwner } from '../../lib/admin.js';
+import { hasPass } from '../../lib/passes.js';
 import { makeClient, askClaude } from '../../lib/claude.js';
 import { streamJob } from '../../lib/stream.js';
 import { FIX_PROMPT, FIX_SCHEMA, FixSchema, validateFixes, buildFixContent, mapFixes } from '../../lib/fixes.js';
@@ -20,7 +21,7 @@ async function prepare(request, env) {
     throw new HttpError(403, 'Please complete the “I am human” check and try again.', { code: 'turnstile' });
   }
   const client = makeClient(env);
-  const quota = await reserveRun(env, ipBucket(ip), undefined, { owner: await isOwner(request, env) });
+  const quota = await reserveRun(env, ipBucket(ip), undefined, { owner: await isOwner(request, env), pass: await hasPass(request, env) });
   return { client, input: checked.value, quota };
 }
 

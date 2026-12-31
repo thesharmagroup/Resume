@@ -47,7 +47,20 @@
       <li><span class="st-l">Visitor runs</span><span class="st-n"><span id="sUsed"></span><small id="sOf"></small></span><span class="ad-bar" aria-hidden="true"><i id="sBar"></i></span></li>
       <li><span class="st-l">Visitors</span><span class="st-n" id="sVisitors"></span><small class="ad-note">Different connections that made at least one run</small></li>
       <li><span class="st-l">Your runs</span><span class="st-n" id="sOwner"></span><small class="ad-note">Not counted toward the limit</small></li>
+      <li><span class="st-l">Pass code runs</span><span class="st-n" id="sPass"></span><small class="ad-note">People with a pass code. Not counted toward the limit</small></li>
     </ul>
+
+    <section class="ad-card ad-promo" id="promoCard" aria-labelledby="promoTitle" hidden>
+      <h2 id="promoTitle">Free period is on</h2>
+      <p id="promoText"></p>
+      <button type="button" class="btn-ghost" id="promoEnd">End the free period now</button>
+      <div class="ad-confirm" id="promoConfirm" hidden>
+        <p id="promoQ"></p>
+        <button type="button" class="btn-white sm ad-danger" id="promoYes">End it now</button>
+        <button type="button" class="btn-ghost sm" id="promoNo">Keep it on</button>
+      </div>
+      <p class="ad-status" id="promoStatus" role="status"></p>
+    </section>
 
     <section class="ad-card" aria-labelledby="weekTitle">
       <h2 id="weekTitle">Last 7 days</h2>
@@ -59,13 +72,28 @@
 
     <section class="ad-card" aria-labelledby="limTitle">
       <h2 id="limTitle">Daily limits</h2>
-      <p class="ad-sub">Changes apply straight away, with no redeploy. A resume or a cover letter uses one run.</p>
+      <p class="ad-sub" id="limSub">Changes apply straight away, with no redeploy. A resume or a cover letter uses one run.</p>
       <form id="limForm" class="ad-lim" novalidate>
         <label>Per person<input id="limPer" type="number" min="0" max="1000" step="1" inputmode="numeric" required></label>
         <label>Whole site<input id="limTotal" type="number" min="0" max="1000" step="1" inputmode="numeric" required></label>
         <button type="submit" class="btn-white">Save limits</button>
       </form>
       <p class="ad-status" id="limStatus" role="status"></p>
+    </section>
+
+    <section class="ad-card" aria-labelledby="passTitle">
+      <h2 id="passTitle">Pass codes</h2>
+      <p class="ad-sub">A pass code removes the daily limit for one person. They type it once on each device, under the usage bar on the home page. Nothing about them is recorded.</p>
+      <form id="passForm" class="ad-lim" novalidate>
+        <label>Name for the code<input id="passName" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Sadaf" required></label>
+        <button type="submit" class="btn-white">Make a pass code</button>
+      </form>
+      <div class="ad-newcode" id="newCode" hidden>
+        <p>Give this code to <b id="newCodeFor"></b>. It is shown only once, so copy it now.</p>
+        <div class="ad-coderow"><code id="newCodeVal"></code><button type="button" class="btn-white sm" id="copyCode">Copy</button></div>
+      </div>
+      <p class="ad-status" id="passStatus" role="status"></p>
+      <ul class="ad-passes" id="passList"></ul>
     </section>
 
     <section class="ad-card" aria-labelledby="resetTitle">

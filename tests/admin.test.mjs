@@ -74,11 +74,13 @@ test('the owner changes the limits without a redeploy, sees today and 7 days, an
   assert.equal(stats.today.used, 3);
   assert.equal(stats.today.visitors, 2);
   assert.equal(stats.days.length, 7);
-  assert.deepEqual(stats.limits, { perIp: 5, total: 30 });
+  assert.deepEqual({ perIp: stats.limits.perIp, total: stats.limits.total }, { perIp: 5, total: 30 });
+  assert.equal(stats.limits.promo, null);
 
   const changed = await (await call(env, '/api/admin/limits', { method: 'POST', body: { perIp: 8, total: 50 }, cookie })).json();
-  assert.deepEqual(changed.limits, { perIp: 8, total: 50 });
-  assert.deepEqual(await currentLimits(env), { perIp: 8, total: 50 });
+  assert.deepEqual(changed.limits.base, { perIp: 8, total: 50 });
+  assert.equal(changed.limits.perIp, 8);
+  assert.deepEqual((await currentLimits(env)).base, { perIp: 8, total: 50 });
 
   const reset = await (await call(env, '/api/admin/reset', { method: 'POST', body: {}, cookie })).json();
   assert.equal(reset.today.used, 0);

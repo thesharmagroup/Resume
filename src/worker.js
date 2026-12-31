@@ -4,6 +4,8 @@ import * as cover from '../functions/api/cover.js';
 import * as fixes from '../functions/api/fixes.js';
 import * as usage from '../functions/api/usage.js';
 import { adminRequest } from '../functions/api/admin.js';
+import { redeemPass, passCookie } from '../lib/passes.js';
+import { readJSON, assertSameOrigin, clientIp, ipBucket, handle, json } from '../lib/http.js';
 export { Limiter } from './limiter.js';
 
 const ROUTES = { '/api/tailor': tailor, '/api/cover': cover, '/api/fixes': fixes };
@@ -17,6 +19,9 @@ export default {
       return request.method === 'GET' ? usage.onRequestGet({ request, env }) : new Response('Method not allowed', { status: 405, headers: { allow: 'GET' } });
     }
     if (pathname === '/no-js') return noJsPage();
+    if (pathname === '/api/pass') {
+      return request.method === 'POST' ? passRequest(request, env) : new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } });
+    }
     const route = ROUTES[pathname];
     if (route) {
       const context = { request, env, waitUntil: (p) => ctx.waitUntil(p) };
@@ -36,3 +41,13 @@ function noJsPage() {
     + '<p><a href="/" style="color:#8a3a18">Back to Shortlist</a></p></body></html>';
   return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
+
+/* A visitor typed a pass code (the "Have a pass code?" box). On success the browser gets the sl_pass cookie. */
+const passRequest = (request, env) => handle(async () => {
+  assertSameOrigin(request);
+  const body = await readJSON(request, 512);
+  const token = await redeemPass(env, body.code, ipBucket(clientIp(request)));
+  const res = json({ pass: true });
+  res.headers.append('set-cookie', passCookie(token));
+  return res;
+})();
