@@ -12,7 +12,9 @@
   var TEMPLATES = window.SHORTLIST_TEMPLATES;
 
   var form = $('tool'), title = $('fTitle'), job = $('fJob'), resume = $('fResume'), fileInput = $('fFile');
-  var tabs = [$('tabJob'), $('tabResume')], panels = [$('panelJob'), $('panelResume')];
+  // Three chips, one field shown at a time (the box has one text line, as in the Fastshot design): 0 title, 1 job, 2 resume.
+  var tabs = [$('tabTitle'), $('tabJob'), $('tabResume')], panels = [$('panelTitle'), $('panelJob'), $('panelResume')];
+  var TAB = { title: 0, job: 1, resume: 2 };
   var state = { pdf: '', pdfName: '', busy: false, result: null, demo: false, tsWidget: null, jobTitle: '', tpl: savedTemplate(), viewTpl: '' };
 
   function savedTemplate() {
@@ -35,20 +37,28 @@
     });
     if (focus) tabs[i].focus();
   }
+  var fields = [title, job, resume];
   tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { selectTab(i); (i ? resume : job).focus(); });
+    t.addEventListener('click', function () { selectTab(i); fields[i].focus(); });
     t.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); selectTab(i ? 0 : 1, true); }
+      var n = tabs.length;
+      if (e.key === 'ArrowRight') { e.preventDefault(); selectTab((i + 1) % n, true); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); selectTab((i + n - 1) % n, true); }
       if (e.key === 'Home') { e.preventDefault(); selectTab(0, true); }
-      if (e.key === 'End') { e.preventDefault(); selectTab(1, true); }
+      if (e.key === 'End') { e.preventDefault(); selectTab(n - 1, true); }
     });
+  });
+  // Enter in the job title goes on to the job posting instead of sending the form.
+  title.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); selectTab(TAB.job); job.focus(); }
   });
 
   function readiness() {
     var hasJob = job.value.trim().length >= MIN.job;
     var hasResume = !!state.pdf || resume.value.trim().length >= MIN.resume;
-    tabs[0].classList.toggle('done', hasJob);
-    tabs[1].classList.toggle('done', hasResume);
+    tabs[TAB.title].classList.toggle('done', !!title.value.trim());
+    tabs[TAB.job].classList.toggle('done', hasJob);
+    tabs[TAB.resume].classList.toggle('done', hasResume);
     var ready = title.value.trim() && hasJob && hasResume;
     $('sendBtn').classList.toggle('go', !!ready);
     $('readyText').textContent = ready ? 'Ready' : !hasJob ? 'Add the job' : !hasResume ? 'Add your resume' : 'Add the job title';
@@ -74,14 +84,14 @@
 
   function checkForm() {
     var errors = [];
-    if (!title.value.trim()) errors.push([title, 'Enter the job title you are applying for.', 0]);
-    if (job.value.trim().length < MIN.job) errors.push([job, 'Paste the full job description (the duties and requirements), not just a line.', 0]);
-    if (!state.pdf && resume.value.trim().length < MIN.resume) errors.push([resume, 'Paste your current resume, or upload it as a PDF or Word file.', 1]);
+    if (!title.value.trim()) errors.push([title, 'Enter the job title you are applying for.', TAB.title]);
+    if (job.value.trim().length < MIN.job) errors.push([job, 'Paste the full job description (the duties and requirements), not just a line.', TAB.job]);
+    if (!state.pdf && resume.value.trim().length < MIN.resume) errors.push([resume, 'Paste your current resume, or upload it as a PDF or Word file.', TAB.resume]);
     [title, job, resume].forEach(clearFieldError);
     errors.forEach(function (e) { setFieldError(e[0], e[1]); });
     if (errors.length) {
       var first = errors[0];
-      if (first[0] !== title) selectTab(first[2]);
+      selectTab(first[2]);
       first[0].focus();
     }
     return !errors.length;
@@ -126,7 +136,7 @@
   fileInput.addEventListener('change', async function () {
     var file = fileInput.files && fileInput.files[0];
     if (!file) return;
-    selectTab(1);
+    selectTab(TAB.resume);
     clearFieldError(resume);
     var name = file.name.toLowerCase();
     try {
@@ -183,7 +193,7 @@
     [title, job, resume].forEach(clearFieldError);
     showFormError('');
     readiness();
-    selectTab(1);
+    selectTab(TAB.resume);
     $('readyText').textContent = 'Example loaded';
   });
 
@@ -319,12 +329,13 @@
       $('passWrap').hidden = !!u.you.unlimited;
       if (u.you.unlimited && !$('passBox').hidden && $('passMsg').className.indexOf('ok') < 0) $('passBox').hidden = true;
       // The toolbar label shows your count (where Fastshot shows its model name); it opens the details.
-      $('usageBtnText').textContent = u.you.unlimited ? 'Unlimited' : u.you.used + ' of ' + u.you.limit + ' used';
+      $('usageBtnText').textContent = u.you.unlimited ? 'Unlimited rewrites' : u.you.used + ' of ' + u.you.limit + ' rewrites used today';
       $('usageBtn').setAttribute('aria-label', u.you.unlimited ? 'Unlimited rewrites. Show details' : 'Free rewrites today: ' + u.you.used + ' of ' + u.you.limit + ' used. Show details');
       $('usageBtn').hidden = false;
+      $('usageSep').hidden = false;
     } catch (e) { hideUsage(); } // offline or a static preview: no counter, the form still works
   }
-  function hideUsage() { $('usage').hidden = true; $('usageBtn').hidden = true; $('usageBtn').setAttribute('aria-expanded', 'false'); }
+  function hideUsage() { $('usage').hidden = true; $('usageBtn').hidden = true; $('usageSep').hidden = true; $('usageBtn').setAttribute('aria-expanded', 'false'); }
   function setUsageOpen(open) { $('usage').hidden = !open; $('usageBtn').setAttribute('aria-expanded', String(open)); }
   $('usageBtn').addEventListener('click', function () { setUsageOpen($('usage').hidden); });
   document.addEventListener('keydown', function (e) {

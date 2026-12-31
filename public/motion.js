@@ -9,6 +9,18 @@
   'use strict';
   var root = document.documentElement;
   var MOTION = root.classList.contains('motion-on');
+
+  // Fastshot's entrance plays once. After it ends, or at the first touch or key press, the first screen drops its
+  // entrance animations, so a field shown later by a chip appears at once instead of fading in again.
+  var firstScreen = document.querySelector('.section-one');
+  if (firstScreen) {
+    var settle = function () { firstScreen.classList.add('entered'); };
+    if (!MOTION) settle();
+    else {
+      setTimeout(settle, 2600);
+      ['pointerdown', 'keydown'].forEach(function (t) { firstScreen.addEventListener(t, settle, { once: true, passive: true }); });
+    }
+  }
   var L = window.ShortlistLanding;
   var T = { fast: 160, base: 320, slow: 620, word: 55, hold: 3200, gap: 700 };
   var EASE = 'cubic-bezier(.16,1,.3,1)';

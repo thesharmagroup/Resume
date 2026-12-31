@@ -182,14 +182,16 @@
         <div class="composer" id="composer">
 
           <div class="cform" id="cform">
-            <label class="title-row" for="fTitle">
-              <span class="sr-only">Job title you are applying for</span>
-              <svg class="title-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
-              <input id="fTitle" name="title" type="text" maxlength="120" autocomplete="off" placeholder="Job title, e.g. Data Analyst" aria-describedby="eTitle">
-            </label>
-            <p class="field-err" id="eTitle" hidden></p>
+            <div class="tabpanel" role="tabpanel" id="panelTitle" aria-labelledby="tabTitle">
+              <label class="title-row" for="fTitle">
+                <span class="sr-only">Job title you are applying for</span>
+                <svg class="title-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
+                <input id="fTitle" name="title" type="text" maxlength="120" autocomplete="off" placeholder="Job title, e.g. Data Analyst" aria-describedby="eTitle">
+              </label>
+              <p class="field-err" id="eTitle" hidden></p>
+            </div>
 
-            <div class="tabpanel" role="tabpanel" id="panelJob" aria-labelledby="tabJob">
+            <div class="tabpanel" role="tabpanel" id="panelJob" aria-labelledby="tabJob" hidden>
               <label class="sr-only" for="fJob">Job description</label>
               <textarea id="fJob" name="job" rows="6" maxlength="20000" placeholder="Paste the full job posting: duties, requirements, nice-to-haves…" aria-describedby="eJob"></textarea>
               <p class="field-err" id="eJob" hidden></p>
@@ -212,18 +214,15 @@
 
             <div class="controls tools">
               <div class="chips">
-                <div class="tabs" role="tablist" aria-label="Documents">
-                  <button type="button" role="tab" id="tabJob" aria-controls="panelJob" aria-selected="true" class="tab"><span class="tab-dot" aria-hidden="true"></span>Job description</button>
-                  <button type="button" role="tab" id="tabResume" aria-controls="panelResume" aria-selected="false" tabindex="-1" class="tab"><span class="tab-dot" aria-hidden="true"></span>Your resume</button>
+                <div class="tabs" role="tablist" aria-label="What to fill in">
+                  <button type="button" role="tab" id="tabTitle" aria-controls="panelTitle" aria-selected="true" class="tab"><svg class="tab-ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M6 2.5h4A1.5 1.5 0 0 1 11.5 4v.5H13A1.5 1.5 0 0 1 14.5 6v6.5A1.5 1.5 0 0 1 13 14H3a1.5 1.5 0 0 1-1.5-1.5V6A1.5 1.5 0 0 1 3 4.5h1.5V4A1.5 1.5 0 0 1 6 2.5Zm0 1.4a.1.1 0 0 0-.1.1v.5h4.2V4a.1.1 0 0 0-.1-.1H6Z"/></svg><span>Job title</span></button>
+                  <button type="button" role="tab" id="tabJob" aria-controls="panelJob" aria-selected="false" tabindex="-1" class="tab"><svg class="tab-ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 1.5h5.4L13 5.1V13a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13V3a1.5 1.5 0 0 1 1-1.5Zm1.2 6.3a.6.6 0 0 0 0 1.2h5.6a.6.6 0 0 0 0-1.2H5.2Zm0 2.4a.6.6 0 0 0 0 1.2h3.8a.6.6 0 0 0 0-1.2H5.2ZM9 2.6V5a.6.6 0 0 0 .6.6h2.3L9 2.6Z"/></svg><span>Job posting</span></button>
+                  <button type="button" role="tab" id="tabResume" aria-controls="panelResume" aria-selected="false" tabindex="-1" class="tab"><svg class="tab-ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4.5 1.5h7A1.5 1.5 0 0 1 13 3v10a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13V3a1.5 1.5 0 0 1 1.5-1.5ZM8 3.6a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4Zm-2.6 5.6c-.3 0-.5.3-.4.6.3.8 1.4 1.4 3 1.4s2.7-.6 3-1.4c.1-.3-.1-.6-.4-.6H5.4Z"/></svg><span>Your resume</span></button>
                 </div>
-                <button type="button" class="chip chip-pill" id="exampleBtn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.2 1.1 2.2h5c0-1 .4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
-                  Try an example
-                </button>
               </div>
               <div class="right">
                 <span class="ready sr-only" id="readyText" aria-live="polite"></span>
-                <button type="button" class="model" id="usageBtn" aria-expanded="false" aria-controls="usage" hidden><span id="usageBtnText">Free today</span><svg class="chev" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+                <button type="button" class="model" id="exampleBtn">Try an example</button>
                 <label class="attach" title="Upload resume (PDF, Word or text)">
                   <input type="file" id="fFile" class="sr-only" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"/></svg>
@@ -246,25 +245,6 @@
           </div>
         </div>
       </form>
-        <div class="usage" id="usage" role="region" aria-label="Daily rewrites" hidden>
-          <svg class="usage-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5a8 8 0 1 1 15 0"/><path d="M12 12l3.5-3.5"/><circle cx="12" cy="12" r="1.2"/></svg>
-          <div class="usage-rows">
-          <div class="usage-item"><span class="usage-lbl">Your free rewrites today</span><span class="usage-bar" aria-hidden="true"><i id="uYouBar"></i></span><b id="uYou" class="usage-num"></b></div>
-          <div class="usage-item"><span class="usage-lbl">Whole site today</span><span class="usage-bar" aria-hidden="true"><i id="uSiteBar"></i></span><b id="uSite" class="usage-num"></b></div>
-          <span class="usage-reset" id="uReset">Resets at 12 am Newfoundland time. A resume or a cover letter uses 1.</span>
-          <span class="usage-pass" id="passWrap">
-            <button type="button" class="link-btn" id="passOpen" aria-expanded="false" aria-controls="passBox">Have a pass code?</button>
-          </span>
-          <form class="pass-box" id="passBox" novalidate hidden>
-            <label for="passCode">Pass code</label>
-            <span class="pass-row">
-              <input id="passCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="e.g. NAME-AB12-CD34">
-              <button type="submit" class="pass-go" id="passGo">Use code</button>
-            </span>
-            <span class="pass-msg" id="passMsg" role="status"></span>
-          </form>
-          </div>
-        </div>
         </div>
         <div class="studio-r">
           <p class="studio-top">Live preview</p>
@@ -311,9 +291,27 @@
     </div>
 
     <div class="proof">
-      <p class="proof-cap">Your text is sent to our AI provider only to write the result. <a href="#privacy">We don’t store it.</a></p>
+      <p class="proof-cap"><button type="button" class="cap-btn" id="usageBtn" aria-expanded="false" aria-controls="usage" hidden><span id="usageBtnText"></span></button><span class="cap-sep" id="usageSep" hidden aria-hidden="true"> · </span><a href="#privacy">Free, no sign-up. We don’t store your text.</a></p>
+          <div class="usage" id="usage" role="region" aria-label="Daily rewrites" hidden>
+            <svg class="usage-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5a8 8 0 1 1 15 0"/><path d="M12 12l3.5-3.5"/><circle cx="12" cy="12" r="1.2"/></svg>
+            <div class="usage-rows">
+            <div class="usage-item"><span class="usage-lbl">Your free rewrites today</span><span class="usage-bar" aria-hidden="true"><i id="uYouBar"></i></span><b id="uYou" class="usage-num"></b></div>
+            <div class="usage-item"><span class="usage-lbl">Whole site today</span><span class="usage-bar" aria-hidden="true"><i id="uSiteBar"></i></span><b id="uSite" class="usage-num"></b></div>
+            <span class="usage-reset" id="uReset">Resets at 12 am Newfoundland time. A resume or a cover letter uses 1.</span>
+            <span class="usage-pass" id="passWrap">
+              <button type="button" class="link-btn" id="passOpen" aria-expanded="false" aria-controls="passBox">Have a pass code?</button>
+            </span>
+            <form class="pass-box" id="passBox" novalidate hidden>
+              <label for="passCode">Pass code</label>
+              <span class="pass-row">
+                <input id="passCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="e.g. NAME-AB12-CD34">
+                <button type="submit" class="pass-go" id="passGo">Use code</button>
+              </span>
+              <span class="pass-msg" id="passMsg" role="status"></span>
+            </form>
+            </div>
+          </div>
       <ul class="trust" aria-label="What you get">
-        <li>Free, no sign-up</li>
         <li>Nothing invented</li>
         <li>One-column ATS layout</li>
         <li>Word and PDF downloads</li>
