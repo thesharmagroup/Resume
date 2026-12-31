@@ -149,10 +149,9 @@
   // Hero, in reading order.
   var h1 = document.querySelector('.hero h1');
   if (h1) h1.style.setProperty('--base', '150ms');
-  mark(document.querySelector('.hero .eyebrow'), '', 60);
-  mark(document.querySelector('.hero .subtitle'), '', 700);
   mark(document.querySelector('.hero-card'), 'lift', 850);
   mark(document.querySelector('.hero-under'), '', 1000);
+  mark(document.querySelector('.proof'), '', 1150);
   mark(document.querySelector('.m-score'), 'pop', 1350);
   mark(document.querySelector('.m-pill-a'), 'tag', 1500);
   mark(document.querySelector('.m-pill-b'), 'tag', 1600);

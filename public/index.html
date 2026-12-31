@@ -168,9 +168,7 @@
 
     <div class="hero">
       <div class="hero-head">
-        <span class="eyebrow">Free ATS resume tailor</span>
-        <h1 class="h-display" data-split>Your resume, <br><span class="hl">rewritten for the job</span></h1>
-        <p class="subtitle">Paste a job posting and your resume. In about a minute you get an ATS-ready rewrite in Word and PDF, built only from what you’ve really done.</p>
+        <h1 class="h-display" data-split>Your resume, <span class="hl">rewritten for the job</span></h1>
       </div>
 
       <div class="hero-card">
@@ -190,11 +188,6 @@
             </label>
             <p class="field-err" id="eTitle" hidden></p>
 
-            <div class="tabs" role="tablist" aria-label="Documents">
-              <button type="button" role="tab" id="tabJob" aria-controls="panelJob" aria-selected="true" class="tab"><span class="tab-dot" aria-hidden="true"></span>Job description</button>
-              <button type="button" role="tab" id="tabResume" aria-controls="panelResume" aria-selected="false" tabindex="-1" class="tab"><span class="tab-dot" aria-hidden="true"></span>Your resume</button>
-            </div>
-
             <div class="tabpanel" role="tabpanel" id="panelJob" aria-labelledby="tabJob">
               <label class="sr-only" for="fJob">Job description</label>
               <textarea id="fJob" name="job" rows="6" maxlength="20000" placeholder="Paste the full job posting: duties, requirements, nice-to-haves…" aria-describedby="eJob"></textarea>
@@ -208,7 +201,7 @@
                 <button type="button" id="fileRemove" class="file-x" aria-label="Remove uploaded file">×</button>
               </div>
               <label class="sr-only" for="fResume">Your current resume</label>
-              <textarea id="fResume" name="resume" rows="6" maxlength="40000" placeholder="Paste your current resume here, or use Upload resume for a PDF or Word file." aria-describedby="eResume"></textarea>
+              <textarea id="fResume" name="resume" rows="6" maxlength="40000" placeholder="Paste your current resume here, or attach a PDF or Word file with the paperclip." aria-describedby="eResume"></textarea>
               <p class="field-err" id="eResume" hidden></p>
             </div>
 
@@ -217,18 +210,22 @@
             </div>
 
             <div class="controls">
-              <label class="chip chip-pill upload" title="Upload resume (PDF, Word or text)">
-                <input type="file" id="fFile" class="sr-only" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"/></svg>
-                Upload resume<span class="sr-only"> as a PDF, Word or text file</span>
-              </label>
+              <div class="tabs" role="tablist" aria-label="Documents">
+              <button type="button" role="tab" id="tabJob" aria-controls="panelJob" aria-selected="true" class="tab"><span class="tab-dot" aria-hidden="true"></span>Job description</button>
+              <button type="button" role="tab" id="tabResume" aria-controls="panelResume" aria-selected="false" tabindex="-1" class="tab"><span class="tab-dot" aria-hidden="true"></span>Your resume</button>
+            </div>
               <button type="button" class="chip chip-pill" id="exampleBtn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.2 1.1 2.2h5c0-1 .4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg>
                 Try an example
               </button>
-              <span class="ready" id="readyText" aria-live="polite"></span>
               <span class="spacer"></span>
-              <button type="submit" class="send" id="sendBtn"><span class="send-inner">Tailor my resume<svg class="send-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></button>
+              <span class="ready" id="readyText" aria-live="polite"></span>
+              <label class="attach" title="Upload resume (PDF, Word or text)">
+                <input type="file" id="fFile" class="sr-only" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"/></svg>
+                <span class="sr-only">Upload your resume as a PDF, Word or text file</span>
+              </label>
+              <button type="submit" class="send" id="sendBtn" title="Tailor my resume"><span class="send-inner"><svg class="send-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg><span class="send-label">Tailor my resume</span></span></button>
             </div>
           </div>
 
@@ -306,15 +303,18 @@
         </div>
         <p class="fine">Your text is sent to our AI provider to write the result. <a href="#privacy">We don’t store it.</a></p>
       </div>
+      </div>
 
+    </div>
+
+    <div class="proof">
+      <p class="proof-cap">Paste a job posting and your resume. In about a minute you get an ATS-ready rewrite in Word and PDF, built only from what you’ve really done.</p>
       <ul class="trust" aria-label="What you get">
         <li>Free, no sign-up</li>
         <li>Nothing invented</li>
         <li>One-column ATS layout</li>
         <li>Word and PDF downloads</li>
       </ul>
-      </div>
-
     </div>
   </div>
 
