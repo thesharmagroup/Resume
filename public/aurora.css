@@ -39,9 +39,12 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:conic-gradient(var(--pink),var(--amber),var(--mint),var(--sky),var(--violet),var(--pink))}
 
 /* ---------- first screen: bright colour light drifting on white ---------- */
-.section-one{position:relative;isolation:isolate;overflow:hidden;overflow:clip;background:var(--page);color:var(--ink)}
+.section-one{position:relative;z-index:3;isolation:isolate;overflow:hidden;overflow:clip;background:var(--page);color:var(--ink)}
+/* z-index 3: the fixed top bar and phone menu live inside this layer, so the whole layer sits above the colour panels below */
 .section-one::after{content:none}
 .section-one>*{position:relative;z-index:1}
+/* the phone menu is a child too: keep it floating over the whole screen, not in the page */
+.section-one>.overlay{position:fixed;z-index:50}
 .section-one>.hero-bg{position:absolute;z-index:0;inset:0;overflow:hidden}
 .aurora{position:absolute;inset:0;overflow:hidden}
 .aurora i{position:absolute;width:56vmax;height:56vmax;border-radius:50%;opacity:.6;will-change:transform}

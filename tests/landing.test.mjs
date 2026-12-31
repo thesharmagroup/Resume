@@ -110,3 +110,16 @@ test('activeStep: the last step whose top has passed the trigger line, never ski
   assert.equal(L.activeStep([-900, -500, -100], 360), 2, 'after the last: still the last');
   assert.equal(L.activeStep([], 360), 0);
 });
+
+test('the phone menu floats over the page instead of taking space under the form', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const css = await readFile(new URL('../public/aurora.css', import.meta.url), 'utf8');
+  // aurora.css gives the first screen's direct children position:relative; the menu is one of them,
+  // so it must be put back to fixed, or it sits in the page as a ~460px blank gap on phones
+  if (/\.section-one>\*\{[^}]*position:relative/.test(css)) {
+    assert.match(css, /\.section-one>\.overlay\{[^}]*position:fixed/);
+  }
+  // the first screen is its own layer (isolation) holding the fixed top bar and menu: it must sit above the panels
+  const one = css.match(/\.section-one\{([^}]*)\}/)[1];
+  if (/isolation:isolate/.test(one)) assert.match(one, /z-index:[1-9]/);
+});
