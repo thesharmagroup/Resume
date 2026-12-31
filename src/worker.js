@@ -5,6 +5,7 @@ import * as fixes from '../functions/api/fixes.js';
 import * as usage from '../functions/api/usage.js';
 import { adminRequest } from '../functions/api/admin.js';
 import { redeemPass, passCookie } from '../lib/passes.js';
+import { maintenanceOn, maintenanceResponse } from '../lib/maintenance.js';
 import { readJSON, assertSameOrigin, clientIp, ipBucket, handle, json } from '../lib/http.js';
 export { Limiter } from './limiter.js';
 
@@ -13,6 +14,10 @@ const ROUTES = { '/api/tailor': tailor, '/api/cover': cover, '/api/fixes': fixes
 export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
+    if (maintenanceOn(env)) {
+      const paused = await maintenanceResponse(request, env, pathname);
+      if (paused) return paused;
+    }
     const admin = /^\/api\/admin\/([a-z]+)$/.exec(pathname);
     if (admin) return adminRequest({ request, env }, admin[1]);
     if (pathname === '/api/usage') {

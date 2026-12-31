@@ -10,6 +10,9 @@ enabled = true
 [assets]
 directory = "./public"
 binding = "ASSETS"
+# Pages go through the Worker first so maintenance mode can answer for them (lib/maintenance.js).
+# Scripts, styles, images and the admin page are still served straight from the files.
+run_worker_first = ["/", "/index.html", "/guides/*", "/resume-help-st-johns/*"]
 
 # The admin page's saved limits.
 [[kv_namespaces]]
@@ -30,6 +33,9 @@ new_sqlite_classes = ["Limiter"]
 DAILY_PER_IP = "5"
 DAILY_TOTAL = "30"
 REQUIRE_TURNSTILE = "true"
+# Maintenance: "true" shows visitors a "back soon" page (503) and pauses the tool; the signed-in owner still
+# sees the real site. Set back to "false" and deploy to reopen.
+MAINTENANCE = "true"
 # Free period: higher limits (a safety cap) until this moment, then the normal limits come back by themselves.
 # 2027-01-02T03:30:00Z is 12:00 am Jan 2 in St. John's, so Jan 1, 11:59 pm is the last free minute.
 # The admin page can end it early. To run another one later, set a new time here and deploy.
