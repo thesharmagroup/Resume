@@ -25,7 +25,7 @@
     if (open) { ov.removeAttribute('inert'); closeBtn.focus(); }
     else { ov.setAttribute('inert', ''); }
   }
-  burger.addEventListener('click', function () { setMenu(true); });
+  burger.addEventListener('click', function () { setMenu(!ov.classList.contains('open')); });
   closeBtn.addEventListener('click', function () { setMenu(false); burger.focus(); });
   ov.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) {
@@ -36,7 +36,7 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  window.addEventListener('resize', function () { if (innerWidth > 1024 && ov.classList.contains('open')) setMenu(false); });
+  window.addEventListener('resize', function () { if (innerWidth > 767 && ov.classList.contains('open')) setMenu(false); });
 
   /* ---------- FAQ: answers open and close smoothly ---------- */
   document.querySelectorAll('.faq details').forEach(function (d) {
@@ -147,11 +147,7 @@
     el.style.setProperty('--appear-delay', (delay || 0) + 'ms');
   }
   // Hero, in reading order.
-  var h1 = document.querySelector('.hero h1');
-  if (h1) h1.style.setProperty('--base', '150ms');
-  mark(document.querySelector('.hero-card'), 'lift', 850);
-  mark(document.querySelector('.hero-under'), '', 1000);
-  mark(document.querySelector('.proof'), '', 1150);
+  // (the first screen plays its own entrance in CSS, Fastshot's; this covers the live preview card)
   mark(document.querySelector('.m-score'), 'pop', 1350);
   mark(document.querySelector('.m-pill-a'), 'tag', 1500);
   mark(document.querySelector('.m-pill-b'), 'tag', 1600);
@@ -161,7 +157,6 @@
   Promise.race([heroFonts, sleep(450)]).then(function () {
     requestAnimationFrame(function () { requestAnimationFrame(function () {
       document.querySelectorAll('.section-one [data-appear]').forEach(function (el) { el.classList.add('in'); });
-      if (h1) h1.classList.add('in');
     }); });
   });
   // Sections below the fold: each group's children appear in turn as the group scrolls in.

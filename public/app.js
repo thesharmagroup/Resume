@@ -299,13 +299,12 @@
     num.textContent = u.used + ' of ' + u.limit + ' used';
   }
   async function refreshUsage() {
-    var box = $('usage');
     try {
       var res = await fetch('/api/usage', { cache: 'no-store' });
       var type = res.headers.get('content-type') || '';
-      if (!res.ok || type.indexOf('application/json') < 0) { box.hidden = true; return; }
+      if (!res.ok || type.indexOf('application/json') < 0) { hideUsage(); return; }
       var u = await res.json();
-      if (!u.you || !u.site) { box.hidden = true; return; }
+      if (!u.you || !u.site) { hideUsage(); return; }
       drawUsageRow($('uYouBar'), $('uYou'), u.you);
       if (u.you.unlimited) { $('uYouBar').style.width = '0%'; $('uYou').textContent = u.you.reason === 'pass' ? 'Unlimited (pass code)' : 'Unlimited (site owner)'; }
       drawUsageRow($('uSiteBar'), $('uSite'), u.site);
@@ -319,9 +318,22 @@
       }
       $('passWrap').hidden = !!u.you.unlimited;
       if (u.you.unlimited && !$('passBox').hidden && $('passMsg').className.indexOf('ok') < 0) $('passBox').hidden = true;
-      box.hidden = false;
-    } catch (e) { box.hidden = true; } // offline or a static preview: no bar, the form still works
+      // The toolbar label shows your count (where Fastshot shows its model name); it opens the details.
+      $('usageBtnText').textContent = u.you.unlimited ? 'Unlimited' : u.you.used + ' of ' + u.you.limit + ' used';
+      $('usageBtn').setAttribute('aria-label', u.you.unlimited ? 'Unlimited rewrites. Show details' : 'Free rewrites today: ' + u.you.used + ' of ' + u.you.limit + ' used. Show details');
+      $('usageBtn').hidden = false;
+    } catch (e) { hideUsage(); } // offline or a static preview: no counter, the form still works
   }
+  function hideUsage() { $('usage').hidden = true; $('usageBtn').hidden = true; $('usageBtn').setAttribute('aria-expanded', 'false'); }
+  function setUsageOpen(open) { $('usage').hidden = !open; $('usageBtn').setAttribute('aria-expanded', String(open)); }
+  $('usageBtn').addEventListener('click', function () { setUsageOpen($('usage').hidden); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !$('usage').hidden) { setUsageOpen(false); $('usageBtn').focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if ($('usage').hidden || $('usage').contains(e.target) || $('usageBtn').contains(e.target)) return;
+    setUsageOpen(false);
+  });
   refreshUsage();
 
   /* A pass code (made by the owner for one person) removes the daily limit on this device. */

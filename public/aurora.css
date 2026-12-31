@@ -1,6 +1,6 @@
-/* Shortlist theme: Fastshot's hero with the colours turned up. A vivid sunrise lake video fills the first screen
-   under a white nav and one quiet white headline; the form is Fastshot's smoky glass prompt box with small chips,
-   a paperclip and its round orange send button; the caption and the trust line close the screen at the bottom,
+/* Shortlist theme. The first screen is Fastshot's hero, built from its MotionSites spec, with a brighter sunrise
+   video: a white nav, one quiet white headline, Fastshot's dark glass prompt box (text on top, chips, a small
+   label, a paperclip and the round orange send at the bottom) and a caption over a row of promises at the foot,
    where Fastshot shows its logos. Below, each section is its own pastel panel: lilac for How it works, sunflower
    for ATS, mint for Privacy, sky to lavender for the FAQ, peach for the closing banner. Loaded after styles.css. */
 
@@ -37,122 +37,153 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em}
   color:var(--ink);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:conic-gradient(var(--pink),var(--amber),var(--mint),var(--sky),var(--violet),var(--pink))}
 
-/* ---------- first screen: Fastshot's hero. The video fills the screen; the nav, the headline and the prompt box
-   sit on it, and the caption and trust line sit at the bottom, where Fastshot shows "Built by engineers from" ---------- */
-.section-one{position:relative;z-index:3;isolation:isolate;overflow:hidden;overflow:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#56607c;color:#fff}
+/* ---------- first screen: Fastshot's hero, from its spec. Sizes use its 1560 x 1008 frame: 1u is one reference
+   pixel at that size and scales with the screen. Text keeps a readable minimum (Fastshot's box text is about 8px
+   on a laptop), so on smaller laptops the box is a little larger than Fastshot's. ---------- */
+.section-one{--u:min(.06410256vw,.12400794vh);--vu:.09920635vh;--top:41;--bottom:106;
+  --chip-h:max(calc(30*var(--u)),32px);--send-d:max(calc(35*var(--u)),40px);--att:max(calc(19.79*var(--u)),18px);--card-w:max(calc(708*var(--u)),640px);
+  --e-primary:cubic-bezier(.16,1,.3,1);--e-soft:cubic-bezier(.22,1,.36,1);
+  position:relative;z-index:3;isolation:isolate;overflow:hidden;overflow:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#0a0d12;color:#fff}
+@supports (height:100dvh){.section-one{--u:min(.06410256vw,.12400794dvh);--vu:.09920635dvh}}
+@media (min-width:1561px){.section-one{--top:27;--bottom:74}}
 /* z-index 3: the fixed top bar and phone menu live inside this layer, so the whole layer sits above the colour panels below */
 .section-one::after{content:none}
 .section-one>*{position:relative;z-index:1}
 /* the phone menu is a child too: keep it floating over the whole screen, not in the page */
 .section-one>.overlay{position:fixed;z-index:50}
 .section-one>.hero-bg{position:absolute;z-index:0;inset:0;overflow:hidden}
-.section-one>.page{flex:1;display:flex;flex-direction:column}
+.section-one>.page{flex:1;display:flex;flex-direction:column;padding:calc(var(--top)*var(--vu) + 43*var(--u)) calc(225*var(--u)) calc(var(--bottom)*var(--vu))}
 /* the video is never panned or zoomed, as in Fastshot; the still shows until it plays (and stays with reduced motion) */
 .hero-bg .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
-/* a soft shade at the top (nav) and the bottom (caption and trust line) keeps the white text readable on the bright video */
-.hero-bg .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,12,34,.32) 0%,rgba(16,12,34,0) 17%),linear-gradient(0deg,rgba(16,12,34,.5) 0%,rgba(16,12,34,0) 32%)}
+/* the video is brighter than Fastshot's, so a soft shade at the top and the foot keeps the white text readable */
+.hero-bg .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,24,.32) 0%,rgba(10,8,24,0) 17%),linear-gradient(0deg,rgba(10,8,24,.5) 0%,rgba(10,8,24,0) 32%)}
 @keyframes drift1{to{transform:translate3d(8vmax,6vmax,0) scale(1.12)}}
 @keyframes drift2{to{transform:translate3d(-9vmax,7vmax,0) scale(.92)}}
 @keyframes drift3{to{transform:translate3d(10vmax,-6vmax,0) scale(1.08)}}
 
-/* ---------- nav: Fastshot's, white on the video, with its dark glass button; a light glass bar once scrolled ---------- */
+/* ---------- nav: brand left, four links centred, Fastshot's dark "Get Started" button right; light glass once scrolled ---------- */
 .page{padding:0}
-.topbar{position:fixed;inset:0 0 auto 0;z-index:40;max-width:none;margin:0;padding:16px 0;display:block;transition:background-color .5s var(--ease),padding .5s var(--ease),box-shadow .5s var(--ease)}
+.topbar{position:fixed;inset:0 0 auto 0;z-index:40;max-width:none;margin:0;padding:calc(var(--top)*var(--vu)) 0 0;display:block;transition:background-color .5s var(--ease),padding .5s var(--ease),box-shadow .5s var(--ease)}
 .topbar::before{content:none}
-.topbar.scrolled{background:rgba(253,252,255,.86);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);padding:8px 0;box-shadow:0 1px 0 var(--rule)}
-.topbar-in{max-width:1120px;margin:0 auto;padding:0 clamp(16px,3vw,24px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.topbar.scrolled{background:rgba(253,252,255,.86);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);padding:6px 0;box-shadow:0 1px 0 var(--rule)}
+.topbar-in{max-width:none;height:max(calc(43*var(--u)),40px);margin:0;padding:0 calc(225*var(--u));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
 .topbar nav{margin:0}
-.logo{justify-self:start;gap:.5em;color:var(--ink)}
-.logo svg{width:32px;height:32px;transition:transform .8s var(--ease)}
+.logo{justify-self:start;gap:calc(12*var(--u));color:var(--ink)}
+.logo svg{width:max(calc(34*var(--u)),28px);height:max(calc(34*var(--u)),28px);transition:transform .8s var(--ease)}
 .logo:hover svg{transform:rotate(-8deg) scale(1.05)}
-.logo-word{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;font-size:1.14rem;color:var(--ink)}
-.topbar .logo-word{color:#fff;text-shadow:0 1px 10px rgba(16,12,34,.35);transition:color .3s}
+.logo-word{font-family:var(--sans);font-weight:500;letter-spacing:-.0154em;font-size:max(calc(18.49*var(--u)),16px);color:var(--ink)}
+.topbar .logo-word{display:inline-block;color:#fff;font-variation-settings:"opsz" 32;transform:translateY(calc(1*var(--u)));text-shadow:0 calc(1*var(--u)) calc(10*var(--u)) rgba(0,0,0,.3);transition:color .3s}
 .topbar.scrolled .logo-word{color:var(--ink);text-shadow:none}
-.nav-links{gap:10px}
-.nav-links a.pill{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;color:#fff;font-size:1.06rem;font-weight:500;letter-spacing:-.01em;text-shadow:0 1px 10px rgba(16,12,34,.45);transition:color .3s,background-color .2s}
-.nav-links a.pill:hover{color:#fff;background:rgba(255,255,255,.14)}
+.nav-links{gap:calc(50*var(--u))}
+.nav-links a.pill{display:inline-flex;align-items:center;min-height:40px;padding:0;border-radius:6px;background:none;color:#fff;font-size:max(calc(21.69*var(--u)),15px);font-weight:400;letter-spacing:-.0115em;line-height:1.2;
+  text-shadow:0 calc(1*var(--u)) calc(12*var(--u)) rgba(0,0,0,.32);transition:opacity .18s ease,color .3s}
+.nav-links a.pill:hover{opacity:.72;color:#fff;background:none}
 .topbar.scrolled .nav-links a.pill{color:var(--text);text-shadow:none}
-.topbar.scrolled .nav-links a.pill:hover{color:var(--ink);background:rgba(22,18,46,.05)}
+.topbar.scrolled .nav-links a.pill:hover{opacity:1;color:var(--ink)}
 .top-right{justify-self:end}
-.topbar .btn-top{min-height:42px;padding:0 20px;border-radius:10px;background:linear-gradient(180deg,#36343e,#1b1a21);color:#fff;font-weight:600;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(0,0,0,.22),0 10px 24px -10px rgba(0,0,0,.6)}
-.topbar .btn-top:hover{background:linear-gradient(180deg,#42404b,#24232b);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1px rgba(0,0,0,.22),0 14px 28px -12px rgba(0,0,0,.65)}
-.topbar .burger{background:rgba(20,16,36,.3);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
-.topbar .burger span{background:#fff}
-.topbar.scrolled .burger,.burger[aria-expanded="true"]{background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 1px var(--rule)}
-.topbar.scrolled .burger span,.burger[aria-expanded="true"] span{background:var(--ink)}
-.overlay{background:rgba(253,252,255,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:var(--ink)}
-.overlay li a{font-weight:500;letter-spacing:-.03em;font-size:2rem}
-.overlay li:nth-child(1) a:hover{color:#db2777}.overlay li:nth-child(2) a:hover{color:#c2410c}
-.overlay li:nth-child(3) a:hover{color:#047857}.overlay li:nth-child(4) a:hover{color:#0369a1}
+.topbar .btn-top{display:inline-flex;align-items:center;justify-content:center;height:max(calc(43*var(--u)),40px);min-height:0;min-width:calc(140*var(--u));padding:0 calc(18*var(--u));border-radius:calc(12*var(--u));
+  background:linear-gradient(180deg,#3d3d3f 0%,#1d1d20 100%);color:#fff;font-size:max(calc(15.7*var(--u)),14px);font-weight:520;letter-spacing:-.0127em;
+  box-shadow:inset 0 calc(1*var(--u)) 0 rgba(255,255,255,.1),0 calc(2*var(--u)) calc(14*var(--u)) rgba(0,0,0,.28);transition:filter .15s,transform .15s}
+.topbar .btn-top:hover{background:linear-gradient(180deg,#3d3d3f 0%,#1d1d20 100%);filter:brightness(1.16);transform:none;box-shadow:inset 0 calc(1*var(--u)) 0 rgba(255,255,255,.1),0 calc(2*var(--u)) calc(14*var(--u)) rgba(0,0,0,.28)}
+.topbar .btn-top:active{transform:translateY(1px)}
+/* Fastshot's phone burger: a 38px glass square with two bars */
+.burger{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.burger span{left:calc(50% - 8.5px);right:auto;width:17px;background:#fff}
+.burger span:nth-child(1){top:13px}.burger span:nth-child(2){display:none}.burger span:nth-child(3){top:23px}
+.burger[aria-expanded="true"] span:nth-child(1),.burger.is-x span:nth-child(1){top:18px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(3),.burger.is-x span:nth-child(3){top:18px;transform:rotate(-45deg)}
+.topbar.scrolled .burger{background:rgba(22,18,46,.06);box-shadow:inset 0 0 0 1px var(--rule)}
+.topbar.scrolled .burger span{background:var(--ink)}
+/* the phone menu: Fastshot's dark glass sheet, dropping in over the top bar */
+.overlay{inset:max(10px,env(safe-area-inset-top)) 12px auto 12px;height:auto;max-height:calc(100dvh - 24px);overflow:auto;padding:10px 14px 14px;border-radius:16px;color:#fff;
+  background:rgba(24,24,27,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 24px 60px -20px rgba(0,0,0,.6);
+  transform:translateY(-6px);transition:opacity .25s ease,transform .32s cubic-bezier(.4,0,.2,1),visibility 0s linear .32s}
+.overlay.open{transform:none;transition:opacity .25s ease,transform .32s cubic-bezier(.4,0,.2,1),visibility 0s}
+.overlay-top{padding:0 0 8px 4px;border-bottom-color:rgba(255,255,255,.09)}
+.overlay .logo-word.big{color:#fff;font-size:1.1rem}
+.overlay ul{flex:none;justify-content:flex-start;gap:0;padding:4px 0 14px}
+.overlay li a{padding:13px 4px;font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:-.005em;color:#fff;border-bottom-color:rgba(255,255,255,.08);transition:opacity .18s}
+.overlay li a:hover{opacity:.72;color:#fff}
+.overlay-foot .btn-white{min-height:40px;padding:0 1em;border-radius:11px;font-size:15px}
 
-/* ---------- headline: Fastshot's one quiet white line; the job words take the sunrise's colours ---------- */
-.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:100%;max-width:1320px;margin:0 auto;padding:104px clamp(16px,3vw,24px) 24px}
-.hero-head{position:relative;text-align:center;padding:0 8px}
-/* a soft dark glow behind the words, so white and the pale sunrise colours stay readable on the bright sky */
-.hero-head::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(1180px,135%);height:330%;transform:translate(-50%,-50%);pointer-events:none;
-  background:radial-gradient(closest-side,rgba(16,12,34,.58) 0%,rgba(16,12,34,.5) 48%,rgba(16,12,34,.2) 80%,rgba(16,12,34,0) 100%)}
-.h-display{margin:0 auto;max-width:none;font-family:var(--sans);font-weight:500;font-variation-settings:normal;font-size:clamp(2rem,2.9vw,2.8rem);line-height:1.14;letter-spacing:-.022em;color:#fff;text-wrap:balance}
-.h-display .hl{background:linear-gradient(90deg,#ffc9b0,#ffe6a0 35%,#ffcfe4 68%,#d6d4ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.h-display.split .hl{background:none;-webkit-text-fill-color:currentColor}
-.h-display.split .hl .w>span{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.h-display.split .hl .w:nth-child(1)>span{background-image:linear-gradient(90deg,#ffc9b0,#ffd9a6)}
-.h-display.split .hl .w:nth-child(2)>span{background-image:linear-gradient(90deg,#ffe0a0,#ffe6a0)}
-.h-display.split .hl .w:nth-child(3)>span{background-image:linear-gradient(90deg,#ffd3dc,#ffcfe4)}
-.h-display.split .hl .w:nth-child(4)>span{background-image:linear-gradient(90deg,#e6d6ff,#d0dcff)}
+/* ---------- headline: Fastshot's one quiet white line ---------- */
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:100%;max-width:none;margin:0;padding:0 0 calc(4*var(--vu))}
+.hero-head{position:relative;text-align:center;padding:0}
+/* a soft dark glow behind the words keeps white readable on the brighter sky */
+.hero-head::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(1180px,140%);height:340%;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(closest-side,rgba(10,8,24,.55) 0%,rgba(10,8,24,.46) 48%,rgba(10,8,24,.18) 80%,rgba(10,8,24,0) 100%)}
+.h-display{margin:0;max-width:none;font-family:var(--sans);font-weight:410;font-variation-settings:"opsz" 32;font-size:max(calc(36.25*var(--u)),28px);line-height:1.1;letter-spacing:.0018em;color:#fff;
+  text-shadow:0 calc(2*var(--u)) calc(22*var(--u)) rgba(0,0,0,.3);text-wrap:balance}
 
-/* ---------- the prompt box: Fastshot's smoky glass, with its chips, paperclip and round orange send ---------- */
-.hero-card{position:relative;width:100%;margin-top:clamp(24px,4.2vh,44px)}
-.studio{position:relative;max-width:700px;margin:0 auto}
+/* ---------- the prompt box: Fastshot's card. Two bands: the text on top, the toolbar along the bottom ---------- */
+.hero-card{position:relative;width:var(--card-w);max-width:100%;margin-top:calc(51*var(--vu))}
+.studio{position:relative;display:block;max-width:none;margin:0}
 /* Fastshot has one prompt box: the live preview card stays in the page (its script only runs when it's visible) but isn't shown */
 .studio-r,.studio-top{display:none}
-.studio-l{min-width:0}
+.studio-l{position:relative;min-width:0}
 .composer-shell{margin:0}
-.composer{position:relative;border-radius:18px;padding:12px 12px 10px 16px;color:#fff;background:rgba(22,18,34,.58);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),inset 0 1px 0 rgba(255,255,255,.08),0 26px 60px -20px rgba(10,6,24,.65);transition:box-shadow .25s ease}
-/* the box's ring shows where you're typing, in Fastshot's peach */
-.composer:focus-within{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 0 0 3px rgba(251,188,148,.6),0 26px 60px -20px rgba(10,6,24,.65)}
-.title-row{padding:.15em .1em .5em;border-bottom:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.72)}
-.title-row input{color:#fff;font-size:1rem;font-weight:500}
-.title-row input::placeholder,.composer .tabpanel textarea::placeholder{color:rgba(255,255,255,.8)}
-.title-row:focus-within{border-bottom-color:rgba(251,188,148,.85);color:#ffd2b5}
-.composer .tabpanel textarea{min-height:56px;height:clamp(64px,9vh,96px);background:transparent;border:0;border-radius:8px;padding:.6em .1em .4em;color:#fff;font-size:.98rem;line-height:1.5}
+.composer{position:relative;border-radius:max(calc(26*var(--u)),20px);padding:max(calc(24*var(--u)),18px) max(calc(14*var(--u)),12px) max(calc(14*var(--u)),12px) max(calc(19*var(--u)),14px);color:#f4f4f5;
+  background:rgba(41,41,43,.955);-webkit-backdrop-filter:blur(calc(26*var(--u))) saturate(112%);backdrop-filter:blur(calc(26*var(--u))) saturate(112%);
+  box-shadow:inset 0 0 0 1px rgba(214,228,255,.14),0 calc(22*var(--u)) calc(60*var(--u)) rgba(0,0,0,.3);transition:box-shadow .25s ease}
+.composer:focus-within{box-shadow:inset 0 0 0 1px rgba(248,178,133,.55),0 calc(22*var(--u)) calc(60*var(--u)) rgba(0,0,0,.3)}
+/* top band: the job title, then the text area for the job posting or the resume */
+.title-row{margin:0 calc(10*var(--u)) 0 calc(8*var(--u));padding:0 0 max(calc(8*var(--u)),7px);border-bottom:1px solid rgba(255,255,255,.07);color:#9a9b9e}
+.title-row .title-ic{display:none}
+.title-row input,.composer .tabpanel textarea{font-size:max(calc(9.97*var(--u)),15px);font-weight:400;letter-spacing:.007em;color:#f4f4f5}
+.title-row input{padding:.15em 0}
+.title-row input::placeholder,.composer .tabpanel textarea::placeholder{color:#9a9b9e;font-weight:400}
+.title-row:focus-within{border-bottom-color:rgba(248,178,133,.6)}
+.composer .tabpanel{margin:0 calc(10*var(--u)) 0 calc(8*var(--u))}
+.composer .tabpanel textarea{height:max(calc(46*var(--u)),3.3em);min-height:0;max-height:none;resize:none;margin:0;padding:max(calc(9*var(--u)),8px) 0 0;background:transparent;border:0;border-radius:0;line-height:1.4}
 .composer .tabpanel textarea:focus{background:transparent;box-shadow:none}
 .composer .tabpanel textarea[aria-invalid="true"],.title-row input[aria-invalid="true"]{box-shadow:inset 0 -2px 0 #ff9aa8}
-.composer .field-err{color:#ffc2c8}
-.controls{margin-top:.2em;padding:0;border:0;gap:6px;flex-wrap:nowrap}
-.controls .tabs{display:flex;gap:6px;margin:0;padding:0;background:none;width:auto;flex:none}
-.tab{min-height:34px;padding:0 .8em;border-radius:9px;font-size:.84rem;font-weight:500;color:rgba(255,255,255,.84);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.17)}
-.tab:hover{color:#fff;background:rgba(255,255,255,.1)}
-.tab[aria-selected="true"]{color:#fff;background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
-.tab-dot{opacity:1}
-#tabJob .tab-dot{box-shadow:inset 0 0 0 1.5px #8fd3ff}
-#tabResume .tab-dot{box-shadow:inset 0 0 0 1.5px #ffb3cf}
+.composer .field-err{margin-left:calc(8*var(--u));color:#ffb4bb;font-size:.8rem}
+.composer .file-pill{margin:8px calc(10*var(--u)) 0 calc(8*var(--u));background:rgba(255,255,255,.08);color:#f4f4f5;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+/* bottom band: three chips on the left; the label, the paperclip and the send circle on the right */
+.tools{display:flex;align-items:flex-start;flex-wrap:nowrap;gap:calc(12*var(--u));margin-top:max(calc(16*var(--u)),14px);padding:0;border:0}
+.chips{display:flex;align-items:center;gap:max(calc(5.5*var(--u)),5px);flex:none;min-width:0}
+.controls .tabs{display:flex;gap:max(calc(5.5*var(--u)),5px);margin:0;padding:0;background:none;width:auto;flex:none}
+.tools .tab,.tools .chip{height:var(--chip-h);min-height:0;padding:0 max(calc(12*var(--u)),11px);gap:max(calc(4*var(--u)),6px);border-radius:max(calc(9*var(--u)),8px);
+  font-size:max(calc(9*var(--u)),12.5px);font-weight:500;line-height:1;color:#b1b1b5;
+  background:linear-gradient(180deg,rgba(255,255,255,.088) 0%,rgba(255,255,255,.05) 45%,rgba(255,255,255,.038) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+  transition-property:color,transform;transition-duration:.15s}
+.tools .tab:hover,.tools .chip:hover{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.07));color:#c8c8cb}
+.tools .tab[aria-selected="true"]{color:#ededf0;background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.1));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.tools .tab:active,.tools .chip:active{transform:scale(.96)}
+.tab-dot{width:7px;height:7px;opacity:1}
+#tabJob .tab-dot{box-shadow:inset 0 0 0 1.5px #7cc4ff}
+#tabResume .tab-dot{box-shadow:inset 0 0 0 1.5px #ff9cc4}
 .tab.done .tab-dot{background:#5ee3a8;box-shadow:none}
-.chip{height:34px;border-radius:9px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.17);color:rgba(255,255,255,.86);transition-property:background-color,transform;transition-duration:.15s}
-.chip:hover{background:rgba(255,255,255,.1);color:#fff}
-.chip:active{transform:scale(.96)}
-.chip-pill{padding:0 .8em;font-size:.84rem;font-weight:500}
-#exampleBtn svg{stroke:#ffd36b}
-.ready{color:rgba(255,255,255,.72);font-size:.82rem}
-/* the paperclip: Fastshot's attach icon, here for uploading the resume as a file */
-.attach{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;color:rgba(255,255,255,.86);cursor:pointer;transition:background-color .15s,color .15s}
-.attach svg{width:19px;height:19px}
-.attach:hover{background:rgba(255,255,255,.1);color:#fff}
-.attach:focus-within{outline:2px solid #fbbc94;outline-offset:2px}
-/* the send button: Fastshot's round orange button with its up arrow */
-.send{flex:none;border-radius:50%}
-.send-inner{width:40px;height:40px;min-height:40px;padding:0;justify-content:center;border-radius:50%;background:var(--warm);color:#2a1206;box-shadow:0 4px 14px rgba(232,134,84,.5);transition-property:filter,box-shadow;transition-duration:.15s}
+#exampleBtn svg{width:14px;height:14px;stroke:#ffd36b}
+.tools .right{position:relative;display:flex;align-items:flex-start;flex:none;margin-left:auto}
+/* where Fastshot shows "Sonnet 4.5": your count of free rewrites; it opens the details */
+.model{display:inline-flex;align-items:center;gap:max(calc(6.2*var(--u)),5px);height:var(--chip-h);margin:0 max(calc(20*var(--u)),14px) 0 0;padding:calc(3*var(--u)) 2px 0;border:0;border-radius:6px;background:none;
+  color:#a6a6aa;font:inherit;font-size:max(calc(10.4*var(--u)),12.5px);font-weight:400;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer;transition:color .15s}
+.model[hidden]{display:none}
+.model:hover,.model[aria-expanded="true"]{color:#fff}
+.model .chev{width:max(calc(6.8*var(--u)),8px);height:auto;transition:transform .2s ease}
+.model[aria-expanded="true"] .chev{transform:rotate(180deg)}
+/* the paperclip: a plain icon like Fastshot's, with a 40px tap area around it */
+.attach{position:relative;flex:none;display:inline-flex;width:var(--att);height:var(--att);margin-top:calc(var(--chip-h)/2 - var(--att)/2 + 2*var(--u));padding:0;border-radius:4px;background:none;color:#a9aaad;cursor:pointer;transition:color .15s}
+.attach::after{content:"";position:absolute;inset:-11px}
+.attach svg{width:100%;height:100%}
+.attach:hover{color:#fff}
+.attach:focus-within{outline:2px solid #f8b285;outline-offset:4px}
+/* the send circle: taller than the chips and hanging a little below them, as in Fastshot */
+.send{flex:none;margin:calc(2*var(--u)) 0 0 max(calc(21*var(--u)),18px);border-radius:50%}
+.send-inner{width:var(--send-d);height:var(--send-d);min-height:0;padding:0;justify-content:center;border-radius:50%;color:#fff;
+  background:linear-gradient(163deg,#fbbc94 0%,#f49d70 46%,#e88654 100%);box-shadow:0 calc(3*var(--u)) calc(12*var(--u)) rgba(210,110,60,.34);transition-property:filter,box-shadow;transition-duration:.15s}
 .send-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.send-arrow{width:18px;height:18px;flex:none}
-.send:hover .send-inner{background:var(--warm);filter:brightness(1.07);box-shadow:0 6px 18px rgba(232,134,84,.6)}
-.send:active{transform:scale(.94)}
-.send:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.send.go .send-inner{box-shadow:0 4px 14px rgba(232,134,84,.5),0 0 0 4px rgba(251,188,148,.45)}
-.working{color:#fff}
-.working-note{color:rgba(255,255,255,.75)}
+.send-arrow{width:max(calc(13*var(--u)),15px);height:auto;flex:none}
+.send:hover .send-inner{background:linear-gradient(163deg,#fbbc94 0%,#f49d70 46%,#e88654 100%);filter:brightness(1.07)}
+.send:active{transform:scale(.95)}
+.send:focus-visible{outline:2px solid #f8b285;outline-offset:3px}
+.send.go .send-inner{box-shadow:0 calc(3*var(--u)) calc(12*var(--u)) rgba(210,110,60,.34),0 0 0 4px rgba(251,188,148,.35)}
+.composer :focus-visible{outline-color:#f8b285}
+.working{color:#f4f4f5}
+.working-note{color:#a6a6aa}
 .pulse{background:#f49d70}
-.steps li{color:rgba(255,255,255,.75)}
+.steps li{color:#a6a6aa}
 .steps li.on{color:#fff}
 .steps li.on::before{box-shadow:inset 0 0 0 2px #fbbc94}
 
@@ -178,30 +209,62 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em}
 .m-head{padding-right:136px}
 .m-stage{padding-top:46px}
 
-/* under the box: the usage meter in the same smoky glass, one line about privacy, then the caption and trust line at the bottom */
-.hero-under{width:100%;max-width:700px;margin:10px auto 0;text-align:left}
-.usage{margin:0;padding:9px 14px;border-radius:14px;color:rgba(255,255,255,.9);font-size:.8rem;background:rgba(22,18,34,.54);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
+/* the usage details: a small dark panel that opens from the count in the toolbar */
+.studio-l>.usage{position:absolute;z-index:6;top:calc(100% + 10px);right:0;width:min(440px,100%);margin:0;padding:12px 14px;border-radius:16px;color:#c8c8cb;font-size:.8rem;
+  background:rgba(41,41,43,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1px rgba(214,228,255,.14),0 22px 50px -12px rgba(0,0,0,.55)}
 .usage-ic{color:#fbbc94}
 .usage-num,.usage-reset b,.pass-box label{color:#fff}
-.usage-reset{color:rgba(255,255,255,.86)}
-.usage-bar{height:4px;background:rgba(255,255,255,.16)}
+.usage-reset{color:#b4b4b8}
+.usage-bar{height:4px;background:rgba(255,255,255,.12)}
 .usage-bar i{background:linear-gradient(90deg,#fbbc94,#e88654)}
-.usage .link-btn{color:#ffd2b5}
-.usage .link-btn:focus-visible,.usage .pass-go:focus-visible{outline-color:#fff}
-.pass-msg{color:rgba(255,255,255,.8)}
-.pass-msg.bad{color:#ffc2c8}
+.usage .link-btn{color:#f8b285}
+.usage .link-btn:focus-visible,.usage .pass-go:focus-visible{outline-color:#f8b285}
+.usage .pass-go{background:linear-gradient(180deg,#3d3d3f,#1d1d20);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.pass-msg{color:#b4b4b8}
+.pass-msg.bad{color:#ffb4bb}
 .pass-msg.ok{color:#a7f3d0}
+.hero-under{width:var(--card-w);max-width:100%;margin:12px auto 0;text-align:left}
 .hero-under .form-err{background:#fff1f2;color:#9f1239}
-.hero-under .apps-link a{color:#ffd2b5;text-shadow:0 1px 8px rgba(16,12,34,.5)}
-.fine{display:table;margin:10px auto 0;padding:5px 12px;border-radius:999px;text-align:center;color:#fff;font-size:.8rem;background:rgba(22,18,34,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.fine a{color:#ffd2b5}
-.proof{position:relative;text-align:center;padding:0 clamp(16px,3vw,24px) clamp(22px,4.4vh,40px)}
-.proof-cap{margin:0 auto;max-width:46em;color:#fff;font-size:.88rem;font-weight:600;letter-spacing:-.005em;line-height:1.5;text-shadow:0 1px 10px rgba(16,12,34,.55);text-wrap:balance}
-.proof .trust{justify-content:center;margin:clamp(12px,2.2vh,20px) 0 0;gap:.6rem 2.2rem;color:#fff;font-size:1.04rem;font-weight:600;letter-spacing:-.01em;text-shadow:0 1px 12px rgba(16,12,34,.55)}
+.hero-under .apps-link a{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+/* the foot: where Fastshot says "Built by engineers from" over its logos */
+.proof{flex:none;display:flex;flex-direction:column;align-items:center;gap:calc(52.3*var(--vu));padding:0;text-align:center}
+.proof-cap{margin:0;max-width:none;color:rgba(255,255,255,.95);font-size:max(calc(14.01*var(--u)),13px);font-weight:480;font-variation-settings:"opsz" 32;letter-spacing:.0065em;line-height:1.45;
+  text-shadow:0 calc(1*var(--u)) calc(12*var(--u)) rgba(0,0,0,.35);text-wrap:balance}
+.proof-cap a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.55);text-underline-offset:3px}
+.proof-cap a:hover{text-decoration-color:#fff}
+.proof .trust{margin:0;justify-content:center;gap:max(calc(14*var(--u)),10px) calc(62*var(--u));color:#fff;font-size:max(calc(19*var(--u)),15px);font-weight:600;letter-spacing:-.02em;
+  filter:drop-shadow(0 calc(1*var(--u)) calc(10*var(--u)) rgba(0,0,0,.35))}
 .trust li::before{border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316122e' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat,var(--pink)}
 .trust li:nth-child(2)::before{background-color:var(--sun)}
 .trust li:nth-child(3)::before{background-color:var(--mint)}
 .trust li:nth-child(4)::before{background-color:var(--sky)}
+
+/* entrance: Fastshot's, once on load (only when motion is on, which boot.js skips for reduced motion) */
+@keyframes e-settle-down{from{opacity:0;transform:translateY(calc(-5*var(--u)))}to{opacity:1;transform:none}}
+@keyframes e-settle-up{from{opacity:0;transform:translateY(calc(6*var(--u)))}to{opacity:1;transform:none}}
+@keyframes e-mark{from{transform:scale(.9)}to{transform:none}}
+@keyframes e-focus{from{opacity:0;transform:translateY(calc(14*var(--u)));filter:blur(calc(6*var(--u)))}to{opacity:1;transform:none;filter:none}}
+@keyframes e-panel{from{opacity:0;transform:translateY(calc(18*var(--u))) scale(.985)}to{opacity:1;transform:none}}
+@keyframes e-populate{from{opacity:0;transform:translateY(calc(4*var(--u)))}to{opacity:1;transform:none}}
+@keyframes e-send{from{transform:scale(.82)}to{transform:none}}
+html.motion-on .topbar .logo-word{animation:e-settle-down .58s var(--e-soft) .06s both}
+html.motion-on .topbar .logo svg{animation:e-mark .62s var(--e-primary) .06s both}
+html.motion-on .nav-links li{animation:e-settle-down .5s var(--e-soft) .16s both}
+html.motion-on .nav-links li:nth-child(2){animation-delay:.21s}
+html.motion-on .nav-links li:nth-child(3){animation-delay:.26s}
+html.motion-on .nav-links li:nth-child(4){animation-delay:.31s}
+html.motion-on .topbar .top-right{animation:e-settle-down .55s var(--e-soft) .34s both}
+html.motion-on .hero-head{animation:e-focus 1s var(--e-primary) .3s both}
+html.motion-on .composer{animation:e-panel .9s var(--e-primary) .62s both}
+html.motion-on .composer .title-row,html.motion-on .composer .tabpanel{animation:e-populate .5s var(--e-soft) .88s both}
+html.motion-on .tools .chips{animation:e-populate .5s var(--e-soft) .94s both}
+html.motion-on .tools .right{animation:e-populate .5s var(--e-soft) 1s both}
+html.motion-on .tools .send-inner{animation:e-send .5s var(--e-primary) 1s both}
+html.motion-on .proof-cap{animation:e-settle-up .55s var(--e-soft) 1.08s both}
+html.motion-on .proof .trust li{animation:e-settle-up .55s var(--e-soft) 1.16s both}
+html.motion-on .proof .trust li:nth-child(2){animation-delay:1.22s}
+html.motion-on .proof .trust li:nth-child(3){animation-delay:1.28s}
+html.motion-on .proof .trust li:nth-child(4){animation-delay:1.34s}
 
 /* ---------- the colour panels below ---------- */
 .result,.apps,.section-two,.plain,.s-cta{position:relative;isolation:isolate;margin:clamp(10px,1.2vw,16px) clamp(8px,1.2vw,16px) 0;border-radius:clamp(24px,3vw,40px)}
@@ -341,18 +404,22 @@ html.motion-on .split.in .w>span{transform:none;opacity:1}
 html.appear-all [data-appear],html.appear-all .split .w>span{opacity:1!important;transform:none!important;filter:none!important}
 
 /* ---------- responsive ---------- */
-@media (max-width:1024px){
+@media (min-width:768px){
+  .topbar nav{display:block}
+  .top-right .btn-white.btn-top{display:inline-flex}
+  .topbar .burger{display:none}
+}
+@media (max-width:767px){
   .topbar-in{grid-template-columns:auto 1fr auto}
   .nav-l,.btn-top{display:none}
-  .studio{grid-template-columns:1fr;max-width:720px}
+  .topbar .burger{display:block}
+}
+@media (max-width:1024px){
   .machine{margin:46px 0 0}
   .foot-grid{grid-template-columns:repeat(2,1fr)}
   .foot .about{grid-column:1 / -1}
 }
 @media (max-width:680px){
-  .tabs{width:100%}
-  .tab{flex:1 1 0;justify-content:center;white-space:nowrap;padding:0 .6em;font-size:.88rem}
-  .composer{border-radius:16px}
   .cta{min-height:340px}
   .step{padding:18px 16px 18px 64px}
   .step::before{left:14px}
@@ -366,9 +433,6 @@ html.appear-all [data-appear],html.appear-all .split .w>span{opacity:1!important
 
 /* ---------- desktop sizing: the whole form fits on the first screen, even at 1280 x 720 ---------- */
 @media (min-width:1025px){
-  .hero{padding-top:96px;padding-bottom:18px}
-  .hero-card{margin-top:clamp(24px,4.4vh,44px)}
-
   .section-two,.plain,.s-cta{padding:clamp(48px,4.6vw,72px) clamp(28px,4vw,64px)}
   .section-two h2,.plain h2{font-size:clamp(1.9rem,3vw,2.8rem);margin-top:14px}
   .subcopy,.lead{font-size:1rem}
@@ -389,29 +453,6 @@ html.appear-all [data-appear],html.appear-all .split .w>span{opacity:1!important
 
 /* ---------- phone sizing: the whole form (Tailor button included) fits on the first screen of a normal phone ---------- */
 @media (max-width:680px){
-  .topbar{padding:10px 0}
-  .logo svg{width:30px;height:30px}
-  .logo{min-height:44px}
-  .logo-word{font-size:1.16rem}
-  .burger{width:40px;height:40px}
-  .burger span{left:11px;right:11px}
-  .burger span:nth-child(1){top:13px}.burger span:nth-child(2){top:19px}.burger span:nth-child(3){top:25px}
-  .hero{padding:72px 12px 16px}
-  .h-display{font-size:clamp(1.85rem,8vw,2.3rem);line-height:1.14}
-  .hero-head::before{width:150%;height:240%}
-  .hero-card{margin-top:20px}
-  .composer{padding:10px 10px 10px 12px}
-  .composer .tabpanel textarea{height:84px;font-size:.95rem}
-  .controls{flex-wrap:wrap;gap:6px}
-  .controls .tabs{flex:1 1 100%;order:-1;margin-bottom:2px}
-  .tab{min-height:36px}
-  .ready{display:inline}
-  .send{flex:none;order:0}
-  .usage{padding:9px 12px}
-  .proof{padding-bottom:22px}
-  .proof-cap{font-size:.82rem}
-  .proof .trust{gap:.35rem 1.1rem;margin-top:10px;font-size:.88rem}
-
   .result,.apps,.section-two,.plain,.s-cta{margin:8px 6px 0;border-radius:22px}
   .section-two,.plain,.s-cta{padding:40px 14px 18px}
   .section-two h2,.plain h2{font-size:1.85rem;margin-top:12px;line-height:1.05}
@@ -445,10 +486,63 @@ html.appear-all [data-appear],html.appear-all .split .w>span{opacity:1!important
   .legal{margin-top:28px;padding-top:16px;font-size:.76rem}
 }
 
-/* ---------- landscape tablets (wide but short): compact hero so the form fits on the first screen ---------- */
-@media (min-width:681px) and (max-width:1024px) and (max-height:860px){
-  .hero{padding-top:84px}
-  .hero-card{margin-top:22px}
+/* ---------- Fastshot's tablet layout (768 to 1180 wide, at least 600 tall): fluid, nav and toolbar on one row ---------- */
+@media (min-width:768px) and (max-width:1180px) and (min-height:600px){
+  .section-one{--u:1px;--pad-t:clamp(24px,3.4vh,44px);--pad-x:clamp(28px,4.2vw,60px)}
+  .section-one>.page{padding:calc(var(--pad-t) + 43px) var(--pad-x) clamp(26px,4.4vh,56px)}
+  .topbar{padding-top:var(--pad-t)}
+  .topbar-in{padding:0 var(--pad-x)}
+  .nav-links{gap:clamp(16px,2.8vw,50px)}
+  .nav-links a.pill{font-size:clamp(15px,1.9vw,21.69px)}
+  .topbar .btn-top{min-width:0;padding:0 16px;font-size:15px}
+  .h-display{font-size:clamp(27px,4.3vw,44px);line-height:1.12}
+  .hero-head::before{width:165%;height:300%;background:radial-gradient(closest-side,rgba(10,8,24,.62) 0%,rgba(10,8,24,.55) 55%,rgba(10,8,24,.22) 82%,rgba(10,8,24,0) 100%)}
+  .hero-card,.hero-under{width:min(100%,clamp(560px,76vw,760px))}
+  .composer{padding:clamp(15px,1.9vw,24px);border-radius:clamp(17px,2.1vw,26px)}
+  .tools{flex-wrap:wrap;row-gap:12px;margin-top:clamp(16px,2.4vh,28px)}
+  .tools .tab,.tools .chip{height:clamp(32px,3.4vh,36px);font-size:clamp(12px,1.12vw,13px)}
+  .proof{gap:clamp(15px,2.5vh,30px)}
+}
+
+/* ---------- Fastshot's compact layout: phones, and short landscape screens ---------- */
+@media (max-width:767px),(max-height:599px) and (max-width:1180px){
+  .section-one{--u:1px;--pad-t:max(18px,env(safe-area-inset-top));--pad-x:clamp(18px,5.2vw,40px)}
+  .section-one>.page{padding:calc(var(--pad-t) + 43px) max(var(--pad-x),env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(var(--pad-x),env(safe-area-inset-left))}
+  .topbar{padding-top:var(--pad-t)}
+  .topbar.scrolled{padding-top:6px}
+  .topbar-in{grid-template-columns:auto 1fr auto;height:43px;padding:0 var(--pad-x)}
+  .topbar nav.nav-l,.top-right .btn-white.btn-top{display:none}
+  .topbar .burger{display:block}
+  .logo svg{width:30px;height:30px}
+  .logo{min-height:44px}
+  .h-display{width:100%;max-width:15ch;margin:0 auto;font-size:clamp(29px,7.6vw,50px);line-height:1.14;letter-spacing:-.012em}
+  .hero-head::before{width:150%;height:230%}
+  .hero-card{width:100%;max-width:600px;margin-top:clamp(22px,4.6vh,40px)}
+  .hero-under{width:100%;max-width:600px}
+  .composer{padding:clamp(13px,3.4vw,18px);border-radius:18px}
+  .title-row,.composer .tabpanel{margin-left:2px;margin-right:2px}
+  .title-row input,.composer .tabpanel textarea{font-size:16px}
+  .composer .tabpanel textarea{height:4.4em}
+  .tools{flex-wrap:wrap;gap:10px 8px;margin-top:12px}
+  .chips{display:contents}
+  .controls .tabs{flex:1 1 100%;gap:6px}
+  .tools .tab{flex:1 1 0;justify-content:center;height:38px;font-size:13px}
+  .tools .chip{height:38px;padding:0 10px;font-size:13px}
+  .tools .right{margin-left:auto;align-items:center}
+  .model{height:38px;margin-right:12px;padding-top:0}
+  .attach{margin-top:0}
+  .send{margin:0 0 0 14px}
+  .send-inner{width:40px;height:40px}
+  .studio-l>.usage{width:100%}
+  .proof{gap:14px}
+  .proof-cap{font-size:13px;max-width:30em}
+  .proof .trust{gap:8px 16px;font-size:14px;letter-spacing:-.01em}
+}
+@media (max-width:1180px) and (max-height:560px){
+  .hero-card{margin-top:16px}
+  .h-display{font-size:clamp(24px,5.4vh,34px)}
+  .proof{gap:10px}
+  .section-one{--pad-t:10px}
 }
 
 /* ---------- guide pages: light reading pages with the same colours ---------- */
