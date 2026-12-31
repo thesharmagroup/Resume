@@ -44,12 +44,16 @@ test('the tool refuses new work for visitors during maintenance', async () => {
   }
 });
 
-test('the owner still sees the real site and can use the tool', async () => {
+test('the owner still sees the real site, with a bar saying maintenance is on, and can use the tool', async () => {
   const e = await env();
   const cookie = await ownerCookie(e);
   const page = await call(e, '/', { cookie });
   assert.equal(page.status, 200);
-  assert.equal(await page.text(), 'real page for /');
+  assert.match(page.headers.get('cache-control'), /no-store/);
+  const html = await page.text();
+  assert.match(html, /real page for \//);
+  assert.match(html, /Maintenance is on/);
+  assert.match(html, /signed in as admin/);
   const usage = await call(e, '/api/usage', { cookie });
   assert.equal(usage.status, 200);
   assert.equal((await usage.json()).you.unlimited, true);
@@ -67,9 +71,21 @@ test('robots.txt, the sitemap and the icons stay reachable', async () => {
   for (const path of ['/robots.txt', '/sitemap.xml', '/favicon.svg', '/og-image.jpg']) assert.equal((await call(e, path)).status, 200, path);
 });
 
-test('with maintenance off, everyone gets the real site', async () => {
+test('with maintenance off, everyone gets the real site, and the owner gets no bar', async () => {
   const e = await env({ MAINTENANCE: 'false' });
   const res = await call(e, '/');
   assert.equal(res.status, 200);
   assert.equal(await res.text(), 'real page for /');
+  const owner = await call(e, '/', { cookie: await ownerCookie(e) });
+  assert.equal(await owner.text(), 'real page for /');
+});
+
+test('the bar goes just inside <body> on a real page', async () => {
+  const { withOwnerBar } = await import('../lib/maintenance.js');
+  const res = await withOwnerBar(new Response('<html><body class="x"><h1>Hi</h1></body></html>', { headers: { 'content-type': 'text/html; charset=utf-8', etag: '"abc"', 'content-length': '48' } }));
+  const html = await res.text();
+  assert.match(html, /^<html><body class="x"><div[^>]+role="status"[^>]*>.*Maintenance is on.*<\/div><h1>Hi<\/h1>/);
+  assert.equal(res.headers.get('etag'), null);
+  const css = await withOwnerBar(new Response('body{}', { headers: { 'content-type': 'text/css' } }));
+  assert.equal(await css.text(), 'body{}');
 });
