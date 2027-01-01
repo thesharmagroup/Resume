@@ -55,3 +55,21 @@ test('the motion script stops before any movement when reduced motion is asked f
   for (const moving of ["classList.add('fill-on')", "addEventListener('scroll', ask", 'story-pin']) assert.ok(js.indexOf(moving) > stop, moving + ' only runs with motion allowed');
   assert.match(read('sunrise.css'), /prefers-reduced-motion:reduce/);
 });
+
+test('headings near the end of the page still fill in all the way (the page can end before they reach their spot)', () => {
+  const js = read('sunrise.js');
+  assert.match(js, /var atEnd = scrollY \+ vh >= document\.documentElement\.scrollHeight - 4;/);
+  assert.match(js, /var p = atEnd \? 1 :/);
+});
+
+test('the orange ATS list keeps its tick icons (only the colour behind them changes)', () => {
+  const css = read('sunrise.css');
+  assert.match(css, /#ats \.principles li::before\{background-color:#fff\}/);
+  assert.doesNotMatch(css, /principles li::before\{background:/);
+});
+
+test('the first screen is plain orange: no portraits', () => {
+  const html = read('index.html');
+  assert.doesNotMatch(html, /hero-(left|right)\.webp|sr-face/);
+  assert.ok(!existsSync(pub('media/hero-left.webp')) && !existsSync(pub('media/hero-right.webp')));
+});

@@ -52,11 +52,12 @@
     ticking = false;
     storyFrame();
     var vh = innerHeight;
+    var atEnd = scrollY + vh >= document.documentElement.scrollHeight - 4; // the page can end before a heading reaches its spot
     heads.forEach(function (h) {
       var r = h.getBoundingClientRect();
       if (r.bottom < -50 || r.top > vh + 50) return;
       var words = h.querySelectorAll('.w>span');
-      var p = Math.min(1, Math.max(0, (vh * 0.9 - r.top) / (vh * 0.4)));
+      var p = atEnd ? 1 : Math.min(1, Math.max(0, (vh * 0.95 - r.top) / (vh * 0.35)));
       var n = words.length * p;
       for (var i = 0; i < words.length; i++) words[i].style.setProperty('--f', Math.max(0.22, Math.min(1, n - i + 0.6)).toFixed(3));
     });
