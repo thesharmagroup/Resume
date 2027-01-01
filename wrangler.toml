@@ -35,7 +35,7 @@ DAILY_TOTAL = "30"
 REQUIRE_TURNSTILE = "true"
 # Maintenance: "true" shows visitors a "back soon" page (503) and pauses the tool; the signed-in owner still
 # sees the real site. Set back to "false" and deploy to reopen.
-MAINTENANCE = "true"
+MAINTENANCE = "false"
 # Free period: higher limits (a safety cap) until this moment, then the normal limits come back by themselves.
 # 2027-01-02T03:30:00Z is 12:00 am Jan 2 in St. John's, so Jan 1, 11:59 pm is the last free minute.
 # The admin page can end it early. To run another one later, set a new time here and deploy.
