@@ -41,11 +41,12 @@ test('there is one h1, on the orange first screen, and the tool keeps its own he
   assert.match(html, /<h2 class="h-display" id="toolTitle">/);
 });
 
-test('portraits are decorative, load lazily below the first screen, and the photographers are credited', () => {
+test('no photos of people: the audience circles hold icons, and the only picture is the AI image', () => {
   const html = read('index.html');
-  for (const m of html.matchAll(/<img[^>]+src="media\/(hero|who)-[^"]+"[^>]*>/g)) assert.match(m[0], /alt=""/, m[0]);
-  for (const m of html.matchAll(/<img[^>]+src="media\/who-[^"]+"[^>]*>/g)) assert.match(m[0], /loading="lazy"/);
-  assert.match(html, /Photos by [^<]+ on <a href="https:\/\/unsplash\.com\//);
+  assert.doesNotMatch(html, /media\/(hero|who)-/);
+  assert.equal((html.match(/<span class="who-ic" aria-hidden="true"><svg/g) || []).length, 4);
+  assert.doesNotMatch(html, /Unsplash/);
+  for (const f of ['who-first', 'who-new', 'who-change', 'who-many']) assert.ok(!existsSync(pub('media/' + f + '.webp')), f);
 });
 
 test('the motion script stops before any movement when reduced motion is asked for', () => {
