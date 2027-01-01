@@ -1,0 +1,289 @@
+/* Sunrise: a warm, glowing design laid over theme.css (modelled on the Dribbble shot the owner chose).
+   Pale gold outside, the page's sections as big rounded panels, a burnt-orange hero and closing card
+   with drifting light, a glass pill menu, lotus line art, two-tone headings and tilted cards.
+   Orange panels keep their base dark enough for white text (4.5:1); the bright glow stays at the edges. */
+:root{
+  --page:#f7ece0;--paper:#ffffff;--mist:#faf3ea;--mist-2:#efe2d3;--chip:#f4e7d8;--tab-off:#f8efe4;--banner:#fde6cc;--mint:#fde6cc;
+  --peach:#fdf0dc;--lilac:#f3e9ef;
+  --green:#e8701a;--green-ink:#a9430c;--green-wash:#fde7d2;--green-line:#f4c596;
+  --ink:#1c1512;--text:#2e2521;--muted:#6b5a4e;--rule:#ecdccb;--rule-2:#e0cbb6;
+  --btn:#c2500f;--btn-hover:#a9430c;
+  --canvas:#f7ece0;--panel:#ffffff;--blue:#a9430c;--blue-deep:#8a360a;--blue-wash:#fde7d2;--blue-line:#f4c596;--glow:#e8701a;--sky:#a9430c;
+  --gold:#fcefd2;--sun:#bf4d12;--sun-hi:#f5952b;--sun-glow:#ffb347;--plum:#8e4a6a;--peach-text:#ffdcae;
+  --display:"Manrope",var(--sans);
+  --frame:clamp(8px,1.4vw,20px);--panel-r:clamp(24px,3vw,44px);
+  --lift:0 0 0 1px rgba(120,60,20,.08),0 30px 60px -32px rgba(120,50,10,.35);
+}
+html{background:var(--gold)}
+body{background:var(--gold);position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(lotus.svg) no-repeat 50% 100%/min(1600px,160vw) auto;opacity:.07}
+h1,h2,h3,.logo-word,.gz-stats b,.who-card h3,.bc h3{font-family:var(--display)}
+h2{letter-spacing:-.04em}
+h2 .lt{color:#8a786b}
+
+/* ---------- panels ---------- */
+main>section,.foot{margin:0 var(--frame) var(--frame);border-radius:var(--panel-r)}
+main>section:not(.section-one){background:var(--page);box-shadow:0 30px 70px -50px rgba(140,70,20,.45)}
+#how,#privacy,#features{background:#fff}
+.section-two,.plain,.s-cta{padding-left:clamp(16px,4vw,64px);padding-right:clamp(16px,4vw,64px)}
+.section-two+.plain,.plain+.plain{padding-top:clamp(64px,8vw,112px)}
+.foot{background:transparent;box-shadow:none}
+
+/* ---------- glowing orange panels (hero, ATS, closing card) ---------- */
+.sr-hero,#ats,main>section.s-cta{position:relative;isolation:isolate;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 90% at 30% 40%,#b9470f 0%,var(--sun) 45%,#c9581a 75%,#d9671f 100%)}
+.sr-hero::before,#ats::before,.s-cta::before{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(34% 40% at 86% 30%,rgba(255,179,71,.85),transparent 70%),
+    radial-gradient(30% 36% at 100% 90%,rgba(255,140,40,.7),transparent 70%),
+    radial-gradient(34% 36% at 0% 100%,rgba(142,74,106,.75),transparent 70%),
+    radial-gradient(26% 30% at 60% 0%,rgba(255,150,60,.35),transparent 70%)}
+.sr-hero::after,#ats::after,.s-cta::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url(lotus.svg) no-repeat 50% 105%/min(1500px,170%) auto;filter:invert(1);opacity:.1}
+html.motion-on .sr-hero::before,html.motion-on #ats::before,html.motion-on .s-cta::before{animation:sr-drift 18s ease-in-out infinite alternate}
+@keyframes sr-drift{0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}50%{transform:translate3d(-4%,3%,0) rotate(6deg) scale(1.06)}100%{transform:translate3d(3%,-2%,0) rotate(-4deg) scale(1.02)}}
+.section-one{margin-top:var(--frame);padding-top:0;border-radius:var(--panel-r);overflow:hidden;background:var(--page);box-shadow:0 30px 70px -50px rgba(140,70,20,.45)}
+
+/* ---------- glass pill menu ---------- */
+.topbar{top:calc(var(--frame) + 10px);left:calc(var(--frame) + clamp(8px,2vw,28px));right:calc(var(--frame) + clamp(8px,2vw,28px));width:auto;
+  border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 10px 30px -18px rgba(80,20,0,.5);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);transition:background-color .3s ease-out,box-shadow .3s ease-out,top .3s ease-out}
+.topbar.scrolled{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 10px 30px -18px rgba(80,20,0,.5)}
+.topbar-in{height:60px;padding:0 10px 0 20px;max-width:none}
+.topbar .logo-word,.topbar .nav-links a{color:#fff}
+.topbar .nav-links a{opacity:.92}
+.topbar .nav-links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.topbar .logo svg rect{fill:#fff}
+.topbar .logo svg path{stroke:var(--sun)}
+.topbar .logo svg circle{fill:#1c1512;stroke:#fff}
+.topbar .btn-out{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.topbar .btn-out:hover{background:rgba(255,255,255,.14)}
+.topbar .btn-white{background:#fff;color:#8a360a;box-shadow:0 6px 18px -8px rgba(80,20,0,.5)}
+.topbar .btn-white:hover{background:#fff4e8}
+.burger span{background:#fff}
+.topbar.on-light{background:rgba(255,250,244,.78);box-shadow:inset 0 0 0 1px rgba(160,90,40,.14),0 14px 34px -20px rgba(120,50,10,.45)}
+.topbar.on-light .logo-word,.topbar.on-light .nav-links a{color:var(--ink)}
+.topbar.on-light .logo svg rect{fill:#1c1512}
+.topbar.on-light .logo svg path{stroke:#fff}
+.topbar.on-light .logo svg circle{fill:var(--btn);stroke:#fff}
+.topbar.on-light .btn-out{color:var(--green-ink);box-shadow:inset 0 0 0 1px var(--green)}
+.topbar.on-light .btn-out:hover{background:var(--green-wash)}
+.topbar.on-light .btn-white{background:linear-gradient(180deg,#c8530f,#a9430c);color:#fff}
+.topbar.on-light .burger span{background:var(--ink)}
+
+/* ---------- first screen: orange top with the headline, cream below with the tool ---------- */
+.sr-hero{display:flex;flex-direction:column;align-items:center;text-align:center;min-height:min(820px,max(620px,92vh));padding:120px var(--side) clamp(56px,9vh,96px);color:#fff}
+.sr-brand{display:grid;justify-items:center;gap:2px;color:#fff}
+.sr-brand svg{width:46px;height:46px;margin-bottom:6px}
+.sr-word{font-family:var(--display);font-size:1.35rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.sr-sub{font-size:.6875rem;letter-spacing:.5em;text-transform:uppercase;color:#ffe9d2;padding-left:.5em}
+.sr-h1{margin:clamp(28px,6vh,56px) 0 0;font-family:var(--display);font-size:clamp(2.3rem,5vw,4.4rem);font-weight:700;line-height:1.04;letter-spacing:-.05em;color:#fff;text-wrap:balance}
+.sr-h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.sr-h1 .ln>span{display:inline-block}
+.sr-soft{color:var(--peach-text)}
+.sr-lead{max-width:34em;margin:22px auto 0;color:#fff7ee;font-size:1.0625rem;line-height:1.55}
+.sr-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0 0}
+.sr-pill{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:#fff;color:#1c1512;font-weight:600;text-decoration:none;
+  box-shadow:0 16px 34px -16px rgba(60,10,0,.7);transition:transform .35s var(--e),box-shadow .35s var(--e)}
+.sr-pill svg{width:18px;height:18px;transition:transform .35s var(--e)}
+.sr-pill:hover{transform:translateY(-2px);box-shadow:0 22px 40px -16px rgba(60,10,0,.75)}
+.sr-pill:hover svg{transform:translateX(3px)}
+.sr-pill.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sr-pill.ghost:hover{background:rgba(255,255,255,.2)}
+/* the two portraits melt into the orange: multiply takes the light out, the mask fades the edges */
+.sr-face{position:absolute;bottom:0;z-index:-1;width:clamp(260px,27vw,440px);height:auto;mix-blend-mode:multiply;pointer-events:none;
+  -webkit-mask:radial-gradient(50% 50% at 50% 50%,#000 58%,transparent 100%);mask:radial-gradient(50% 50% at 50% 50%,#000 58%,transparent 100%)}
+.sr-face.l{left:clamp(-40px,2vw,60px)}
+.sr-face.r{right:clamp(-40px,2vw,60px)}
+@media (max-width:1100px){.sr-face{width:30vw;opacity:.55}}
+@media (max-width:760px){.sr-face{display:none}}
+/* hero entrance: brand, then each headline line rising out of its mask, then the rest */
+html.motion-on .section-one:not(.entered) .sr-brand{animation:gz-up .9s var(--e) both}
+html.motion-on .section-one:not(.entered) .sr-h1 .ln>span{animation:sr-rise 1.1s var(--e) both}
+html.motion-on .section-one:not(.entered) .sr-h1 .ln:nth-child(2)>span{animation-delay:.12s}
+html.motion-on .section-one:not(.entered) .sr-h1 .ln:nth-child(3)>span{animation-delay:.24s}
+html.motion-on .section-one:not(.entered) .sr-lead{animation:gz-up .9s var(--e) .45s both}
+html.motion-on .section-one:not(.entered) .sr-ctas{animation:gz-up .9s var(--e) .58s both}
+html.motion-on .section-one:not(.entered) .sr-face{animation:sr-face 1.6s var(--e) .2s both}
+@keyframes sr-rise{from{transform:translateY(105%);filter:blur(6px)}to{transform:none;filter:none}}
+@keyframes sr-face{from{opacity:0;translate:0 40px;scale:1.06}to{opacity:1;translate:0 0;scale:1}}
+/* the cream part: banner, heading and tool, like the "purpose-built" strip in the design */
+.section-one .gz-banner{margin-top:clamp(28px,4vw,48px)}
+.section-one .h-display{font-family:var(--display);font-weight:700;letter-spacing:-.045em;color:var(--ink);font-size:clamp(2rem,3.2vw,3rem);line-height:1.06}
+.section-one .h-display .hl{color:#8a786b;background:none;padding:0;margin:0}
+.gz-banner{background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+.gz-banner .gz-new{background:var(--btn);color:#fff}
+.composer{border-radius:22px;box-shadow:0 0 0 1px var(--rule),0 40px 80px -40px rgba(140,60,10,.45)}
+.composer:focus-within{box-shadow:0 0 0 2px var(--green-line),0 0 0 6px rgba(232,112,26,.14),0 40px 80px -40px rgba(140,60,10,.45)}
+.hero-card{z-index:2}
+/* tilted sample sheets behind the tool card (decorative) */
+.sr-sheet{position:absolute;z-index:-1;width:230px;padding:18px;border-radius:18px;pointer-events:none;
+  background:linear-gradient(150deg,#ef7d22,#b9470f);box-shadow:0 30px 60px -30px rgba(140,50,0,.7);color:#fff;font-size:.75rem;will-change:transform}
+.sr-sheet b{display:block;font-family:var(--display);font-size:.95rem;font-weight:700;letter-spacing:-.02em}
+.sr-sheet i{display:block;height:7px;margin-top:9px;border-radius:4px;background:rgba(255,255,255,.55)}
+.sr-sheet i.s{width:60%}
+.sr-sheet em{display:inline-block;margin:12px 4px 0 0;padding:4px 9px;border-radius:7px;background:#fff;color:#8a360a;font-style:normal;font-weight:700}
+.sr-sheet.a{top:-78px;right:28px;rotate:7deg}
+.sr-sheet.b{top:-64px;left:-34px;rotate:-9deg}
+@media (max-width:1180px){.sr-sheet{display:none}}
+
+/* ---------- section headings and text ---------- */
+.eyebrow{color:var(--green-ink)}
+.section-one .eyebrow,#ats .eyebrow,.s-cta .eyebrow{color:var(--peach-text)}
+.sec-head,#how .story-text{position:relative}
+/* words fill in from faded to solid as the heading scrolls up (sunrise.js sets --f on each word) */
+html.fill-on .fill .w>span{color:color-mix(in srgb,currentColor calc(var(--f,1) * 100%),transparent)}
+
+/* ---------- How it works: white card with the glowing circle behind the stage ---------- */
+#how .story-stage{position:relative}
+#how .story-stage::before{content:"";position:absolute;left:50%;top:50%;z-index:-1;width:min(440px,110%);aspect-ratio:1;border-radius:50%;translate:-50% -50%;
+  background:radial-gradient(circle at 35% 30%,var(--sun-glow),#ee7a22 45%,#c9581a 100%);box-shadow:0 40px 80px -30px rgba(200,80,20,.6)}
+html.motion-on #how .story-stage::before{animation:sr-breathe 7s ease-in-out infinite}
+@keyframes sr-breathe{50%{scale:1.05}}
+#how .step.on,#how .step:hover{box-shadow:inset 0 0 0 1.5px var(--green-line)}
+#how .step::before{background:linear-gradient(180deg,#e8701a,#a9430c);color:#fff}
+
+/* ---------- features ---------- */
+#features .bc{border-radius:24px;background:var(--mist);box-shadow:inset 0 0 0 1px var(--rule);transition:transform .5s var(--e),box-shadow .3s ease-out}
+#features .bc:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:inset 0 0 0 1px var(--green-line),0 30px 50px -30px rgba(160,70,10,.45)}
+
+/* ---------- ATS: orange panel ---------- */
+#ats h2,#ats .lead{color:#fff}
+#ats h2 .lt{color:var(--peach-text)}
+#ats .principles li{background:rgba(70,20,0,.24);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#fff;border-radius:18px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .4s var(--e),background-color .2s}
+#ats .principles li:hover{transform:translateX(6px);background:rgba(70,20,0,.32)}
+#ats .principles strong{color:#fff}
+#ats .principles li::before{background:#fff;color:var(--sun)}
+
+/* ---------- who it's for: big glowing circles, like portraits ---------- */
+#who .who-grid{gap:clamp(16px,2.4vw,32px)}
+#who .who-card{background:transparent;box-shadow:none;text-align:center;align-items:center}
+#who .who-ic{width:clamp(96px,11vw,150px);height:clamp(96px,11vw,150px);margin:0 auto 18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffc46b,#ee7a22 50%,#b9470f);box-shadow:0 30px 50px -26px rgba(190,70,10,.7);color:#fff;transition:transform .6s var(--e)}
+#who .who-ic svg{width:42%;height:42%;stroke:#fff}
+#who .who-card:hover .who-ic{transform:translateY(-6px) scale(1.04) rotate(-4deg)}
+
+/* ---------- privacy, FAQ ---------- */
+.ticks li::before,.principles li::before{background:var(--green-wash);color:var(--green-ink)}
+.faq details{border-radius:18px}
+.faq summary::after,.faq summary::before{color:var(--green-ink)}
+
+/* ---------- closing card ---------- */
+.s-cta{text-align:center}
+.s-cta .cta{background:transparent;box-shadow:none;color:#fff;position:relative;z-index:1}
+.s-cta h2{color:#fff;font-size:clamp(2.2rem,5vw,4rem)}
+.s-cta h2 .lt{color:var(--peach-text)}
+.s-cta p{color:#fff7ee}
+.s-cta .cta-btn{background:#fff;color:#8a360a;box-shadow:0 14px 30px -12px rgba(60,10,0,.6)}
+.s-cta .cta-btn:hover{background:#fff4e8}
+.sr-mark{display:block;width:56px;height:56px;margin:0 auto 14px;color:#fff}
+.sr-fan{position:absolute;top:50%;z-index:0;width:min(260px,22vw);aspect-ratio:3/4;border-radius:26px;pointer-events:none;
+  background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 30px 60px -30px rgba(60,10,0,.6);will-change:transform}
+.sr-fan::before{content:"";position:absolute;inset:22px 22px auto;height:10px;border-radius:5px;background:rgba(255,255,255,.7);box-shadow:0 22px 0 rgba(255,255,255,.45),0 40px 0 rgba(255,255,255,.45),0 58px 0 rgba(255,255,255,.3)}
+.sr-fan.l{left:-3%;translate:0 -50%;rotate:-18deg}
+.sr-fan.l2{left:9%;translate:0 -30%;rotate:-6deg;width:min(200px,17vw)}
+.sr-fan.r{right:-3%;translate:0 -50%;rotate:18deg}
+.sr-fan.r2{right:9%;translate:0 -30%;rotate:6deg;width:min(200px,17vw)}
+@media (max-width:900px){.sr-fan.l2,.sr-fan.r2{display:none}.sr-fan{opacity:.55}}
+@media (max-width:600px){.sr-fan{display:none}}
+
+/* ---------- buttons: a soft light sweep on hover ---------- */
+.send,.cta-btn{position:relative;overflow:hidden}
+.send::after,.cta-btn::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);translate:-120% 0}
+html.motion-on .send:hover::after,html.motion-on .cta-btn:hover::after{transition:translate .8s var(--e);translate:120% 0}
+.send-inner{background:linear-gradient(180deg,#c8530f,#a9430c)}
+
+/* ---------- results, footer ---------- */
+#result,#apps{background:var(--page)}
+.foot{padding-top:40px}
+.legal{border-top-color:var(--rule-2)}
+
+/* ---------- guide pages share the colours ---------- */
+.guide-page{background:var(--gold)}
+.guide-page .guide{background:#fff;border-radius:var(--panel-r);margin-top:var(--frame);margin-bottom:var(--frame);box-shadow:0 30px 70px -50px rgba(140,70,20,.45)}
+.guide-top{background:transparent}
+
+/* ---------- small screens ---------- */
+@media (max-width:680px){
+  .topbar-in{height:54px;padding:0 6px 0 14px}
+  .h-display{font-size:clamp(1.95rem,8.6vw,2.4rem)}
+  .sr-hero::before,#ats::before,.s-cta::before{opacity:.75}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .sr-hero::before,#ats::before,.s-cta::before,#how .story-stage::before{animation:none!important}
+  .sr-sheet,.sr-fan{transform:none}
+}
+
+/* scroll progress: a thin line along the bottom of the pill */
+html.motion-on .topbar::after{left:28px;right:28px;bottom:6px;height:2px;border-radius:2px;background:rgba(255,255,255,.85)}
+html.motion-on .topbar.on-light::after{background:var(--green)}
+/* the skip link hides fully above the screen until it gets keyboard focus */
+.skip:not(:focus){top:-80px}
+
+/* menu layout: links left, logo in the middle, buttons right */
+@media (min-width:1025px){
+  .topbar-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+  .topbar .logo{grid-column:2;grid-row:1;justify-self:center}
+  .topbar .nav-l{grid-column:1;grid-row:1}
+  .topbar .top-right{grid-column:3;grid-row:1;justify-self:end}
+}
+/* how it works: pinned white card, heading centred, text | mock-up on a glowing circle | tilted step cards */
+html.story-pin #how{height:250vh;padding:0;overflow:visible}
+html.story-pin #how .shell{position:sticky;top:0;height:100vh;display:flex;align-items:center;padding:90px clamp(16px,4vw,64px) 30px;max-width:none}
+html.story-pin #how .story{display:grid;width:100%;max-width:1240px;margin:0 auto;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);
+  grid-template-areas:"eye eye eye" "head head head" "text stage steps";column-gap:clamp(24px,4vw,64px);align-items:center}
+html.story-pin #how .story-text{display:contents}
+html.story-pin #how .eyebrow{grid-area:eye;justify-self:center}
+html.story-pin #how h2{grid-area:head;text-align:center;font-size:clamp(2rem,3.6vw,3.3rem);margin:8px 0 clamp(20px,4vh,44px)}
+html.story-pin #how .subcopy{grid-area:text;margin:0;max-width:24em}
+html.story-pin #how .subcopy::before{content:"";display:block;width:56px;height:56px;margin-bottom:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ffc46b,#ee7a22 55%,#b9470f) ;box-shadow:0 14px 26px -12px rgba(190,70,10,.7)}
+html.story-pin #how .story-stage{grid-area:stage;min-height:min(460px,52vh);background:none;box-shadow:none}
+html.story-pin #how .stage{inset:12% 10% auto;border-radius:22px}
+html.story-pin #how .story-steps{grid-area:steps;position:relative;height:min(360px,44vh);margin:0;padding:0}
+html.story-pin #how .step{position:absolute;left:0;right:0;margin:0;padding:22px 22px 22px 70px;border-radius:22px;color:#fff;
+  background:linear-gradient(135deg,#d9621a,#a9430c);box-shadow:0 30px 50px -28px rgba(120,40,0,.7);transition:transform .7s var(--e),opacity .5s,filter .5s}
+html.story-pin #how .step h3,html.story-pin #how .step p{color:#fff}
+html.story-pin #how .step p{opacity:.92}
+html.story-pin #how .step::before{background:rgba(255,255,255,.2);color:#fff}
+html.story-pin #how .step:nth-child(1){top:0;transform:rotate(-7deg) translateX(10px)}
+html.story-pin #how .step:nth-child(2){top:30%;transform:rotate(-2deg) translateX(-6px)}
+html.story-pin #how .step:nth-child(3){top:60%;transform:rotate(4deg) translateX(8px)}
+html.story-pin #how .step:not(.on){filter:saturate(.75) brightness(.92);opacity:.78}
+html.story-pin #how .step.on{z-index:2;transform:rotate(0) scale(1.04);box-shadow:0 0 0 2px #fff,0 40px 60px -26px rgba(120,40,0,.8)}
+html.story-pin #how .step.on::before{background:#fff;color:var(--btn)}
+/* portraits in the audience circles and the ATS panel */
+#who .who-ic{overflow:hidden;padding:0}
+#who .who-ic img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+#who .who-ic::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.7)}
+#who .who-ic{position:relative}
+.sr-person{display:block;width:clamp(140px,16vw,220px);height:auto;aspect-ratio:1;margin:0 0 22px;border-radius:50%;object-fit:cover;
+  box-shadow:0 0 0 6px rgba(255,255,255,.22),0 0 0 14px rgba(255,255,255,.08),0 30px 60px -20px rgba(60,10,0,.6)}
+.sr-scene{display:block;width:100%;height:auto;margin:0 0 28px;border-radius:24px;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 40px 70px -30px rgba(50,10,0,.7)}
+html.motion-on .sr-scene{transition:transform .8s var(--e)}
+html.motion-on #ats:hover .sr-scene{transform:scale(1.015) rotate(-.4deg)}
+/* only the active step card shows its text; the others show their title, fanned out below */
+html.story-pin #how .story-steps{height:min(420px,50vh)}
+html.story-pin #how .step p{display:grid;grid-template-rows:1fr;transition:grid-template-rows .6s var(--e),opacity .4s}
+html.story-pin #how .step:not(.on) p{max-height:0;overflow:hidden;opacity:0;margin:0}
+html.story-pin #how .step.on p{max-height:12em}
+html.story-pin #how .step:nth-child(2){top:34%}
+html.story-pin #how .step:nth-child(3){top:68%}
+html.story-pin #how .shell{padding-top:84px;padding-bottom:16px}
+html.story-pin #how h2{margin:4px 0 clamp(12px,2.5vh,28px);font-size:clamp(1.9rem,3.2vw,3rem)}
+html.story-pin #how .story-stage{min-height:min(400px,50vh)}
+html.story-pin #how .story-stage::before{width:min(380px,46vh)}
+html.story-pin #how .stage{inset:6% 8% auto;max-height:88%;overflow:hidden}
+html.story-pin #how .story-steps{height:min(380px,46vh)}
+html.story-pin #how h2{justify-self:center;max-width:none}
+html.story-pin #how .story-stage{min-height:min(360px,44vh)}
+html.story-pin #how .story-steps{height:min(330px,40vh)}
+html.story-pin #how .shell{align-items:flex-start}
+html.story-pin #how .story-stage{position:relative;top:auto;margin-top:0}
+html.story-pin #how .step{transition:transform .7s var(--e),translate .7s var(--e),opacity .5s,filter .5s}
+html.story-pin #how .step:nth-child(2){top:30%}
+html.story-pin #how .step:nth-child(3){top:60%}
+html.story-pin #how .step.on~.step{translate:0 70px}
+html.story-pin #how .step.on~.step{translate:0 104px}

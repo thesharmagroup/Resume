@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shortlist: Free ATS Resume Tailor for Any Job</title>
 <meta name="description" content="Free ATS resume tailor. Paste a job posting and your resume, and get a rewrite for that job in Word and PDF, built only from what you have really done.">
-<meta name="theme-color" content="#f6f5f1">
+<meta name="theme-color" content="#bf4d12">
 <meta name="color-scheme" content="light">
 <meta name="turnstile-sitekey" content="0x4AAAAAAG5Hk94CYumlr0Zs">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -134,10 +134,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Manrope:wght@500..800&display=swap" rel="stylesheet">
 <script src="boot.js"></script>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="sunrise.css">
 </head>
 <body>
 <a class="skip" href="#tool">Skip to the resume tool</a>
@@ -165,12 +166,21 @@
     </div>
   </header>
 
+  <div class="sr-hero">
+    <img class="sr-face l" src="media/hero-left.webp" alt="" width="600" height="750" fetchpriority="high" data-par="-0.05" data-tilt>
+    <img class="sr-face r" src="media/hero-right.webp" alt="" width="600" height="750" data-par="-0.05" data-tilt>
+    <div class="sr-brand" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M28 46c-5-7-5-18 0-30 5 12 5 23 0 30z"/><path d="M28 46c-8-4-13-12-14-22 8 4 13 12 14 22z"/><path d="M28 46c8-4 13-12 14-22-8 4-13 12-14 22z"/><path d="M28 46c-9 0-16-4-21-10 8-1 16 3 21 10z"/><path d="M28 46c9 0 16-4 21-10-8-1-16 3-21 10z"/></svg><span class="sr-word">Shortlist</span><span class="sr-sub">resume tailor</span></div>
+    <h1 class="sr-h1"><span class="ln"><span>Match the job.</span></span> <span class="ln"><span>Keep every fact.</span></span> <span class="ln"><span class="sr-soft">Get shortlisted.</span></span></h1>
+    <p class="sr-lead">A free ATS resume tailor. Paste a job posting and your resume, and get Word and PDF files written for that job in about a minute.</p>
+    <p class="sr-ctas"><a class="sr-pill" href="#tool">Tailor my resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="sr-pill ghost" href="#demo">See an example</a></p>
+  </div>
+
   <p class="gz-banner"><span class="gz-new">Guide</span><span class="gz-bt">How to make your resume ATS-friendly</span><a href="/guides/ats-friendly-resume/">Read it<svg class="gz-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 
   <div class="page">
     <div class="hero">
       <div class="hero-head">
-        <h1 class="h-display"><span class="ln"><span>Your resume, rewritten for</span></span> <span class="ln"><span class="hl">the job you want.</span></span></h1>
+        <h2 class="h-display" id="toolTitle"><span class="ln"><span>Your resume, rewritten for</span></span> <span class="ln"><span class="hl">the job you want.</span></span></h2>
         <p class="cv-sub">Paste the job posting and your resume. Shortlist rewrites every bullet around what the job asks for, using only what you’ve really done.</p>
         <ul class="gz-stats">
           <li><b>Free</b><span>No sign-up</span></li>
@@ -185,6 +195,8 @@
       </div>
 
       <div class="hero-card">
+        <div class="sr-sheet a" aria-hidden="true" data-par="-0.06" data-tilt><b>Jordan Reyes</b><span>Data Analyst</span><i></i><i></i><i class="s"></i><em>KPI reporting</em><em>SQL</em></div>
+        <div class="sr-sheet b" aria-hidden="true" data-par="0.05" data-tilt><b>Keyword match</b><span>Sample: 46% to 83%</span><i></i><i class="s"></i><em>Power BI</em></div>
         <form class="composer-shell" id="tool" method="post" action="/no-js" novalidate>
           <noscript><p class="nojs">Shortlist needs JavaScript to read your resume and write the new one. Please turn JavaScript on for this site, then reload the page.</p></noscript>
           <div class="composer" id="composer">
@@ -590,6 +602,7 @@
 <section class="plain" id="ats" aria-labelledby="atsTitle">
   <div class="wrap prod-shell two-col">
     <div>
+      <img class="sr-scene" src="media/ats-ai.webp" srcset="media/ats-ai-720.webp 720w, media/ats-ai.webp 1200w" sizes="(max-width:900px) 92vw, 46vw" alt="An AI assistant at a desk tailoring a resume on screen" width="1200" height="675" loading="lazy">
       <span class="eyebrow">ATS-ready</span>
       <h2 id="atsTitle" data-split>Plain on purpose, <br><span class="lt">where it counts</span></h2>
       <p class="lead">Fancy templates look great to people and terrible to parsers. Columns, text boxes, icons and tables often come out scrambled or empty. Shortlist keeps the layout plain and puts the effort into the words.</p>
@@ -611,10 +624,10 @@
       <h2 id="whoTitle" data-split>Made for real <br><span class="lt">job searches</span></h2>
     </div>
     <ul class="who-grid">
-      <li class="who-card"><span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5v4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4"/><path d="M21.5 9.5v5"/></svg></span><h3>Your first job</h3><p>Turn school projects, part-time shifts and volunteering into lines an employer can scan, without padding them.</p></li>
-      <li class="who-card"><span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><h3>New to Canada</h3><p>Rework a resume from another country into the plain, one-column style with no photo that most Canadian employers expect.</p></li>
-      <li class="who-card"><span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17h6l4-10h6"/><path d="M17 4l3 3-3 3"/><path d="M4 7h4"/></svg></span><h3>Changing careers</h3><p>Put the experience that transfers first, and keep older roles short instead of cutting them out.</p></li>
-      <li class="who-card"><span class="who-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="11" height="14" rx="2"/><path d="M8.5 20.5h8.5a2 2 0 0 0 2-2V7"/><path d="M8 8h5M8 11.5h5"/></svg></span><h3>Applying to many jobs</h3><p>Run each posting once. Your last 10 results stay in this browser, ready to download again.</p></li>
+      <li class="who-card"><span class="who-ic" aria-hidden="true"><img src="media/who-first.webp" alt="" width="440" height="440" loading="lazy"></span><h3>Your first job</h3><p>Turn school projects, part-time shifts and volunteering into lines an employer can scan, without padding them.</p></li>
+      <li class="who-card"><span class="who-ic" aria-hidden="true"><img src="media/who-new.webp" alt="" width="440" height="440" loading="lazy"></span><h3>New to Canada</h3><p>Rework a resume from another country into the plain, one-column style with no photo that most Canadian employers expect.</p></li>
+      <li class="who-card"><span class="who-ic" aria-hidden="true"><img src="media/who-change.webp" alt="" width="440" height="440" loading="lazy"></span><h3>Changing careers</h3><p>Put the experience that transfers first, and keep older roles short instead of cutting them out.</p></li>
+      <li class="who-card"><span class="who-ic" aria-hidden="true"><img src="media/who-many.webp" alt="" width="440" height="440" loading="lazy"></span><h3>Applying to many jobs</h3><p>Run each posting once. Your last 10 results stay in this browser, ready to download again.</p></li>
     </ul>
   </div>
 </section>
@@ -652,9 +665,11 @@
 </section>
 
 <section class="s-cta" aria-labelledby="ctaTitle">
+  <span class="sr-fan l" aria-hidden="true" data-par="-0.08"></span><span class="sr-fan l2" aria-hidden="true" data-par="0.06"></span><span class="sr-fan r" aria-hidden="true" data-par="-0.08"></span><span class="sr-fan r2" aria-hidden="true" data-par="0.06"></span>
   <div class="wrap">
     <div class="cta">
-      <h2 id="ctaTitle" data-split>Get shortlisted</h2>
+      <svg class="sr-mark" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M28 46c-5-7-5-18 0-30 5 12 5 23 0 30z"/><path d="M28 46c-8-4-13-12-14-22 8 4 13 12 14 22z"/><path d="M28 46c8-4 13-12 14-22-8 4-13 12-14 22z"/><path d="M28 46c-9 0-16-4-21-10 8-1 16 3 21 10z"/><path d="M28 46c9 0 16-4 21-10-8-1-16 3-21 10z"/></svg>
+      <h2 id="ctaTitle" data-split>Ready to get <br><span class="lt">shortlisted?</span></h2>
       <p>Paste the job, add your resume, and get a version written for that role in about a minute. Free, with nothing invented.</p>
       <a class="btn-white cta-btn" href="#tool">Tailor my resume</a>
     </div>
@@ -679,6 +694,7 @@
       <span>A Sharma Group project, made in St. John’s, NL</span>
       <span>Rewrites by Claude, Anthropic’s AI</span>
       <span>Always read your resume before you send it</span>
+      <span>Photos by Fanny Gustafsson, Branislav Rodman, Doug Bagg, Gabriel Ogulu, Vicky Hladynets and Nolan Manning on <a href="https://unsplash.com/?utm_source=shortlist&amp;utm_medium=referral" rel="noopener">Unsplash</a></span>
     </div>
   </div>
 </footer>
@@ -698,6 +714,7 @@
 <script src="render.js"></script>
 <script src="landing.js"></script>
 <script src="motion.js"></script>
+<script src="sunrise.js"></script>
 <script src="demo.js"></script>
 <script src="app.js"></script>
 </body>

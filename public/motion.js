@@ -205,6 +205,7 @@
     var current = -1, queued = false;
     var pick = function () {
       queued = false;
+      if (root.classList.contains('story-pin')) return; // sunrise.js drives the pinned version
       var tops = Array.prototype.map.call(steps, function (s) { return s.getBoundingClientRect().top; });
       var n = L.activeStep(tops, innerHeight * 0.45);
       if (n !== current) { current = n; show(n); }
