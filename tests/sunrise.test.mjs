@@ -15,16 +15,20 @@ function lum(hex) {
 }
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-test('every page loads the Sunrise layer after the base theme', () => {
+test('one stylesheet: every page loads site.css and nothing else of ours, the admin page only admin.css', () => {
   for (const f of pages) {
-    const html = read(f);
-    const a = html.search(/href="\/?theme\.css"/), b = html.search(/href="\/?sunrise\.css"/);
-    assert.ok(a > 0 && b > a, f + ' loads sunrise.css after theme.css');
+    const links = [...read(f).matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]).filter((h) => !/^https:/.test(h));
+    assert.deepEqual(links, [f === 'index.html' ? 'site.css' : '/site.css'], f);
   }
+  for (const gone of ['styles.css', 'theme.css', 'sunrise.css']) assert.ok(!existsSync(pub(gone)), gone + ' is merged away');
+  const admin = [...read('admin/index.html').matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]).filter((h) => !/^https:/.test(h));
+  assert.deepEqual(admin, ['admin.css']);
+  assert.equal((read('site.css').match(/^:root\{/gm) || []).length, 1, 'one :root holds every token');
+  assert.equal((read('admin/admin.css').match(/^:root\{/gm) || []).length, 1);
 });
 
 test('text stays readable: dark text on the light panels, white text on the orange (4.5:1)', () => {
-  const root = read('sunrise.css').match(/:root\{([^}]*)\}/)[1];
+  const root = read('site.css').match(/:root\{([^}]*)\}/)[1];
   const tok = (n) => { const m = root.match(new RegExp('--' + n + ':(#[0-9a-fA-F]{6})')); assert.ok(m, n); return m[1]; };
   for (const fg of ['ink', 'text', 'muted', 'green-ink']) for (const bg of ['page', 'paper', 'chip', 'mist', 'gold']) {
     assert.ok(ratio(tok(fg), tok(bg)) >= 4.5, fg + ' on ' + bg + ' is ' + ratio(tok(fg), tok(bg)).toFixed(2));
@@ -49,7 +53,7 @@ test('no photos of people: the audience circles hold icons, and the only picture
 });
 
 test('the orange ATS list keeps its tick icons (only the colour behind them changes)', () => {
-  const css = read('sunrise.css');
+  const css = read('site.css');
   assert.match(css, /#ats \.principles li::before\{background-color:#fff\}/);
   assert.doesNotMatch(css, /principles li::before\{background:/);
 });
@@ -61,7 +65,8 @@ test('the first screen is plain orange: no portraits', () => {
 });
 
 // ----- fixes from the "make my app look good" report -----
-const css = () => read('sunrise.css');
+// the warm orange layer is the last part of site.css
+const css = () => { const s = read('site.css'); const at = s.indexOf('/* ==== from sunrise.css ==== */'); assert.ok(at > 0); return s.slice(at); };
 const rootless = () => css().replace(/:root\{[^}]*\}/, '');
 
 test('1. jumping to a section leaves room for the floating menu', () => {

@@ -37,6 +37,6 @@ test('PDF: titles at 11.5 pt and section headings at 12 pt, the same as Word', (
 });
 
 test('screen preview: the title is bigger than the company line', () => {
-  const css = readFileSync(new URL('../public/styles.css', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../public/site.css', import.meta.url), 'utf8');
   assert.match(css, /\.paper \.r-role\{[^}]*font-size:1\.1em/);
 });

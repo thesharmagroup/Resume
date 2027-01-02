@@ -1,3 +1,203 @@
+/* Admin page: the site's base styles it needs (from styles.css) plus its own dashboard layout,
+   in one file. Only the owner sees this page. */
+:root{
+  --canvas:#f6f0e7;
+  --paper:#fffdf9;
+  --mist:#f8f3ec;
+  --mist-2:#efe6da;
+  --panel:#fffdf9;
+  --ink:#2a1a12;
+  --text:#5b4a3f;
+  --muted:#6e5d51;
+  --rule:#e8ddcf;
+  --rule-2:#d8cab8;
+  --blue:#a84a22;
+  --blue-deep:#8a3a18;
+  --blue-wash:#f8e9de;
+  --blue-line:#e9c4aa;
+  --on-blue:#ffffff;
+  --glow:#c2622f;
+  --brown:#3b2116;
+  --band:linear-gradient(160deg,#3b2116 0%,#5a3422 100%);
+  --sky:#8a3a18;
+  --sky-wash:#f8e9de;
+  --ok:#2f6b3a;
+  --ok-wash:#e5f0e2;
+  --warn:#7f5400;
+  --warn-line:#d9a441;
+  --warn-wash:#fbf0d9;
+  --bad:#b3341f;
+  --bad-wash:#fbe7e2;
+  --r-sm:6px;
+  --r:10px;
+  --r-lg:18px;
+  --shadow:0 1px 2px rgba(59,33,22,.06),0 18px 40px -24px rgba(59,33,22,.28);
+  --shadow-doc:0 1px 2px rgba(59,33,22,.06),0 40px 80px -40px rgba(59,33,22,.42);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --t-fast:160ms;
+  --t-base:320ms;
+  --t-slow:620ms;
+  --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --display:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  color-scheme:light;
+}
+/* ==== from styles.css ==== */
+/* Shortlist base styles: the tool, the results and the admin page. The public pages load aurora.css after
+   this file, which sets the colourful look and its colour tokens. Status colours keep their meaning. */
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.5;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+a{color:var(--blue-deep);text-underline-offset:3px}
+ul{list-style:none;margin:0;padding:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+h1,h2{text-wrap:balance;color:var(--ink);font-family:var(--display);font-weight:500}
+p,li{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ============ BUTTONS ============ */
+/* "btn-white" is the primary action (the name is historical); "btn-ghost" the quiet one. */
+.btn-white,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:.45em;border-radius:var(--r);font-weight:500;font-size:.9rem;line-height:1.2;
+  min-height:40px;padding:8px 14px;text-decoration:none;text-align:center;white-space:nowrap;transition-property:background-color,box-shadow,color,transform;transition-duration:.15s;transition-timing-function:ease}
+.btn-white{background:var(--ink);color:#fff;border-radius:999px;padding-left:18px;padding-right:18px}
+.btn-white:hover{background:#55311f}
+.btn-ghost{background:var(--paper);color:var(--ink);border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule-2)}
+.btn-ghost:hover{background:var(--mist)}
+.btn-white:active,.btn-ghost:active{transform:scale(.97)}
+.btn-white:disabled,.btn-ghost:disabled{opacity:.5;cursor:default;transform:none}
+.sm{font-size:.86rem;padding:8px 12px;min-height:40px}
+
+/* ============ HEADER + HERO ============ */
+.page{padding:0 clamp(16px,4vw,48px)}
+.logo{display:inline-flex;align-items:center;gap:.55em;text-decoration:none;color:var(--ink)}
+.logo svg{width:30px;height:30px;display:block}
+.logo-word{font-family:var(--display);font-weight:600;letter-spacing:-.04em;font-size:1.3rem;color:var(--ink)}
+h1{margin:0;font-weight:600;line-height:1;letter-spacing:-.045em;font-size:clamp(2.6rem,5.2vw,4.5rem);max-width:11em}
+
+/* ---- the tool ---- */
+.working{min-height:300px;display:flex;flex-direction:column;justify-content:center;padding:clamp(8px,2vw,24px)}
+@keyframes pulse{50%{transform:scale(.55);opacity:.5}}
+.usage{display:flex;align-items:flex-start;gap:.7rem;margin:0 0 .7rem;padding:12px 16px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule);font-size:.86rem;color:var(--text)}
+.link-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+.pass-go:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* ---- the rewrite machine (the one bold element; motion.js plays it) ---- */
+@keyframes ring-pulse{40%{transform:scale(1.06)}}
+
+/* mobile menu */
+
+/* ============ RESULT ============ */
+
+/* the resume itself: one column, like the downloads */
+.v-strong{background:var(--ok-wash);color:var(--ok)}
+.v-good{background:var(--warn-wash);color:var(--warn)}
+.v-stretch{background:var(--bad-wash);color:var(--bad)}
+.cover{display:grid;gap:10px}
+.cover li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.7em;align-items:start}
+.c-badge{display:inline-block;min-width:5.2em;text-align:center;padding:.22em .5em;border-radius:5px;font-size:.76rem;font-weight:700;margin-top:.1em}
+.c-strong .c-badge{background:var(--ok-wash);color:var(--ok)}
+.c-partial .c-badge{background:var(--warn-wash);color:var(--warn)}
+.c-none .c-badge{background:var(--bad-wash);color:var(--bad)}
+.c-body{display:grid;gap:.15em;font-size:.9rem;line-height:1.42}
+.c-body b{font-weight:600;color:var(--ink)}
+.c-where{color:var(--muted);font-size:.84rem}
+
+/* ---- edit before download ---- */
+
+/* ---- [X] number blanks ---- */
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--warn-line)}100%{box-shadow:0 0 0 0 rgba(226,178,60,0)}}
+
+/* ---- cover letter ---- */
+
+/* ---- review every change ---- */
+.ba-sum{margin:0 0 .8rem;font-size:.9rem;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.ba-list{display:grid;gap:10px}
+.ba-list>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:var(--r-lg);overflow:hidden;background:var(--paper);box-shadow:var(--shadow)}
+.ba-before,.ba-after{position:relative;padding:14px 18px 16px;transition:opacity .2s}
+.ba-before{background:var(--mist);color:var(--text)}
+.ba-after{background:var(--paper);color:var(--ink);box-shadow:inset 3px 0 0 var(--blue)}
+.ba-tag{display:inline-block;margin-bottom:.45em;padding:.12em .55em;border-radius:5px;font-size:.75rem;font-weight:700}
+.ba-before .ba-tag{background:#e8ddcf;color:var(--text)}
+.ba-after .ba-tag{background:var(--blue-wash);color:var(--blue-deep)}
+.ba-before p,.ba-after p{margin:0;font-size:.94rem;line-height:1.55}
+.ba-original .ba-after{opacity:.55;box-shadow:none}
+.ba-ctl{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--rule)}
+.ba-btn{min-height:40px;padding:8px 14px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:.86rem;font-weight:600;box-shadow:inset 0 0 0 1px var(--rule-2);transition:background-color .15s,color .15s,transform .1s}
+.ba-btn:hover{background:var(--mist-2)}
+.ba-btn:active{transform:scale(.97)}
+.ba-note{font-size:.82rem;color:var(--muted)}
+.ba-link{display:block;padding:.65em .9em;border-radius:var(--r);background:var(--paper);box-shadow:0 0 0 1px var(--rule);color:var(--blue-deep);font-weight:700;font-size:.9rem;text-decoration:none}
+.ba-link:hover{background:var(--blue-wash)}
+
+/* ---- checklists ---- */
+.h-count{margin-left:.35em;padding:.12em .55em;border-radius:5px;font-size:.76rem;font-weight:700;vertical-align:middle}
+.h-count.all{background:var(--ok-wash);color:var(--ok)}
+.fix-list{display:grid;gap:8px}
+.fix-list>li{padding:10px 12px;border-radius:var(--r);background:var(--paper);box-shadow:0 0 0 1px var(--rule)}
+.fix-list>li.fix-must{box-shadow:0 0 0 1.5px var(--bad);background:var(--bad-wash)}
+.fix-head{display:flex;align-items:baseline;gap:.5rem;margin:0 0 .25rem;flex-wrap:wrap}
+.fix-badge{flex:none;padding:.1em .5em;border-radius:4px;font-size:.72rem;font-weight:700;background:var(--blue-wash);color:var(--blue-deep)}
+.fix-must .fix-badge{background:var(--bad);color:#fff}
+.fix-tip{margin:0 0 .4rem;font-size:.84rem;color:var(--muted)}
+.fix-lines{display:grid;gap:4px}
+.fix-line{display:block;width:100%;min-height:36px;padding:.35em .6em;border-radius:6px;background:var(--mist-2);color:var(--ink);font-size:.84rem;text-align:left;line-height:1.4;transition:background-color .15s}
+.fix-line:hover{background:var(--blue-wash)}
+.fix-q{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.fix-more{min-height:32px;padding:.2em .6em;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--blue-deep)}
+.fix-more:hover{background:var(--blue-wash)}
+.fix-ai{display:grid;gap:8px;margin:0 0 12px;padding:12px;border-radius:14px;background:var(--blue-wash)}
+.fix-ai .btn-white{justify-self:start}
+.fix-ai-note{margin:0;font-size:.82rem;color:var(--text)}
+.fix-status{margin:0;min-height:0;font-size:.86rem;font-weight:600;color:var(--blue-deep)}
+.fix-status:empty{display:none}
+.fix-sugg{display:grid;gap:5px;margin:5px 0 4px;padding:8px 10px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--blue-line)}
+.fix-sugg-tag{justify-self:start;padding:.1em .55em;border-radius:999px;font-size:.7rem;font-weight:700;background:var(--blue);color:var(--on-blue)}
+.fix-sugg-text{margin:0;font-size:.86rem;line-height:1.5;color:var(--ink);font-weight:500}
+.fix-sugg-why{margin:0;font-size:.8rem;color:var(--muted)}
+.fix-sugg-acts{display:flex;flex-wrap:wrap;gap:6px}
+.fix-sugg-acts .sm{min-height:36px;padding:6px 12px;font-size:.82rem}
+.fix-done{margin:0;padding:.7em .9em;border-radius:var(--r);background:var(--ok-wash);color:var(--ok);font-weight:600}
+.h-mark{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;margin-top:.1em}
+.h-ok .h-mark{background:var(--ok);color:#fff}
+.h-warn .h-mark{background:var(--warn-line);color:#2b1d00}
+.h-fail .h-mark{background:var(--bad);color:#fff}
+.h-body{display:grid;gap:.1em;font-size:.88rem;line-height:1.42}
+.h-body b{font-weight:600;color:var(--ink)}
+.h-detail{color:var(--muted);font-size:.84rem}
+
+/* ---- My applications ---- */
+
+/* ============ HOW IT WORKS: scroll story ============ */
+.step{counter-increment:step;position:relative;padding:22px 0 22px 64px;border-top:1px solid rgba(255,255,255,.18);transition:opacity var(--t-base) var(--ease)}
+.step::before{content:counter(step);position:absolute;left:0;top:22px;width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;background:rgba(255,255,255,.14);font-variant-numeric:tabular-nums;transition:background-color var(--t-base),color var(--t-base)}
+.step p{margin:.45rem 0 0;color:rgba(255,255,255,.86);line-height:1.6;max-width:30em}
+.step.on::before{background:#fff;color:var(--blue-deep)}
+
+/* ============ PLAIN SECTIONS ============ */
+
+/* On desktop the report column stays beside the resume and scrolls on its own, so a long checklist
+   (with suggestions) never leaves empty space under the resume. */
+
+/* sparing scroll reveal for list items (motion.js adds .in) */
+/* appear (motion.js): hidden only once JS has marked an element, so nothing is lost if scripts fail */
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:680px){
+  .ba-list>li{grid-template-columns:1fr}
+  .ba-after{box-shadow:inset 0 3px 0 var(--blue)}
+}
+
+/* ============ PRINT: only the resume (fallback when the PDF tool can't load) ============ */
+@media print{
+  @page{size:letter;margin:.6in .7in}
+  html,body{background:#fff!important;color:#000}
+  body>*:not(main),main>*:not(.result){display:none!important}
+}
+
+/* ==== from admin.css ==== */
 /* Admin page: same tokens and buttons as the site (styles.css), laid out as a quiet dashboard. */
 body.admin{background:var(--canvas)}
 .ad-top{display:flex;align-items:center;gap:12px;max-width:880px;margin:0 auto;padding:18px clamp(16px,4vw,24px);border-bottom:1px solid var(--rule)}

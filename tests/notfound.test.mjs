@@ -44,7 +44,7 @@ test('pages that exist are untouched, and maintenance still answers first', asyn
 
 test('the not-found page is in the site style, links home and is kept out of search', () => {
   const html = readFileSync(new URL('../public/404.html', import.meta.url), 'utf8');
-  assert.match(html, /<link rel="stylesheet" href="\/theme.css">/);
+  assert.match(html, /<link rel="stylesheet" href="\/site.css">/);
   assert.match(html, /<meta name="robots" content="noindex">/);
   assert.match(html, /href="\/"/);
   assert.match(html, /<h1[^>]*>Page not found<\/h1>/);

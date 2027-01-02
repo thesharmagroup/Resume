@@ -114,11 +114,15 @@ test('activeStep: the last step whose top has passed the trigger line, never ski
 
 test('the phone menu floats over the page instead of taking space under the form', async () => {
   const { readFile } = await import('node:fs/promises');
-  const css = await readFile(new URL('../public/theme.css', import.meta.url), 'utf8');
-  // theme.css gives the first screen's direct children position:relative; the menu is one of them,
+  const css = await readFile(new URL('../public/site.css', import.meta.url), 'utf8');
+  // site.css gives the first screen's direct children position:relative; the menu is one of them,
   // so it must be put back to fixed, or it sits in the page as a ~460px blank gap on phones
-  if (/\.section-one>\*\{[^}]*position:relative/.test(css)) {
-    assert.match(css, /\.section-one>\.overlay\{[^}]*position:fixed/);
+  const kids = css.search(/\.section-one>\*\{[^}]*position:relative/);
+  if (kids >= 0) {
+    // same specificity, so whichever rule comes later wins: the menu's own fixed rule must come after
+    const own = css.slice(kids).search(/(^|[}\n])\.overlay\{[^}]*position:fixed/);
+    const explicit = /\.section-one>\.overlay\{[^}]*position:fixed/.test(css);
+    assert.ok(own >= 0 || explicit, 'the menu stays fixed');
   }
   // the first screen is its own layer (isolation) holding the fixed top bar and menu: it must sit above the panels
   const one = css.match(/\.section-one\{([^}]*)\}/)[1];

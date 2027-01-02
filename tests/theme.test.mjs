@@ -9,10 +9,10 @@ const read = (f) => readFileSync(pub(f), 'utf8');
 const pages = ['index.html', 'guides/ats-friendly-resume/index.html', 'guides/resume-keywords/index.html',
   'guides/tailor-resume-to-job-description/index.html', 'resume-help-st-johns/index.html'];
 
-test('every page loads the one theme file, and the old colourful theme and its hero script are gone', () => {
+test('every page loads the one stylesheet, and the old colourful theme and its hero script are gone', () => {
   for (const f of pages) {
     const html = read(f);
-    assert.match(html, /<link rel="stylesheet" href="\/?theme\.css">/, f);
+    assert.match(html, /<link rel="stylesheet" href="\/?site\.css">/, f);
     assert.doesNotMatch(html, /aurora\.css|corvana\.js/, f);
   }
   assert.equal(existsSync(pub('aurora.css')), false);
@@ -63,7 +63,7 @@ function lum(hex) {
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
 test('text colours in the theme are readable on every background they sit on (4.5:1)', () => {
-  const css = read('theme.css');
+  const css = read('site.css');
   const root = css.match(/:root\{([^}]*)\}/)[1];
   const tok = (n) => { const m = root.match(new RegExp('--' + n + ':(#[0-9a-fA-F]{6})')); assert.ok(m, n); return m[1]; };
   const backs = ['page', 'paper', 'chip', 'tab-off', 'banner', 'mist'];

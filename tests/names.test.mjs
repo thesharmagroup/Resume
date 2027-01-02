@@ -18,5 +18,5 @@ test('fix list: each line button holds the whole line, with no label that could 
   const s = src('improve.js');
   assert.match(s, /b\.appendChild\(el\('span', 'fix-q', quote\(l\.text, Infinity\)\)\)/);
   assert.doesNotMatch(s, /'fix-line'[\s\S]{0,200}aria-label/);
-  assert.match(src('styles.css'), /\.fix-q\{[^}]*-webkit-line-clamp:2/);
+  assert.match(src('site.css'), /\.fix-q\{[^}]*-webkit-line-clamp:2/);
 });
