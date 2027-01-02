@@ -148,7 +148,7 @@
   <header class="topbar" id="topbar">
     <div class="topbar-in">
       <a class="logo" href="#home" aria-label="Shortlist home">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2.5" width="21" height="27" rx="3" fill="#3b3a3b"/><path d="M9 9.5h11M9 14.5h11M9 19.5h6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="6.5" fill="#00703c" stroke="#f6f5f1" stroke-width="2"/><path d="M21.2 23.7l1.9 1.9 3.6-3.8" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2.5" width="21" height="27" rx="3" fill="#3b3a3b"/><path d="M9 9.5h11M9 14.5h11M9 19.5h6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="6.5" fill="#c2500f" stroke="#f6f5f1" stroke-width="2"/><path d="M21.2 23.7l1.9 1.9 3.6-3.8" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span class="logo-word">Shortlist</span>
       </a>
       <nav class="nav-l" aria-label="Main"><ul class="nav-links">
@@ -167,7 +167,7 @@
   </header>
 
   <div class="sr-hero">
-    <div class="sr-brand" aria-hidden="true"><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M28 46c-5-7-5-18 0-30 5 12 5 23 0 30z"/><path d="M28 46c-8-4-13-12-14-22 8 4 13 12 14 22z"/><path d="M28 46c8-4 13-12 14-22-8 4-13 12-14 22z"/><path d="M28 46c-9 0-16-4-21-10 8-1 16 3 21 10z"/><path d="M28 46c9 0 16-4 21-10-8-1-16 3-21 10z"/></svg><span class="sr-word">Shortlist</span><span class="sr-sub">resume tailor</span></div>
+    <div class="sr-brand" aria-hidden="true"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2.5" width="21" height="27" rx="3" fill="#fff"/><path d="M9 9.5h11M9 14.5h11M9 19.5h6" stroke="#bf4d12" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="6.5" fill="#1c1512" stroke="#fff" stroke-width="2"/><path d="M21.2 23.7l1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-name">Shortlist</span></div>
     <h1 class="sr-h1"><span class="ln"><span>Match the job.</span></span> <span class="ln"><span>Keep every fact.</span></span> <span class="ln"><span class="sr-soft">Get shortlisted.</span></span></h1>
     <p class="sr-lead">A free ATS resume tailor. Paste a job posting and your resume, and get Word and PDF files written for that job in about a minute.</p>
     <p class="sr-ctas"><a class="sr-pill" href="#tool">Tailor my resume<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="sr-pill ghost" href="#demo">See an example</a></p>
@@ -193,8 +193,6 @@
       </div>
 
       <div class="hero-card">
-        <div class="sr-sheet a" aria-hidden="true" data-par="-0.06" data-tilt><b>Jordan Reyes</b><span>Data Analyst</span><i></i><i></i><i class="s"></i><em>KPI reporting</em><em>SQL</em></div>
-        <div class="sr-sheet b" aria-hidden="true" data-par="0.05" data-tilt><b>Keyword match</b><span>Sample: 46% to 83%</span><i></i><i class="s"></i><em>Power BI</em></div>
         <form class="composer-shell" id="tool" method="post" action="/no-js" novalidate>
           <noscript><p class="nojs">Shortlist needs JavaScript to read your resume and write the new one. Please turn JavaScript on for this site, then reload the page.</p></noscript>
           <div class="composer" id="composer">
@@ -225,7 +223,7 @@
               <div class="file-pill" id="filePill" hidden>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
                 <span id="fileName"></span>
-                <button type="button" id="fileRemove" class="file-x" aria-label="Remove uploaded file">×</button>
+                <button type="button" id="fileRemove" class="file-x" aria-label="Remove uploaded file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
               </div>
               <label class="sr-only" for="fResume">Your current resume</label>
               <textarea id="fResume" name="resume" rows="6" maxlength="40000" placeholder="Paste your current resume here, or attach a PDF or Word file with the paperclip." aria-describedby="eResume"></textarea>
@@ -453,6 +451,7 @@
     </div>
     <p class="rep-sub">Resumes you tailored, saved only in this browser on this device (the last 10). Open one to view, edit or download it again: it costs nothing.</p>
     <ul class="apps-list" id="appsList"></ul>
+    <div class="apps-undo" id="appsUndo" role="status" hidden><span id="appsUndoText"></span> <button type="button" class="link-btn" id="appsUndoBtn">Undo</button></div>
   </div>
 </section>
 
@@ -508,7 +507,7 @@
       <div class="stage" data-stage="0">
         <div class="sg-field"><span>Job title</span><b>Data Analyst</b></div>
         <div class="sg-field tall"><span>Job posting</span><i></i><i></i><i class="short"></i></div>
-        <div class="sg-file"><span class="sg-icon">PDF</span><b>Jordan_Reyes_Resume.pdf</b><em>Read in 0.4 s</em></div>
+        <div class="sg-file"><span class="sg-icon">PDF</span><b>Jordan_Reyes_Resume.pdf</b></div>
       </div>
       <div class="stage" data-stage="1">
         <p class="sg-old">Did the weekly sales numbers in Excel</p>
@@ -517,9 +516,9 @@
         <p class="sg-new">Build and maintain <mark>[X] Power BI dashboards</mark> used to <mark>track performance</mark></p>
       </div>
       <div class="stage" data-stage="2">
-        <div class="sg-row ok"><b>✓</b>Contact details, standard headings, one column</div>
-        <div class="sg-row tip"><b>!</b>Fill in 1 number marked [X]</div>
-        <div class="sg-row ok"><b>✓</b>6 of 6 changes reviewed</div>
+        <div class="sg-row ok"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>Contact details, standard headings, one column</div>
+        <div class="sg-row tip"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 6v7"/><path d="M12 17.5v.5"/></svg></b>Fill in 1 number marked [X]</div>
+        <div class="sg-row ok"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b>6 of 6 changes reviewed</div>
         <div class="sg-dl"><span>Jordan Reyes - Data Analyst Resume.docx</span><span>.pdf</span></div>
       </div>
     </div>
@@ -663,10 +662,10 @@
 </section>
 
 <section class="s-cta" aria-labelledby="ctaTitle">
-  <span class="sr-fan l" aria-hidden="true" data-par="-0.08"></span><span class="sr-fan l2" aria-hidden="true" data-par="0.06"></span><span class="sr-fan r" aria-hidden="true" data-par="-0.08"></span><span class="sr-fan r2" aria-hidden="true" data-par="0.06"></span>
+  <span class="sr-fan l" aria-hidden="true"></span><span class="sr-fan l2" aria-hidden="true"></span><span class="sr-fan r" aria-hidden="true"></span><span class="sr-fan r2" aria-hidden="true"></span>
   <div class="wrap">
     <div class="cta">
-      <svg class="sr-mark" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M28 46c-5-7-5-18 0-30 5 12 5 23 0 30z"/><path d="M28 46c-8-4-13-12-14-22 8 4 13 12 14 22z"/><path d="M28 46c8-4 13-12 14-22-8 4-13 12-14 22z"/><path d="M28 46c-9 0-16-4-21-10 8-1 16 3 21 10z"/><path d="M28 46c9 0 16-4 21-10-8-1-16 3-21 10z"/></svg>
+      <svg class="sr-mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="2.5" width="21" height="27" rx="3" fill="#fff"/><path d="M9 9.5h11M9 14.5h11M9 19.5h6" stroke="#bf4d12" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="23.5" r="6.5" fill="#1c1512" stroke="#fff" stroke-width="2"/><path d="M21.2 23.7l1.9 1.9 3.6-3.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2 id="ctaTitle" data-split>Ready to get <br><span class="lt">shortlisted?</span></h2>
       <p>Paste the job, add your resume, and get a version written for that role in about a minute. Free, with nothing invented.</p>
       <a class="btn-white cta-btn" href="#tool">Tailor my resume</a>
@@ -711,7 +710,6 @@
 <script src="render.js"></script>
 <script src="landing.js"></script>
 <script src="motion.js"></script>
-<script src="sunrise.js"></script>
 <script src="demo.js"></script>
 <script src="app.js"></script>
 </body>

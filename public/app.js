@@ -760,10 +760,11 @@
       del.type = 'button'; del.className = 'btn-ghost sm'; del.textContent = 'Delete';
       del.setAttribute('aria-label', 'Delete the ' + t.textContent + ' resume from this browser');
       del.addEventListener('click', function () {
+        var saved = Apps.list();
         Apps.remove(a.id);
         if (a.id === state.appId) state.appId = null;
-        renderApps();
         $('copyStatus').textContent = '';
+        offerUndo(saved, 'Deleted “' + t.textContent + '”.');
       });
       var btns = document.createElement('div');
       btns.className = 'app-btns';
@@ -771,15 +772,40 @@
       li.appendChild(info); li.appendChild(btns);
       list.appendChild(li);
     });
-    $('apps').hidden = !items.length;
+    $('apps').hidden = !items.length && $('appsUndo').hidden; // stays open while Undo is offered
     $('appsLink').hidden = !items.length;
     $('appsLinkA').textContent = items.length === 1 ? 'You have 1 saved resume ↓' : 'You have ' + items.length + ' saved resumes ↓';
   }
   $('appsClear').addEventListener('click', function () {
+    var saved = Apps.list();
     Apps.clear();
     state.appId = null;
+    offerUndo(saved, saved.length === 1 ? 'Cleared 1 saved resume.' : 'Cleared ' + saved.length + ' saved resumes.');
+  });
+
+  /* Delete and Clear all can be undone for 10 seconds; after that the removal stands. */
+  var undo = { saved: null, timer: 0 };
+  var UNDO_MS = 10000;
+  function offerUndo(saved, message) {
+    clearTimeout(undo.timer);
+    undo.saved = saved;
+    $('appsUndoText').textContent = message;
+    $('appsUndo').hidden = false;
     renderApps();
-    if (!$('result').hidden) $('resultTitle').focus(); else title.focus();
+    $('appsUndoBtn').focus(); // the button that was pressed is gone, so focus lands on Undo
+    undo.timer = setTimeout(endUndo, UNDO_MS);
+  }
+  function endUndo() {
+    clearTimeout(undo.timer);
+    undo.saved = null;
+    $('appsUndo').hidden = true;
+    renderApps();
+  }
+  $('appsUndoBtn').addEventListener('click', function () {
+    if (undo.saved) Apps.restore(undo.saved);
+    endUndo();
+    var first = $('appsList').querySelector('button');
+    if (first) first.focus(); else title.focus();
   });
 
   /* ---------- cover letter ---------- */

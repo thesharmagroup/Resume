@@ -15,13 +15,12 @@ function lum(hex) {
 }
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-test('every page loads the Sunrise layer after the base theme, and its line art exists', () => {
+test('every page loads the Sunrise layer after the base theme', () => {
   for (const f of pages) {
     const html = read(f);
     const a = html.search(/href="\/?theme\.css"/), b = html.search(/href="\/?sunrise\.css"/);
     assert.ok(a > 0 && b > a, f + ' loads sunrise.css after theme.css');
   }
-  assert.ok(existsSync(pub('lotus.svg')));
 });
 
 test('text stays readable: dark text on the light panels, white text on the orange (4.5:1)', () => {
@@ -49,20 +48,6 @@ test('no photos of people: the audience circles hold icons, and the only picture
   for (const f of ['who-first', 'who-new', 'who-change', 'who-many']) assert.ok(!existsSync(pub('media/' + f + '.webp')), f);
 });
 
-test('the motion script stops before any movement when reduced motion is asked for', () => {
-  const js = read('sunrise.js');
-  const stop = js.indexOf('if (calm) return;');
-  assert.ok(stop > 0);
-  for (const moving of ["classList.add('fill-on')", "addEventListener('scroll', ask", 'story-pin']) assert.ok(js.indexOf(moving) > stop, moving + ' only runs with motion allowed');
-  assert.match(read('sunrise.css'), /prefers-reduced-motion:reduce/);
-});
-
-test('headings near the end of the page still fill in all the way (the page can end before they reach their spot)', () => {
-  const js = read('sunrise.js');
-  assert.match(js, /var atEnd = scrollY \+ vh >= document\.documentElement\.scrollHeight - 4;/);
-  assert.match(js, /var p = atEnd \? 1 :/);
-});
-
 test('the orange ATS list keeps its tick icons (only the colour behind them changes)', () => {
   const css = read('sunrise.css');
   assert.match(css, /#ats \.principles li::before\{background-color:#fff\}/);
@@ -73,4 +58,73 @@ test('the first screen is plain orange: no portraits', () => {
   const html = read('index.html');
   assert.doesNotMatch(html, /hero-(left|right)\.webp|sr-face/);
   assert.ok(!existsSync(pub('media/hero-left.webp')) && !existsSync(pub('media/hero-right.webp')));
+});
+
+// ----- fixes from the "make my app look good" report -----
+const css = () => read('sunrise.css');
+const rootless = () => css().replace(/:root\{[^}]*\}/, '');
+
+test('1. jumping to a section leaves room for the floating menu', () => {
+  assert.match(css(), /html\{[^}]*scroll-padding-top:/);
+});
+
+test('3. no borrowed brand: no lotus mark or lotus line art, the Shortlist mark instead', () => {
+  const html = read('index.html');
+  assert.doesNotMatch(html, /lotus|sr-word|sr-sub|resume tailor<\/span>/i);
+  assert.ok(!existsSync(pub('lotus.svg')), 'lotus.svg is gone');
+  assert.doesNotMatch(css(), /lotus/);
+  const brand = html.slice(html.indexOf('class="sr-brand"'), html.indexOf('class="sr-h1"'));
+  assert.match(brand, /<rect x="4" y="2.5" width="21" height="27"/, 'the hero shows the Shortlist page-and-tick mark');
+});
+
+test('4. calm motion: no looping glow, no glass, no word fill, no drifting cards, no pinned section', () => {
+  const c = css();
+  assert.doesNotMatch(c, /infinite/);
+  assert.doesNotMatch(c, /backdrop-filter/);
+  assert.doesNotMatch(c, /fill-on|story-pin|sr-sheet|sr-drift|sr-breathe/);
+  const html = read('index.html');
+  assert.doesNotMatch(html, /data-par|data-tilt|sr-sheet|sunrise\.js/);
+  assert.ok(!existsSync(pub('sunrise.js')));
+  for (const m of c.matchAll(/transition:([^;}]+)/g)) for (const d of m[1].matchAll(/(\d*\.?\d+)s\b/g)) assert.ok(+d[1] <= 0.3, 'transition ' + m[1] + ' is at most 300 ms');
+});
+
+test('5. no invented speed claim in the How it works picture', () => {
+  assert.doesNotMatch(read('index.html'), /Read in 0\.4 s/);
+});
+
+test('6. one brand colour everywhere: orange tick in the icons, no old green, matching browser bar colour', () => {
+  assert.match(read('favicon.svg'), /<circle[^>]+fill="#c2500f"/);
+  for (const f of ['favicon.svg', 'index.html', '404.html', 'admin/index.html']) assert.doesNotMatch(read(f), /#00703c|#38966d/i, f);
+  assert.doesNotMatch(readFileSync(new URL('../lib/maintenance.js', import.meta.url), 'utf8'), /#00703c|#38966d/i);
+  for (const f of pages) assert.doesNotMatch(read(f), /theme-color" content="#f6f5f1"/, f);
+});
+
+test('7. Sunrise keeps every colour in one place: no raw colour codes outside :root (white aside)', () => {
+  const left = (rootless().match(/#[0-9a-fA-F]{3,6}\b/g) || []).filter((h) => !/^#fff(fff)?$/i.test(h));
+  assert.deepEqual(left, []);
+});
+
+test('8. readable decoration: no dimmed cards or faded words', () => {
+  assert.doesNotMatch(css(), /opacity:\.[0-7]\d?\}|brightness\(/);
+});
+
+test('9. the job title row and the text boxes show a clear focus ring', () => {
+  assert.match(css(), /\.cform \.title-row:focus-within\{[^}]*outline:2px solid/);
+  assert.match(css(), /\.cform \.tabpanel textarea:focus-visible\{[^}]*outline:2px solid/);
+});
+
+test('10. icons are drawn, not typed: no check, warning or cross characters used as icons', () => {
+  const html = read('index.html');
+  assert.doesNotMatch(html, /<b>[✓!]<\/b>/);
+  assert.match(html, /id="fileRemove" class="file-x" aria-label="Remove uploaded file"><svg/);
+});
+
+test('11. every button has one shared pressed and disabled look', () => {
+  assert.match(css(), /:active\{transform:scale\(\.98\)\}/);
+  assert.match(css(), /:disabled\{[^}]*cursor:not-allowed/);
+});
+
+test('How it works: three steps side by side on wide screens, each with its own picture', () => {
+  assert.match(css(), /@media \(min-width:1025px\)\{[^@]*#how \.story-steps\{[^}]*grid-template-columns:repeat\(3,/);
+  assert.match(css(), /#how \.step-pic\{display:grid/);
 });

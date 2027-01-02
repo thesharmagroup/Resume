@@ -52,3 +52,26 @@ test('blocked storage (private window) never throws', () => {
   assert.equal(A.add(entry('X')), null);
   assert.doesNotThrow(() => { A.update('x', {}); A.remove('x'); A.clear(); });
 });
+
+test('restore puts a deleted or cleared list back exactly, in the same order (for Undo)', () => {
+  const A = load(memoryStorage());
+  const a = A.add(entry('Data Analyst')); const b = A.add(entry('BI Developer')); const c = A.add(entry('Receptionist'));
+  const before = A.list();
+  A.remove(b);
+  A.restore(before);
+  assert.deepEqual(A.list().map((x) => x.id), [c, b, a]);
+  A.clear();
+  A.restore(before);
+  assert.deepEqual(A.list(), before);
+});
+
+test('the page offers Undo after Delete and Clear all instead of removing for good at once', () => {
+  const app = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
+  assert.match(app, /function offerUndo\(/);
+  const del = app.slice(app.indexOf("del.textContent = 'Delete'"), app.indexOf("var btns = document.createElement('div')"));
+  assert.match(del, /offerUndo\(/);
+  const clr = app.slice(app.indexOf("$('appsClear').addEventListener"), app.indexOf('/* ---------- cover letter'));
+  assert.match(clr, /offerUndo\(/);
+  const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(html, /<div class="apps-undo" id="appsUndo" role="status" hidden>/);
+});

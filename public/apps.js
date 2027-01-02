@@ -34,6 +34,8 @@
   }
   function remove(id) { write(read().filter(function (a) { return a.id !== id; })); }
   function clear() { try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ } }
+  /** Put back a list saved from list() before a delete or clear (the Undo button). */
+  function restore(saved) { if (Array.isArray(saved)) write(saved); }
 
-  window.ShortlistApps = { list: list, get: get, add: add, update: update, remove: remove, clear: clear, MAX: MAX };
+  window.ShortlistApps = { list: list, get: get, add: add, update: update, remove: remove, clear: clear, restore: restore, MAX: MAX };
 })();
